@@ -56,8 +56,15 @@
                                         Descargar
                                     </a>
                                 </td>
+                               
                             </tr>
                         @endforeach
+                        <td>
+                            <a href="{{ route('legajo.descargar.zip', $legajo->id) }}"
+   class="btn btn-primary">
+    Descargar todas las actas (ZIP)
+</a>
+                        </td>
                     </tbody>
                 </table>
             </div>

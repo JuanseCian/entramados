@@ -72,8 +72,7 @@
 
                     <div class="mt-3">
                         <button onclick="renderChart('bar')" class="btn btn-outline-secondary btn-sm">Histograma</button>
-                        <button onclick="renderChart('doughnut')" class="btn btn-outline-secondary btn-sm">Donut 2D</button>
-                        <button onclick="renderChart('doughnut', true)" class="btn btn-outline-secondary btn-sm">Donut 3D</button>
+                        <button onclick="renderChart('doughnut')" class="btn btn-outline-secondary btn-sm">Donut </button>
                     </div>
                 </div>
 
@@ -176,8 +175,17 @@
                 maintainAspectRatio: false,
                 plugins: {
                     legend: { display: false }
-                }
+                },
+                scales: type === 'bar' ? {
+                    x: {
+                        display: false   // 👈 OCULTA LAS ETIQUETAS DEL EJE X
+                    },
+                    y: {
+                        beginAtZero: true
+                    }
+                } : {}
             }
+
         });
 
         renderLegend();

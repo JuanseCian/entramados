@@ -92,7 +92,11 @@ Route::get('/admin/legajo', [LegajoController::class, 'index'])->name('admin.leg
 Route::resource('legajo', LegajoController::class);
 Route::get('/legajo/{legajo}/actas/descargar', [PdfController::class, 'descargarPorLegajo'])
     ->name('actas.descargar');
+Route::get('/legajo/{legajo}/actas', [PdfController::class, 'listarPorLegajo'])
+    ->name('actas.listar');
 
+Route::get('/actas/{acta}/descargar', [PdfController::class, 'descargarActa'])
+    ->name('actas.descargar');
 
 Route::resource('referente_familiar', ReferenteFamiliarController::class);
 Route::get('referente_familiar/{id}/edit', [ReferenteFamiliarController::class, 'edit'])->name('referente_familiar.edit');

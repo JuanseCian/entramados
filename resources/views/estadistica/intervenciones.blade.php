@@ -58,25 +58,101 @@
         </div>
     </div>
 
-    {{-- GRAFICO --}}
+    {{-- GRAFICO + SELECTOR --}}
     <div class="card">
         <div class="card-header">Intervenciones por Problemática / Sub-problemática</div>
-        <div class="card-body text-center">
-            <canvas id="chartIntervenciones"></canvas>
+        <div class="card-body">
+            <div class="row">
 
-            <div class="mt-3">
-                <button onclick="renderChart('bar')" class="btn btn-outline-secondary btn-sm">Histograma</button>
-                <button onclick="renderChart('doughnut')" class="btn btn-outline-secondary btn-sm">Donut 2D</button>
-                <button onclick="renderChart('doughnut', true)" class="btn btn-outline-secondary btn-sm">Donut 3D</button>
+                {{-- GRAFICO --}}
+                <div class="col-md-8 text-center">
+                    <div class="chart-container mx-auto">
+                        <canvas id="chartIntervenciones"></canvas>
+                    </div>
+
+                    <div class="mt-3">
+                        <button onclick="renderChart('bar')" class="btn btn-outline-secondary btn-sm">Histograma</button>
+                        <button onclick="renderChart('doughnut')" class="btn btn-outline-secondary btn-sm">Donut 2D</button>
+                        <button onclick="renderChart('doughnut', true)" class="btn btn-outline-secondary btn-sm">Donut 3D</button>
+                    </div>
+                </div>
+
+                {{-- SELECTOR DERECHA --}}
+                <div class="col-md-4">
+                    <h6 class="fw-bold mb-2">📌 Mostrar / Ocultar</h6>
+                    <div id="legend-controls" class="legend-box"></div>
+                </div>
+
             </div>
         </div>
     </div>
 </div>
 
+{{-- ESTILOS --}}
+<style>
+    .chart-container {
+        width: 350px;
+        height: 350px;
+    }
+
+    .legend-box {
+        max-height: 350px;
+        overflow-y: auto;
+        border-left: 1px solid #ddd;
+        padding-left: 10px;
+    }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 6px;
+        font-size: 13px;
+    }
+
+    .legend-color {
+        width: 12px;
+        height: 12px;
+        margin-right: 8px;
+        border-radius: 3px;
+    }
+</style>
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-    const dataStats = @json($stats);
+    const rawData = @json($stats);
+
     let chart;
+    let labels = rawData.map(d => d.label);
+    let values = rawData.map(d => d.total);
+
+    const colors = [
+        '#36A2EB','#FF6384','#FFCE56',
+        '#4BC0C0','#9966FF','#FF9F40'
+    ];
+
+    function renderLegend() {
+        const container = document.getElementById('legend-controls');
+        container.innerHTML = '';
+
+        labels.forEach((label, index) => {
+            const item = document.createElement('div');
+            item.className = 'legend-item';
+
+            item.innerHTML = `
+                <input type="checkbox" checked onchange="toggleData(${index})">
+                <div class="legend-color" style="background:${colors[index % colors.length]}"></div>
+                <span>${label}</span>
+            `;
+
+            container.appendChild(item);
+        });
+    }
+
+    function toggleData(index) {
+        const meta = chart.getDatasetMeta(0);
+        meta.data[index].hidden = !meta.data[index].hidden;
+        chart.update();
+    }
 
     function renderChart(type = 'doughnut', threeD = false) {
         const ctx = document.getElementById('chartIntervenciones');
@@ -86,24 +162,24 @@
         chart = new Chart(ctx, {
             type: type,
             data: {
-                labels: dataStats.map(d => d.label),
+                labels: labels,
                 datasets: [{
-                    data: dataStats.map(d => d.total),
-                    backgroundColor: [
-                        '#36A2EB','#FF6384','#FFCE56',
-                        '#4BC0C0','#9966FF','#FF9F40'
-                    ],
+                    data: values,
+                    backgroundColor: colors,
                     borderWidth: threeD ? 3 : 1,
                     hoverOffset: threeD ? 15 : 5
                 }]
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 plugins: {
-                    legend: { position: 'bottom' }
+                    legend: { display: false }
                 }
             }
         });
+
+        renderLegend();
     }
 
     renderChart();

@@ -43,13 +43,7 @@ CREATE TABLE `actas` (
 -- Dumping data for table `actas`
 --
 
-INSERT INTO `actas` (`id`, `nombre`, `id_legajo`, `ruta`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
-(1, 'cv.pdf', 53, 'pdfs/1767928692_cv.pdf', '2026-01-09 06:18:12', 1, NULL, '2026-01-09 06:18:12', NULL),
-(2, 'CV.pdf', 53, 'archivos/1767980127_69613c5ff40e5.pdf', '2026-01-09 20:35:28', NULL, NULL, '2026-01-09 20:35:28', NULL),
-(3, 'Curriculum Vitae.pdf', 53, 'archivos/1767995163_6961771b22804.pdf', '2026-01-10 00:46:03', NULL, NULL, '2026-01-10 00:46:03', NULL),
-(4, 'ESTADÍSTICAS 2025.pdf', 58, 'archivos/1767999496_696188082e5aa.pdf', '2026-01-10 01:58:16', NULL, NULL, '2026-01-10 01:58:16', NULL),
-(5, 'ESTADÍSTICAS 2025.pdf', 58, 'archivos/1767999496_696188082f0aa.pdf', '2026-01-10 01:58:16', NULL, NULL, '2026-01-10 01:58:16', NULL),
-(6, 'Curriculum Vitae.pdf', 56, 'archivos/1768067613_6962921d715a9.pdf', '2026-01-10 20:53:33', NULL, NULL, '2026-01-10 20:53:33', NULL);
+
 
 -- --------------------------------------------------------
 

@@ -1,8 +1,6 @@
 @extends('layouts.app')
 
 @section('content')
-@php use Illuminate\Support\Str; @endphp
-
 <div class="container mt-4">
 
     <div class="custom-header">
@@ -16,6 +14,17 @@
             {{ $legajo->numero }} - {{ $legajo->apellido }}, {{ $legajo->nombre }}
         </p>
 
+        {{-- ERRORES --}}
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <ul class="mb-0">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         <form action="{{ route('intervencion.store') }}"
               method="POST"
               enctype="multipart/form-data">
@@ -23,15 +32,14 @@
 
             <input type="hidden" name="legajo_id" value="{{ $legajo->id }}">
 
-
             {{-- FECHA --}}
             <div class="mb-3">
                 <label class="form-label">Fecha de la intervención</label>
                 <input type="date"
-                    name="fecha"
-                    class="form-control"
-                    required
-                    value="{{ old('fecha') }}">
+                       name="fecha"
+                       class="form-control"
+                       required
+                       value="{{ old('fecha') }}">
             </div>
 
             {{-- DERIVACIÓN --}}
@@ -40,7 +48,8 @@
                 <select name="derivacion_id" class="form-select" required>
                     <option value="">Seleccione una derivación</option>
                     @foreach ($derivaciones as $derivacion)
-                        <option value="{{ $derivacion->id }}">
+                        <option value="{{ $derivacion->id }}"
+                            {{ old('derivacion_id') == $derivacion->id ? 'selected' : '' }}>
                             {{ $derivacion->descripcion }}
                         </option>
                     @endforeach
@@ -53,7 +62,8 @@
                 <select name="problematica_id" class="form-select" required>
                     <option value="">Seleccione una problemática</option>
                     @foreach ($problematicas as $problematica)
-                        <option value="{{ $problematica->id }}">
+                        <option value="{{ $problematica->id }}"
+                            {{ old('problematica_id') == $problematica->id ? 'selected' : '' }}>
                             {{ $problematica->nombre }}
                         </option>
                     @endforeach
@@ -66,45 +76,44 @@
                 <select name="sub_problematica_id" class="form-select">
                     <option value="">Seleccione una sub-problemática</option>
                     @foreach ($subProblematicas as $sub)
-                        <option value="{{ $sub->id }}">
+                        <option value="{{ $sub->id }}"
+                            {{ old('sub_problematica_id') == $sub->id ? 'selected' : '' }}>
                             {{ $sub->nombre }}
                         </option>
                     @endforeach
                 </select>
             </div>
 
-
-            {{-- Tipo de intervención --}}
+            {{-- TIPO --}}
             <div class="mb-3">
                 <label class="form-label">Tipo de intervención</label>
                 <select name="tipo_intervencion_id" class="form-select" required>
                     <option value="">Seleccione un tipo</option>
                     @foreach ($tiposIntervencion as $tipo)
                         <option value="{{ $tipo->id }}"
-                            {{ old('tipo_intervencion_id', $intervencion->tipo_intervencion_id ?? '') == $tipo->id ? 'selected' : '' }}>
+                            {{ old('tipo_intervencion_id') == $tipo->id ? 'selected' : '' }}>
                             {{ $tipo->nombre }}
                         </option>
                     @endforeach
                 </select>
             </div>
+
             {{-- DESCRIPCIÓN --}}
             <div class="mb-3">
-                <label class="form-label">Descripción de la intervención</label>
+                <label class="form-label">Descripción</label>
                 <textarea name="descripcion"
                           class="form-control"
                           rows="4"
-                          required></textarea>
+                          required>{{ old('descripcion') }}</textarea>
             </div>
 
             {{-- ARCHIVOS --}}
             <div class="mb-3">
-                <label class="form-label">
-                    Adjuntar archivos (PDF / JPG / PNG)
-                </label>
+                <label class="form-label">Adjuntar archivos (PDF / JPG / PNG)</label>
                 <input type="file"
                        name="archivos[]"
-                       accept="application/pdf,image/jpeg,image/png"
                        class="form-control"
+                       accept="application/pdf,image/jpeg,image/png"
                        multiple>
             </div>
 
@@ -116,8 +125,8 @@
                class="btn btn-secondary w-100 mt-2">
                 Volver al legajo
             </a>
-        </form>
 
+        </form>
     </div>
 </div>
 @endsection

@@ -2,33 +2,28 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
 use App\Models\Legajo;
 use App\Models\Intervencion;
 use App\Models\Derivacion;
 use App\Models\Problematica;
 use App\Models\SubProblematica;
-use App\Models\TipoIntervencion;    
+use App\Models\TipoIntervencion;
 use App\Models\Acta;
-use Illuminate\Http\Request;
+use PhpOffice\PhpWord\PhpWord;
+use PhpOffice\PhpWord\IOFactory;
 
 class IntervencionController extends Controller
 {
     public function create($legajo_id)
     {
-        $legajo = Legajo::findOrFail($legajo_id);
-
-        $derivaciones = Derivacion::orderBy('descripcion')->get();
-        $problematicas = Problematica::orderBy('nombre')->get();
-        $subProblematicas = SubProblematica::orderBy('nombre')->get();
-        $tiposIntervencion = TipoIntervencion::orderBy('nombre')->get();
-
-        return view('intervencion.create', compact(
-            'legajo',
-            'derivaciones',
-            'problematicas',
-            'subProblematicas',
-            'tiposIntervencion'
-        ));
+        return view('intervencion.create', [
+            'legajo' => Legajo::findOrFail($legajo_id),
+            'derivaciones' => Derivacion::orderBy('descripcion')->get(),
+            'problematicas' => Problematica::orderBy('nombre')->get(),
+            'subProblematicas' => SubProblematica::orderBy('nombre')->get(),
+            'tiposIntervencion' => TipoIntervencion::orderBy('nombre')->get(),
+        ]);
     }
 
     public function store(Request $request)
@@ -41,89 +36,72 @@ class IntervencionController extends Controller
             'sub_problematica_id' => 'nullable|exists:sub_problematica,id',
             'tipo_intervencion_id' => 'required|exists:tipo_intervencion,id',
             'descripcion' => 'required|string',
-
-            // 🔽 CAMBIO IMPORTANTE
             'archivos' => 'nullable|array',
             'archivos.*' => 'mimes:pdf,jpg,jpeg,png|max:4096',
         ]);
 
-        // Crear intervención
-        Intervencion::create([
-            'legajo_id' => $request->legajo_id,
-            'fecha' => $request->fecha,
-            'derivacion_id' => $request->derivacion_id,
-            'problematica_id' => $request->problematica_id,
-            'sub_problematica_id' => $request->sub_problematica_id,
-            'tipo_intervencion_id' => $request->tipo_intervencion_id,
-            'descripcion' => $request->descripcion,
-        ]);
+        // 1️⃣ Guardar intervención
+        $intervencion = Intervencion::create($request->only([
+            'legajo_id',
+            'fecha',
+            'derivacion_id',
+            'problematica_id',
+            'sub_problematica_id',
+            'tipo_intervencion_id',
+            'descripcion',
+        ]));
 
-        // 📁 Guardar archivos (PDF / imágenes)
+        // 2️⃣ Guardar archivos adjuntos
         if ($request->hasFile('archivos')) {
-
             foreach ($request->file('archivos') as $archivo) {
 
-                $extension = $archivo->getClientOriginalExtension();
-                $nombreArchivo = time() . '_' . uniqid() . '.' . $extension;
-
-                $archivo->move(public_path('archivos'), $nombreArchivo);
+                $nombre = time() . '_' . uniqid() . '.' . $archivo->getClientOriginalExtension();
+                $archivo->move(public_path('archivos'), $nombre);
 
                 Acta::create([
                     'nombre' => $archivo->getClientOriginalName(),
                     'id_legajo' => $request->legajo_id,
-                    'ruta' => 'archivos/' . $nombreArchivo,
+                    'ruta' => 'archivos/' . $nombre,
                 ]);
             }
         }
 
-        return redirect()
-            ->route('legajo.edit', $request->legajo_id)
-            ->with('success', 'Intervención creada correctamente');
-    }
+        // 3️⃣ Generar Word automáticamente
+        $phpWord = new PhpWord();
+        $section = $phpWord->addSection();
 
-    public function edit($id)
-    {
-        $intervencion = Intervencion::findOrFail($id);
-        $legajo = $intervencion->legajo;
+        $section->addText(
+            'Intervención - Legajo N° ' . $intervencion->legajo_id,
+            ['bold' => true, 'size' => 16]
+        );
 
-        $derivaciones = Derivacion::orderBy('descripcion')->get();
-        $problematicas = Problematica::orderBy('nombre')->get();
-        $subProblematicas = SubProblematica::orderBy('nombre')->get();
-        $tiposIntervencion = TipoIntervencion::orderBy('nombre')->get();
+        $section->addTextBreak(1);
+        $section->addText('Fecha: ' . $intervencion->fecha);
+        $section->addText('Derivación: ' . $intervencion->derivacion->descripcion);
+        $section->addText('Problemática: ' . $intervencion->problematica->nombre);
 
-        return view('intervencion.edit', compact(
-            'intervencion',
-            'legajo',
-            'derivaciones',
-            'problematicas',
-            'subProblematicas',
-            'tiposIntervencion'
-        ));
-    }
+        if ($intervencion->subProblematica) {
+            $section->addText('Sub-problemática: ' . $intervencion->subProblematica->nombre);
+        }
 
-    public function update(Request $request, $id)
-    {
-        $request->validate([
-            'fecha' => 'required|date',
-            'derivacion_id' => 'required|exists:derivacion,id',
-            'problematica_id' => 'required|exists:problematica,id',
-            'sub_problematica_id' => 'nullable|exists:sub_problematica,id',
-            'tipo_intervencion_id' => 'required|exists:tipo_intervencion,id',
-            'descripcion' => 'required|string',
-        ]);
+        $section->addText('Tipo de intervención: ' . $intervencion->tipoIntervencion->nombre);
+        $section->addTextBreak(1);
+        $section->addText('Descripción:', ['bold' => true]);
+        $section->addText($intervencion->descripcion);
 
-        $intervencion = Intervencion::findOrFail($id);
+        $nombreWord = 'intervencion_' . $intervencion->id . '.docx';
+        $rutaWord = public_path('archivos/' . $nombreWord);
 
-        $intervencion->update([
-            'fecha' => $request->fecha,
-            'derivacion_id' => $request->derivacion_id,
-            'problematica_id' => $request->problematica_id,
-            'sub_problematica_id' => $request->sub_problematica_id,
-            'descripcion' => $request->descripcion,
+        IOFactory::createWriter($phpWord, 'Word2007')->save($rutaWord);
+
+        Acta::create([
+            'nombre' => $nombreWord,
+            'id_legajo' => $intervencion->legajo_id,
+            'ruta' => 'archivos/' . $nombreWord,
         ]);
 
         return redirect()
             ->route('legajo.edit', $intervencion->legajo_id)
-            ->with('success', 'Intervención actualizada correctamente');
+            ->with('success', 'Intervención creada y Word generado correctamente');
     }
 }

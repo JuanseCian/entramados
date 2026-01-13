@@ -30,14 +30,16 @@ class LegajoController extends Controller
 
     public function search(Request $request)
     {
-        $query = $request->input('q');
+        $q = $request->q;
 
-        $results = DB::table('legajo')
-            ->where('numero', $query)
-            ->orWhere('dni', $query)
+        $legajos = Legajo::where('numero', 'LIKE', "%$q%")
+            ->orWhere('dni', 'LIKE', "%$q%")
+            ->orWhere('nombre', 'LIKE', "%$q%")
+            ->orWhere('apellido', 'LIKE', "%$q%")
+            ->orderBy('apellido')
             ->get();
 
-        return view('legajo.show', ['results' => $results]);
+        return view('legajo.index', compact('legajos', 'q'));
     }
 
     public function store(Request $request)

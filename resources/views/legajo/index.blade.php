@@ -1,6 +1,18 @@
 @extends('layouts.app')
 
 @section('content')
+@if(isset($q))
+    <div class="alert alert-info">
+        Resultados para: <strong>{{ $q }}</strong>
+    </div>
+@endif
+
+@if($legajos->isEmpty())
+    <div class="alert alert-warning">
+        No se encontraron resultados
+    </div>
+@endif
+
     <div class="container">
         <div class="container mt-4"> 
             <div class="card" style="width: 100%;"> 

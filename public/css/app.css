@@ -1,0 +1,608 @@
+
+#buscador {
+    margin-left: 820px;
+    padding: 0;
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: row;
+  }
+
+#buscadorboton{
+    left: 0px;
+}
+
+  .input-group-append .btn {
+    margin-left: -1px;
+  }
+
+  /* Asegúrate de que el buscador esté en una sola línea */
+  .navbar .input-group {
+    width: 100%;
+  }
+  .navbar {
+    background-color: #2C6175 !important;
+   
+  }
+
+.logonav {
+    width: 300px; /* Ajusta según tus necesidades */
+    height: auto;
+}
+
+#hoverli{
+    color: white;
+}
+#hoverli:hover {
+    color: #2667c8 !important;
+}
+#botonbuscador{
+color: white !important; 
+}
+
+.form-inline input {
+    width: 200px; /* Ajusta el tamaño del campo de búsqueda */
+}
+
+.footer-logo {
+    width: 200px; /* Ajusta el tamaño según tus necesidades */
+    height: auto; /* Para mantener la proporción */
+}
+
+#fondo-body {
+    background-image: url('assets/img/fondo-body2.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+}
+
+#itemsul{
+margin-left: 99px;
+}
+
+#buscador{
+margin-right: 40px;
+margin-left: 20px;
+left: 10px;
+padding: 0;
+}
+
+li{
+    padding: 10px;
+    
+}
+
+#cerrarsesion{
+    padding: 5px 10px; /* Ajusta el padding para hacer más espacio dentro del botón */
+   
+    white-space: nowrap; /* Evita que el texto se envuelva */
+    text-transform: none; /* Si usas mayúsculas, esto evitará que se expanda */
+    font-size: 16px; /* Ajusta el tamaño de la fuente si es necesario */
+    border: bold 1px; /* Opcional: si quieres que el botón no tenga bordes */
+    background-color: transparent; /* Opcional: si quieres que el fondo sea transparente */
+}
+
+#cerrarsesion:hover{
+    color: #29916EFF !important;
+}
+#hoverli{
+    transition: color 0.3s ease; /* 0.3s es el tiempo de la transición */
+
+}
+#hoverli:hover{
+    color: #29916EFF !important;
+}
+/* CSS LEGAJO */
+
+/* header */
+
+.custom-header {
+
+    height: 55px;
+    padding: 10px;   
+    margin-left: 25px;
+    width: 95%;
+    border-top-left-radius: 30px;
+    border-top-right-radius:  30px ;
+    background-color: #67A2F9 !important;
+    color: white !important;
+}
+
+
+.modal-content {
+    border-top-left-radius: 30px;
+    border-top-right-radius:  30px ;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius:  30px ;
+   width: 120%;
+   
+}
+
+.modal-header{
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+
+    left: 38px;
+  
+    background-color: #67A2F9 !important;
+    border-top-left-radius: 30px;
+    border-top-right-radius:  30px ;
+}
+
+ #titulolegajo{
+font-family: Arial, Helvetica, sans-serif;
+
+color:white;
+font-size: 25px;
+padding: 5px;
+padding-left: 23px;
+border-top-left-radius: 10px;  /* Redondear esquina superior izquierda */
+border-top-right-radius: 10px; /* Redondear esquina superior derecha */
+
+margin-bottom: 70px;
+margin-top: 0px;
+
+
+ }
+
+.section1{
+    background-color: #67A2F9 ; 
+    width: 25%;
+    border-top-left-radius:10px ;
+    border-top-right-radius:10px ;
+    color: white;
+    
+}
+.titulosection1{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    text-align: center;
+    bottom: 50px;
+    margin: 10px;
+}
+ #legajo {
+    background-color: rgba(252, 252, 252, 0.5);
+}
+.borde{
+    border: 2px solid #67A2F9 ; /* Borde azul */
+    padding: 40px;
+    margin-bottom: 30px;
+    border-bottom-left-radius: 10px; /* Bordes redondeados para la tarjeta */
+    border-bottom-right-radius: 10px; /* Bordes redondeados para la tarjeta */
+    border-top-right-radius: 10px; /* Bordes redondeados para la tarjeta */
+ 
+
+
+}
+.sectioncud{
+    background-color: #67A2F9 ; 
+    width: 40%;
+    height: 30px;
+    border-top-left-radius:10px ;
+    border-top-right-radius:10px ;
+    color: white;
+    margin-left: 15px;
+    
+}
+.titulosectioncud{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    text-align: center;
+    bottom: 50px;
+    margin: 10px;
+    padding-top: 6px;
+}
+.bordecud{
+    border: 2px solid #67A2F9 ; /* Borde azul */
+    padding: 30px;
+   
+    padding-top: 0px;
+    margin-bottom: 7px;
+    border-bottom-left-radius: 10px; /* Bordes redondeados para la tarjeta */
+    border-bottom-right-radius: 10px; /* Bordes redondeados para la tarjeta */
+    border-top-right-radius: 10px; /* Bordes redondeados para la tarjeta */
+   width: 95%; 
+   margin-left: 15px;
+
+}
+#botoncudaceptar {
+    background-color: #67A2F9 ; 
+    border: none;
+}
+#botoncudaceptar:hover {
+    background-color: #2667c8 ;
+}
+#contenedorlegajo{
+    background-color: rgba(255, 255, 255, 0.848); /* Fondo blanco con opacidad */
+    border-top-left-radius: 0; /* Bordes redondeados para la tarjeta */
+    border-top-right-radius: 0; /* Bordes redondeados para la tarjeta */
+    border-bottom-right-radius: 30px;
+    border-bottom-left-radius: 30px; /* Bordes redondeados para la tarjeta */
+    border-bottom-right-radius: 30px;
+    width: 95%;
+    margin-left: 25px;
+    padding-top: 0; /* Eliminar padding superior */
+
+}
+#problematicainput{
+    top: -22px; 
+}
+#encargadoinput{
+    top: -22px;
+}
+#botoncud{
+    text-align: center;
+    margin-top: 32px;
+    width: 100%;
+    background-color:  #67A2F9 !important;
+    color: white;
+    border: none;
+
+}
+
+#botonreferente{
+    margin-top: 32px;
+    background-color:  #67A2F9 !important;
+    color: white;
+    font-size: 15px;
+    border: none;
+}
+
+#botonreferente:hover{
+
+    background-color: #417dd6 !important;
+}
+#botoncud:hover{
+
+    background-color:  #417dd6 !important;
+}
+
+#botonlegajo{
+    background-color: #67A2F9 !important;
+    border: none;
+
+}
+#botonlegajo:hover {
+    background-color: #417dd6 !important;
+
+}
+.background-image {
+    background-color: #67A2F9 !important;
+}
+
+.container {
+    width: 100%; /* Ajusta el tamaño del contenedor */
+}
+
+#legajoboton {
+    color: #29916EFF !important;
+}
+
+/* Flexbox para asegurar que los elementos no se envuelvan */
+.navbar-nav, .form-inline {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.transparent-card {
+background-color: rgba(255, 255, 255, 0.8); /* Fondo blanco con 50% de opacidad */
+border: 1px solid rgba(255, 255, 255, 0.8); /* Borde blanco con 50% de opacidad */
+
+}
+/* menu manuales */
+.custom-dropdown {
+    width: 190px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+/* vistas legajo
+
+ */
+ .headerlegajo {
+   
+        background-color: #67A2F9 !important;
+        color: white !important;
+        height: 30px;
+        font-family: Arial, Helvetica, sans-serif;
+        border-top-left-radius: 5px;
+        border-top-right-radius: 5px;
+        padding-left: 23px;
+        padding-bottom: 33px;
+        padding-top: 10px;
+        font-size: 17px;
+        width: 100%;
+    
+    
+ }
+ 
+ /* home  */
+
+.text-large{
+    margin-top: 25px;
+    font-size: 1.6rem;
+    color: #295f74f7;
+    font-weight: bold;
+}
+.separador{
+    color: white;
+    font-size: 4rem;
+    margin-right: 20px;
+    margin-left: 20px;
+    
+}
+.custom-align{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+
+}
+.custom-align img{
+ margin-right: -20px;
+ margin-left: 35px; 
+ max-width: 100%;
+ height: auto;
+}
+.button-center{
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    
+    
+}
+
+.container1{
+    margin-top: 85px;
+}
+.custom-button{
+    min-width: 200px;
+    border-radius: 40px;
+    font-weight: bold;
+    font-size: 1.15rem;
+    background-color: #67A2F9;
+    color: white;
+}
+
+@media (max-width: 768px) {
+ 
+   
+    .logonav {
+        width: 15px; /* Ajusta este tamaño según sea necesario */
+    }
+
+/*    .navbar-toggler {
+    margin-left: auto;
+    padding: 0;
+    border: none;
+  margin-top: -90px;
+
+} */
+.nav-item {
+   
+    margin-left: -100px; /* Ajusta este valor según sea necesario */
+}
+#buscadorboton {
+  margin-left: 12px;
+}
+#buscadorinput{
+    margin-left: 20px;
+} 
+#cerrarsesion{
+    margin-left: 110px;
+    margin-top: 18px;
+    margin-bottom: 20px;
+}
+.custom-align {
+flex-direction: column; /* Disposición en columna para la vista móvil */
+
+}
+.custom-align img{
+margin-left: -10px;
+margin-top: -80px;
+width: 100%;
+
+}
+.text-large {
+font-size: 15px;
+margin-left: 10px;
+padding: 16px;
+text-align: center;
+margin-bottom: 60px;
+padding-top: 0; 
+
+}
+.separador{
+display: none;
+}
+.footer-logo{
+width: 50%;
+padding-top: 10px;
+padding-bottom: 10px;
+align-items: center;
+}
+
+}
+
+/* Estilos para pantallas de 412 x 914 píxeles */
+@media (max-width: 412px) {
+/*    .navbar-toggler {
+    margin-left: auto;
+    padding: 0;
+    border: none;
+  margin-top: -4px;
+}
+  
+.navbar-brand img{
+    margin-left: 160px;
+    top: 10px;
+    margin-bottom: 7px;
+    padding: 0px;
+    width: 255px;
+} */
+
+ #listas{
+    margin-left: 96px;
+ }
+.custom-align img{
+    margin-left: -10px;
+    margin-top: 30px;
+    width: 100%;
+
+}
+.text-large {
+    font-size: 15px;
+    margin-left: 10px;
+    padding: 16px;
+    text-align: center;
+ margin-top: -10px;
+   padding-top: 0; 
+   
+   }
+
+   
+   .footer-logo{
+    width: 50%;
+    padding-top: 10px;
+    padding-bottom: 25px;
+    align-items: center;
+}
+#footeritems{
+    text-align: center;
+}
+
+.section1{
+    width: 70%;
+}
+.titulosection1{
+font-size: 18px;
+
+}
+#titulolegajo{
+padding-top: 15px;
+font-size: 20px;
+margin-top: 50px;
+}
+.custom-header{
+
+width: 100%;
+margin: 0;
+right: 30px;
+margin-left: 5px;
+padding: 0;
+}
+#contenedorlegajo{
+width: 100%;
+right: 20px;
+}
+
+.modal-dialog {
+max-width: 100%;
+margin: 10px auto;
+margin-right: 50px;
+}
+.modal-content {
+padding: 5px;
+}
+.modal-header h5 {
+font-size: 1rem;
+}
+.modal-body input, .modal-body select, .modal-body textarea {
+font-size: 0.9rem;
+}
+.modal-footer .btn-secondary,
+.modal-footer .btn-primary {
+font-size: 0.8rem;
+}
+}
+
+@media (max-width: 600px) {
+/*   .navbar-toggler {
+    margin-left: auto;
+    padding: 0;
+    border: none;
+  margin-top: -80px;
+}
+  
+  */
+  .logonav {
+    width: 255px;
+
+ }
+
+    
+.custom-align img{
+    margin-left: -10px;
+    margin-top: 30px;
+    width: 100%;
+
+} 
+.text-large {
+    font-size: 15px;
+    margin-left: 10px;
+    padding: 16px;
+    text-align: center;
+ margin-top: -10px;
+   padding-top: 0; 
+   
+   }
+   .footer-logo{
+    width: 50%;
+    padding-top: 10px;
+    padding-bottom: 25px;
+    align-items: center;
+}
+#footeritems{
+    text-align: center;
+}
+
+.section1{
+    width: 70%;
+}
+.titulosection1{
+font-size: 18px;
+
+}
+#titulolegajo{
+padding-top: 15px;
+font-size: 20px;
+margin-top: 50px;
+}
+.custom-header{
+
+width: 100%;
+margin: 0;
+right: 30px;
+margin-left: 5px;
+padding: 0;
+}
+#contenedorlegajo{
+width: 100%;
+right: 20px;
+}
+}
+
+/* MODAL CRUZ  */
+
+.modalclose {
+    background: none;  /* Quita el fondo */
+    border: none;      /* Quita el borde */
+    padding: 0;        /* Quita cualquier relleno */
+    margin: 0;         /* Quita cualquier margen */
+    cursor: pointer;   /* Cambia el cursor al pasar por encima */
+    margin-right: 10px;
+}
+
+.modalclose:focus {
+    outline: none;     /* Quita el borde de enfoque cuando se selecciona el botón */
+}
+
+.modalclose i {
+    color: #FFF;       /* Cambia el color del ícono si lo deseas */
+    font-size: 20px;   /* Ajusta el tamaño del ícono */
+    
+}
+

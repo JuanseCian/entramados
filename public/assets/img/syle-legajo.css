@@ -1,0 +1,64 @@
+ /* Estilo personalizado para mover el logo a la izquierda */
+ .logo-adjustment {
+    margin-left: -20px; 
+}
+
+.background-image {
+    background-image: url('./assets/img/fondo-03.png'); /* Reemplaza con la URL de tu imagen */
+    background-size: cover;
+    background-position: center;
+    padding: 0; /* Asegura que no haya relleno */
+    margin: 0; /* Asegura que no haya margen */
+    margin-top: 0; /* Asegura que no haya margen */
+    padding-top: 0; /* Asegura que no haya relleno */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* height: 100vh; */ /* Ajusta el alto del contenedor al 100% del viewport */
+
+
+}
+.form-container .col-10 {
+    margin-bottom: -1rem; /* Ajusta el margen inferior negativo */
+}
+
+/* Estilo personalizado para el texto blanco */
+.background-image h2, 
+.background-image p {
+    color: white;
+}
+
+/* Opcional: color blanco para la línea */
+.background-image hr {
+    border-color: white;
+    border-width: 3px;
+}
+
+/* Subrayar registrate*/
+ .register-link {
+    color: #0d6efd !important; /* Color primario */
+    text-decoration: underline !important; /* Subrayado */
+}
+
+ /* Estilo para el contenedor del formulario con sombra */
+ .form-container {
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5); /* Sombra en todos los bordes */
+    border-radius: 10px; /* Ajusta el redondeo de las esquinas si es necesario */
+    padding: 20px; /* Ajusta el relleno interno del contenedor */
+}
+
+.footer-logo {
+width: 200px; /* Ajusta el tamaño según tus necesidades */
+height: auto; /* Para mantener la proporción */
+}
+
+body{
+background-image: url('./assets/img/fondo-body.png');
+background-repeat: no-repeat;
+background-size: cover;
+background-attachment: fixed;
+background-position: center;
+}
+#login{
+background-color: rgba(252, 252, 252, 0.5);
+}

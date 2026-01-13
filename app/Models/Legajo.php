@@ -1,0 +1,93 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Acta;
+class Legajo extends Model
+{
+    use SoftDeletes;
+
+    protected $table = 'legajo';
+
+    public $timestamps = true; // Activar timestamps para created_at y updated_at
+
+    protected $fillable = [
+        'numero',
+        'nombre',
+        'apellido',
+        'dni',
+        'fecha_ingreso',
+        'motivo_ingreso',
+        'id_referente_familiar',
+        'id_encargado',
+        'id_localidad',
+        'fecha_nacimiento',
+        'direccion',
+        'id_barrio',
+        'id_cud',
+        'id_problematica',
+        'id_sub',
+        'updated_by', // Campo para registrar quién actualizó
+        'deleted_by', // Campo para registrar quién eliminó
+    ];
+
+    protected $dates = ['deleted_at']; // Activar el manejo de deleted_at para soft deletes
+public function actas()
+{
+    return $this->hasMany(Acta::class, 'id_legajo');
+}
+    public static function boot()
+    {
+        parent::boot();
+
+        // Asignar el usuario que elimina el registro
+        static::deleting(function ($model) {
+            $model->deleted_by = auth()->user()->id ?? null;
+            $model->save();
+        });
+
+        // Asignar el usuario que actualiza el registro
+        static::updating(function ($model) {
+            $model->updated_by = auth()->user()->id ?? null;
+        });
+    }
+
+    // Relaciones con otros modelos
+    public function cud()
+    {
+        return $this->belongsTo(Cud::class, 'id_cud');
+    }
+
+    public function barrio()
+    {
+        return $this->belongsTo(Barrio::class, 'id_barrio');
+    }
+
+    public function referenteFamiliar()
+    {
+        return $this->belongsTo(ReferenteFamiliar::class, 'id_referente_familiar');
+    }
+    
+    public function intervenciones()
+    {
+        return $this->hasMany(Intervencion::class, 'legajo_id');
+    }
+
+    public function problematica()
+    {
+        return $this->belongsTo(Problematica::class, 'id_problematica');
+    }
+
+    public function sub_problematica() {
+        return $this->belongsTo(SubProblematica::class, 'id_sub');
+    }
+
+    public function tipoIntervencion()
+    {
+        return $this->belongsTo(TipoIntervencion::class);
+    }
+
+
+}

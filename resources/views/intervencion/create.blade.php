@@ -1,0 +1,123 @@
+@extends('layouts.app')
+
+@section('content')
+@php use Illuminate\Support\Str; @endphp
+
+<div class="container mt-4">
+
+    <div class="custom-header">
+        <h2>Nueva Intervención</h2>
+    </div>
+
+    <div class="card p-4 transparent-card">
+
+        <p>
+            <strong>Legajo:</strong>
+            {{ $legajo->numero }} - {{ $legajo->apellido }}, {{ $legajo->nombre }}
+        </p>
+
+        <form action="{{ route('intervencion.store') }}"
+              method="POST"
+              enctype="multipart/form-data">
+            @csrf
+
+            <input type="hidden" name="legajo_id" value="{{ $legajo->id }}">
+
+
+            {{-- FECHA --}}
+            <div class="mb-3">
+                <label class="form-label">Fecha de la intervención</label>
+                <input type="date"
+                    name="fecha"
+                    class="form-control"
+                    required
+                    value="{{ old('fecha') }}">
+            </div>
+
+            {{-- DERIVACIÓN --}}
+            <div class="mb-3">
+                <label class="form-label">Derivación</label>
+                <select name="derivacion_id" class="form-select" required>
+                    <option value="">Seleccione una derivación</option>
+                    @foreach ($derivaciones as $derivacion)
+                        <option value="{{ $derivacion->id }}">
+                            {{ $derivacion->descripcion }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            {{-- PROBLEMÁTICA --}}
+            <div class="mb-3">
+                <label class="form-label">Problemática</label>
+                <select name="problematica_id" class="form-select" required>
+                    <option value="">Seleccione una problemática</option>
+                    @foreach ($problematicas as $problematica)
+                        <option value="{{ $problematica->id }}">
+                            {{ $problematica->nombre }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            {{-- SUB PROBLEMÁTICA --}}
+            <div class="mb-3">
+                <label class="form-label">Sub-problemática</label>
+                <select name="sub_problematica_id" class="form-select">
+                    <option value="">Seleccione una sub-problemática</option>
+                    @foreach ($subProblematicas as $sub)
+                        <option value="{{ $sub->id }}">
+                            {{ $sub->nombre }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+
+            {{-- Tipo de intervención --}}
+            <div class="mb-3">
+                <label class="form-label">Tipo de intervención</label>
+                <select name="tipo_intervencion_id" class="form-select" required>
+                    <option value="">Seleccione un tipo</option>
+                    @foreach ($tiposIntervencion as $tipo)
+                        <option value="{{ $tipo->id }}"
+                            {{ old('tipo_intervencion_id', $intervencion->tipo_intervencion_id ?? '') == $tipo->id ? 'selected' : '' }}>
+                            {{ $tipo->nombre }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            {{-- DESCRIPCIÓN --}}
+            <div class="mb-3">
+                <label class="form-label">Descripción de la intervención</label>
+                <textarea name="descripcion"
+                          class="form-control"
+                          rows="4"
+                          required></textarea>
+            </div>
+
+            {{-- ARCHIVOS --}}
+            <div class="mb-3">
+                <label class="form-label">
+                    Adjuntar archivos (PDF / JPG / PNG)
+                </label>
+                <input type="file"
+                       name="archivos[]"
+                       accept="application/pdf,image/jpeg,image/png"
+                       class="form-control"
+                       multiple>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Crear intervención
+            </button>
+
+            <a href="{{ route('legajo.edit', $legajo->id) }}"
+               class="btn btn-secondary w-100 mt-2">
+                Volver al legajo
+            </a>
+        </form>
+
+    </div>
+</div>
+@endsection

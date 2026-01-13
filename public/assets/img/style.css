@@ -1,0 +1,309 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+::after,
+::before {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    text-decoration: none;
+}
+
+li {
+    list-style: none;
+}
+
+h1 {
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.wrapper {
+    display: flex;
+}
+
+.main {
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    transition: all 0.35s ease-in-out;
+    background-color: #fafbfe;
+    padding-top: 77px; /* Ajusta según la altura del navbar */
+}
+
+#sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 70px;
+    min-width: 70px;
+    z-index: 1000;
+    transition: all .25s ease-in-out;
+    background-color: #204058;
+    display: flex;
+    flex-direction: column;
+}
+
+#sidebar.expand {
+    width: 260px;
+    min-width: 260px;
+}
+
+.toggle-btn {
+    background-color: transparent;
+    cursor: pointer;
+    padding: 1rem 1.5rem;
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+.toggle-btn:focus {
+    outline: none;
+}
+.toggle-btn i {
+    font-size: 1.5rem;
+    color: #FFF;
+}
+
+.sidebar-logo {
+    margin: auto 0;
+    
+}
+
+/* .sidebar-logo a {
+    color: #FFF;
+    font-size: 1.20rem;
+    font-family: NT Marley;
+    font-weight: 600;
+    margin-top: 11px;
+    left: 75px;
+    position: absolute; /* Asegúrate de que el texto este posicionado adentro del contenedor */
+
+/*} */
+
+#sidebar:not(.expand) .sidebar-logo,
+#sidebar:not(.expand) a.sidebar-link span
+  {
+    display: none;
+}
+
+.sidebar-nav {
+    padding: 2rem 0;
+    flex: 1 1 auto;
+    padding-top: 4rem; /* Ajusta este valor según sea necesario para mover el contenido hacia abajo */
+    padding-bottom: 2rem; /* Opcional: para añadir espacio en la parte inferior */
+}
+
+a.sidebar-link {
+    padding: .625rem 1.625rem;
+    color: #FFF;
+    display: block;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    border-left: 3px solid transparent;
+    outline: none; 
+}
+
+/* button.sidebar-link {
+    padding: .625rem 1.625rem;
+    color: #FFF;
+    display: block;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    border-left: 3px solid transparent;
+}
+
+button.sidebar-link:hover {
+    background-color: rgba(255, 255, 255, .075);
+    border-left: 3px solid #3b7ddd;
+} */
+.sidebar-link i {
+    font-size: 1.1rem;
+    margin-right: .75rem;
+}
+
+
+a.sidebar-link:hover {
+    background-color: rgba(255, 255, 255, .075);
+    border-left: 3px solid #3b7ddd;
+}
+
+.sidebar-item {
+    position: relative;
+}
+#cerrar{
+    border: none; /* Eliminar borde */
+    transition: background-color 0.3s ease; /* Transición suave para el color de fondo */
+    color:white;
+    background-color: #204058; /* Color de fondo del botón */
+    
+}
+
+
+#sidebar:not(.expand) .sidebar-item .sidebar-dropdown {
+    position: absolute;
+    top: 0;
+    left: 70px;
+    background-color: #0e2238;
+    padding: 0;
+    min-width: 15rem;
+    display: none;
+}
+#cerrar:hover {
+    background-color: #3b7ddd; /* Color de fondo al pasar el mouse */
+}
+
+#sidebar:not(.expand) .sidebar-item:hover .has-dropdown+.sidebar-dropdown {
+    display: block;
+    max-height: 15em;
+    width: 100%;
+    opacity: 1;
+}
+
+#sidebar.expand .sidebar-link[data-bs-toggle="collapse"]::after {
+    border: solid;
+    border-width: 0 .075rem .075rem 0;
+    content: "";
+    display: inline-block;
+    padding: 2px;
+    position: absolute;
+    right: 1.5rem;
+    top: 1.4rem;
+    transform: rotate(-135deg);
+    transition: all .2s ease-out;
+}
+
+#sidebar.expand .sidebar-link[data-bs-toggle="collapse"].collapsed::after {
+    transform: rotate(45deg);
+    transition: all .2s ease-out;
+}
+
+/* NAVBAR */
+.navbar-custom {
+    background-color: #67A2F9;
+}
+
+.navbar-custom .nav-link,
+.navbar-custom .navbar-brand {
+    color: black;
+}
+
+.navbar-custom .nav-link:hover {
+    color: #ddd;
+}
+
+.navbar-custom .navbar-toggler {
+    border-color: white;
+}
+
+.navbar-custom .navbar-toggler-icon {
+    color: white;
+}
+
+.container h2{
+    position: absolute;
+    left: 345px;
+    color: #FFF;
+    font-family:  'Helvetica', sans-serif;
+}
+
+
+
+/* Estilos personalizados */
+.custom-header {
+    background-color: #67A2F9 !important;
+    color: white !important;
+}
+
+.custom-table {
+    background-color: #f8f9fa; /* Color gris claro */
+}
+
+.custom-card {
+    margin-left: 0;
+    width: 100%; /* Ajusta según sea necesario */
+}
+
+/* Ajuste del contenido principal para que no se superponga con la barra lateral */
+.content {
+    margin-left: 90px; /* Margen izquierdo para dar espacio a la barra lateral */ /* esto mueve el cuadro entero */
+    padding: 20px; /* Espacio de relleno */
+}
+
+
+
+/* Ajuste de altura del navbar */
+.navbar {
+    min-height: 77px; /* Altura mínima del navbar */
+    background-color: #67A2F9 !important;
+}
+
+/* Ajustes para el contenido del navbar */
+.navbar-nav {
+    align-items: center; /* Alineación vertical de los elementos del navbar */
+}
+
+
+.content2{
+    margin-left: 300px; /* Margen izquierdo para dar espacio a la barra lateral */ /* esto mueve el cuadro entero */
+    padding: 20px; /* Espacio de relleno */
+    width: 70%;
+}
+
+.card-header {
+    background-color: #67A2F9 !important;
+    color: white !important;
+}
+
+/* logo */
+
+.logo-icon {
+    width: 52px;
+    height: 52px;
+    position: absolute; /* Asegúrate de que el icono esté posicionado absolutamente dentro de su contenedor */
+    left: 11px; /* Ajusta este valor para mover el icono más hacia la izquierda */
+  
+}
+
+.logo-logotipo {
+    width: 153px;
+    height: 20px;
+    position: absolute; /* Asegúrate de que el icono esté posicionado absolutamente dentro de su contenedor */
+    left: 72px; /* Ajusta este valor para mover el icono más hacia la izquierda */
+    top: 30px;
+  
+}
+
+/* MEDIA QUERY
+
+ *//* Estilos para la tabla en pantallas pequeñas */
+@media (max-width: 576px) {
+    .table-responsive {
+        overflow-x: auto; /* Agrega desplazamiento horizontal */
+    }
+}
+
+@media (max-width: 360px) {
+    #sidebar {
+  width: 10%;
+  height: 100%;
+    }
+    .container h2 {
+        font-size: 16px;
+        left: 95px;
+        display:none;
+    }
+   
+ 
+ 
+ 
+    
+}

@@ -1,0 +1,144 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\LegajoController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProblematicaController;
+use App\Http\Controllers\SubProblematicaController;
+use App\Http\Controllers\EncargadoController;
+use App\Http\Controllers\ReferenteFamiliarController;
+use App\Http\Controllers\BarrioController;
+use App\Http\Controllers\CudController;
+use App\Http\Controllers\LocalidadController;
+use App\Http\Controllers\RegistrosEliminadosController;
+use App\Http\Controllers\PdfController;
+
+
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
+|
+*/
+
+
+// 1. Redirección automática al abrir el proyecto
+Route::get('/', function () {
+    return redirect()->route('login');
+});
+
+// 2. Asegúrate de que tus funciones de vista apunten al archivo donde hiciste la "carta"
+// Si unificaste login y register en un solo archivo (ej: auth.blade.php), cámbialo aquí:
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::get('/registro', [AuthController::class, 'showRegistrationForm'])->name('registro');
+
+Route::get('/home', function () {
+    return view('home');
+})->name('home')->middleware('auth', 'role:2,3,4');
+Route::get('/search', [LegajoController::class, 'search'])->name('search');
+
+Route::get('/registro', [AuthController::class, 'showRegistrationForm'])->name('registro');
+Route::post('/registro', [AuthController::class, 'register'])->name('registro.submit');
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.submit')->withoutMiddleware('auth', 'role');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->withoutMiddleware('auth', 'role');
+
+Route::middleware('auth')->group(function () {
+    Route::middleware('role:2,4')->group(function () {
+        Route::get('/usuarios-pendientes', [AdminController::class, 'usuariosPendientes'])->name('usuarios.pendientes');
+        Route::post('/aprobar-usuario/{id}', [AdminController::class, 'aprobarUsuario'])->name('aprobar.usuario');
+        Route::resource('problematicas', ProblematicaController::class);
+        Route::resource('subproblematicas', SubProblematicaController::class);
+        Route::resource('encargado', EncargadoController::class);
+        Route::get('/usuarios', [UserController::class, 'index'])->name('usuarios.index');
+        Route::get('/usuarios/{id}/editar', [UserController::class, 'edit'])->name('usuarios.edit');
+        Route::put('/usuarios/{id}', [UserController::class, 'update'])->name('usuarios.update');
+        Route::delete('/usuarios/{id}', [UserController::class, 'destroy'])->name('usuarios.destroy');
+
+    });
+});
+
+Route::middleware('auth')->group(function () {
+    Route::middleware('role:2,3,4')->group(function () {
+    Route::get('/get-localidades/{provincia_id}', [ReferenteFamiliarController::class, 'getLocalidades']);
+    Route::resource('referente_familiar', ReferenteFamiliarController::class)->only([
+        'create', 'store'
+    ]);
+    Route::resource('legajo', LegajoController::class)->only([
+        'create', 'store'
+    ]);
+    Route::get('/get-sub-problematicas/{problematica_id}', [LegajoController::class, 'getSubProblematicas']);
+    });
+    // Ruta para mostrar la lista de legajos (GET)
+Route::get('/legajos', [LegajoController::class, 'index'])->name('legajos.index');
+Route::post('/legajo', [LegajoController::class, 'store'])->name('legajo.store');
+
+
+});
+
+
+Route::get('/admin/legajo', [LegajoController::class, 'index'])->name('admin.legajo');
+
+
+
+// routes/web.php
+Route::resource('legajo', LegajoController::class);
+Route::get('/legajo/{legajo}/actas/descargar', [PdfController::class, 'descargarPorLegajo'])
+    ->name('actas.descargar');
+
+
+Route::resource('referente_familiar', ReferenteFamiliarController::class);
+Route::get('referente_familiar/{id}/edit', [ReferenteFamiliarController::class, 'edit'])->name('referente_familiar.edit');
+
+
+
+Route::get('/get-barrios', [LegajoController::class, 'getBarrios'])->name('getBarrios');
+
+
+Route::post('/validate-username', [AuthController::class, 'validateUsername'])->name('validate.username');
+Route::post('/validate-email', [AuthController::class, 'validateEmail'])->name('validate.email');
+Route::post('/validate-dni', [LegajoController::class, 'validateDni'])->name('validate.dni');
+Route::post('/validate-numero', [LegajoController::class, 'validateNumero'])->name('validate.numero');
+Route::delete('/problematicas/check/{id}', [ProblematicaController::class, 'checkDeletable']);
+
+
+
+Route::resource('registros_eliminados', RegistrosEliminadosController::class);
+
+
+// Rutas para CUD
+Route::get('/cud/create', [CudController::class, 'create'])->name('cud.create');
+Route::post('/cud', [CudController::class, 'store'])->name('cud.store');
+Route::get('/legajo/{id}', [LegajoController::class, 'show']);
+Route::get('/cud/{id}/edit', [CudController::class, 'edit'])->name('cud.edit');
+Route::put('/cud/{id}/update', [CudController::class, 'update'])->name('cud.update');
+Route::patch('/cud/{id}/update', [CudController::class, 'update'])->name('cud.update');
+Route::get('/cud/{id}/edit', [CudController::class, 'edit'])->name('cud.edit');
+
+// rutas para referente edit
+
+use App\Http\Controllers\EditRefController;
+
+
+Route::get('/referente_familiar/{id}/edit', [EditRefController::class, 'edit'])->name('ref.edit');
+Route::get('/ref/{id}/edit', [EditRefController::class, 'edit'])->name('ref.edit');
+Route::put('/ref/{id}', [EditRefController::class, 'update'])->name('ref.update');
+Route::get('/referente_familiar', [EditRefController::class, 'index'])->name('ref.index');
+
+//rutas de Intervencion
+require __DIR__.'/intervencion.php';
+
+//rutas de TipoIntervencion
+require __DIR__.'/tipointervencion.php';
+//rutas de Derivacion
+require __DIR__.'/Derivacion.php';
+
+//rutas de Estadistica 
+require __DIR__.'/estadistica.php';

@@ -12,6 +12,7 @@ use App\Models\TipoIntervencion;
 use App\Models\Acta;
 use PhpOffice\PhpWord\PhpWord;
 use PhpOffice\PhpWord\IOFactory;
+use Illuminate\Support\Facades\File;
 
 class IntervencionController extends Controller
 {
@@ -40,6 +41,13 @@ class IntervencionController extends Controller
             'archivos.*' => 'mimes:pdf,jpg,jpeg,png|max:4096',
         ]);
 
+        // 📁 Carpeta del legajo
+        $carpetaLegajo = public_path('archivos/legajo_' . $request->legajo_id);
+
+        if (!File::exists($carpetaLegajo)) {
+            File::makeDirectory($carpetaLegajo, 0755, true);
+        }
+
         // 1️⃣ Guardar intervención
         $intervencion = Intervencion::create($request->only([
             'legajo_id',
@@ -55,13 +63,13 @@ class IntervencionController extends Controller
         if ($request->hasFile('archivos')) {
             foreach ($request->file('archivos') as $archivo) {
 
-                $nombre = time() . '_' . uniqid() . '.' . $archivo->getClientOriginalExtension();
-                $archivo->move(public_path('archivos'), $nombre);
+                $nombreArchivo = time() . '_' . uniqid() . '.' . $archivo->getClientOriginalExtension();
+                $archivo->move($carpetaLegajo, $nombreArchivo);
 
                 Acta::create([
                     'nombre' => $archivo->getClientOriginalName(),
                     'id_legajo' => $request->legajo_id,
-                    'ruta' => 'archivos/' . $nombre,
+                    'ruta' => 'archivos/legajo_' . $request->legajo_id . '/' . $nombreArchivo,
                 ]);
             }
         }
@@ -90,18 +98,18 @@ class IntervencionController extends Controller
         $section->addText($intervencion->descripcion);
 
         $nombreWord = 'intervencion_' . $intervencion->id . '.docx';
-        $rutaWord = public_path('archivos/' . $nombreWord);
+        $rutaWord = $carpetaLegajo . '/' . $nombreWord;
 
         IOFactory::createWriter($phpWord, 'Word2007')->save($rutaWord);
 
         Acta::create([
             'nombre' => $nombreWord,
             'id_legajo' => $intervencion->legajo_id,
-            'ruta' => 'archivos/' . $nombreWord,
+            'ruta' => 'archivos/legajo_' . $request->legajo_id . '/' . $nombreWord,
         ]);
 
         return redirect()
             ->route('legajo.edit', $intervencion->legajo_id)
-            ->with('success', 'Intervención creada y Word generado correctamente');
+            ->with('success', 'Intervención creada.');
     }
 }

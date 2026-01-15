@@ -53,7 +53,7 @@
                  </button>
                 <div class="sidebar-logo">
                 <img src="{{ asset('assets/img/logotipo.svg') }}" alt="Logo" class="logo-logotipo">
-                 <!--    <a href="#">PRODENYA</a> -->
+                 <!--    <a href="#">Entramados</a> -->
                 </div>
             </div>
             <ul class="sidebar-nav">

@@ -137,6 +137,9 @@ Route::get('/referente_familiar/{id}/edit', [EditRefController::class, 'edit'])-
 Route::get('/ref/{id}/edit', [EditRefController::class, 'edit'])->name('ref.edit');
 Route::put('/ref/{id}', [EditRefController::class, 'update'])->name('ref.update');
 Route::get('/referente_familiar', [EditRefController::class, 'index'])->name('ref.index');
+//rutas para barrios 
+Route::get('/get-barrios/{localidad_id}', [LegajoController::class, 'getBarrios']);
+Route::get('/get-sub-problematicas/{problematica_id}', [LegajoController::class, 'getSubProblematicas']);
 
 //rutas de Intervencion
 require __DIR__.'/intervencion.php';

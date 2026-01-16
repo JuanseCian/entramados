@@ -28,6 +28,20 @@ class LegajoController extends Controller
         return view('legajo.create', compact('localidades', 'encargados', 'problemas', 'subProblematicas'));
     }
 
+    public function getBarrios($localidad_id)
+    {
+        // Busca los barrios que pertenezcan a esa localidad
+        $barrios = \App\Models\Barrio::where('id_localidad', $localidad_id)->get();
+        return response()->json($barrios);
+    }
+
+    public function getSubProblematicas($problematica_id)
+    {
+        // Busca las subproblemáticas de la problemática seleccionada
+        $sub = \App\Models\SubProblematica::where('id_problematica', $problematica_id)->get();
+        return response()->json($sub);
+    }
+
     public function search(Request $request)
     {
         $q = $request->q;

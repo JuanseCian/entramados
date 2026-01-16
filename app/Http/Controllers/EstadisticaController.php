@@ -57,6 +57,7 @@ class EstadisticaController extends Controller
     {
         $problematicas = Problematica::all();
         $subProblematicas = SubProblematica::all();
+        $totalIntervenciones = Intervencion::count();
 
         $query = Intervencion::query()
             ->join('legajo', 'intervenciones.legajo_id', '=', 'legajo.id')
@@ -100,9 +101,67 @@ class EstadisticaController extends Controller
             'stats',
             'problematicas',
             'subProblematicas',
-            'legajosCompletos'
+            'legajosCompletos',
+            'totalIntervenciones'
         ));
     }
+
+    //Método para exportar las estadísticas de intervenciones
+    public function exportIntervenciones(Request $request)
+    {
+        $query = Intervencion::query()
+            ->join('legajo', 'intervenciones.legajo_id', '=', 'legajo.id')
+            ->join('problematica', 'intervenciones.problematica_id', '=', 'problematica.id')
+            ->join('sub_problematica', 'intervenciones.sub_problematica_id', '=', 'sub_problematica.id');
+
+        if ($request->filled('id_problematica')) {
+            $query->where('intervenciones.problematica_id', $request->id_problematica);
+        }
+
+        if ($request->filled('id_sub_problematica')) {
+            $query->where('intervenciones.sub_problematica_id', $request->id_sub_problematica);
+        }
+
+        if ($request->filled('anio')) {
+            $query->whereYear('intervenciones.created_at', $request->anio);
+        }
+
+        $data = $query->select(
+            'intervenciones.id',
+            'problematica.nombre as problematica',
+            'sub_problematica.nombre as sub_problematica',
+            'intervenciones.created_at as fecha'
+        )->get();
+
+        $filename = "intervenciones_" . date('Ymd_His') . ".csv";
+
+        $headers = [
+            "Content-type"        => "text/csv",
+            "Content-Disposition" => "attachment; filename=$filename",
+            "Pragma"              => "no-cache",
+            "Cache-Control"       => "must-revalidate, post-check=0, pre-check=0",
+            "Expires"            => "0"
+        ];
+
+        $callback = function() use ($data) {
+            $file = fopen('php://output', 'w');
+            fputcsv($file, ['ID', 'Problemática', 'Sub-problemática', 'Fecha']);
+
+            foreach ($data as $row) {
+                fputcsv($file, [
+                    $row->id,
+                    $row->problematica,
+                    $row->sub_problematica,
+                    $row->fecha
+                ]);
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
 
 
 }

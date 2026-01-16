@@ -429,6 +429,77 @@
 </div>
 </div>
 
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    // --- LÓGICA DE LOCALIDAD -> BARRIO ---
+    const selectLocalidad = document.getElementById('id_localidad');
+    const selectBarrio = document.getElementById('id_barrio');
+
+    if (selectLocalidad) {
+        selectLocalidad.addEventListener('change', function() {
+            const localidadId = this.value;
+            
+            // Limpiar barrios actuales
+            selectBarrio.innerHTML = '<option value="">Cargando...</option>';
+
+            if (!localidadId) {
+                selectBarrio.innerHTML = '<option value="">Seleccione un barrio</option>';
+                return;
+            }
+
+            fetch(`/get-barrios/${localidadId}`)
+                .then(response => response.json())
+                .then(data => {
+                    selectBarrio.innerHTML = '<option value="">Seleccione un barrio</option>';
+                    data.forEach(barrio => {
+                        const option = document.createElement('option');
+                        option.value = barrio.id;
+                        option.textContent = barrio.nombre;
+                        selectBarrio.appendChild(option);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    selectBarrio.innerHTML = '<option value="">Error al cargar</option>';
+                });
+        });
+    }
+
+    // --- LÓGICA DE PROBLEMÁTICA -> SUB-PROBLEMÁTICA ---
+    const selectProblematica = document.getElementById('id_problematica');
+    const selectSub = document.getElementById('id_sub');
+
+    if (selectProblematica) {
+        selectProblematica.addEventListener('change', function() {
+            const problematicaId = this.value;
+
+            selectSub.innerHTML = '<option value="">Cargando...</option>';
+
+            if (!problematicaId) {
+                selectSub.innerHTML = '<option value="">Selecciona una sub problemática (opcional)</option>';
+                return;
+            }
+
+            fetch(`/get-sub-problematicas/${problematicaId}`)
+                .then(response => response.json())
+                .then(data => {
+                    selectSub.innerHTML = '<option value="">Selecciona una sub problemática (opcional)</option>';
+                    data.forEach(sub => {
+                        const option = document.createElement('option');
+                        option.value = sub.id;
+                        option.textContent = sub.nombre;
+                        selectSub.appendChild(option);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    selectSub.innerHTML = '<option value="">Error al cargar</option>';
+                });
+        });
+    }
+});
+</script>
 
 <script>
     document.getElementById('id_localidad').addEventListener('change', function() {

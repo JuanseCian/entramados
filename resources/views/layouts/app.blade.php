@@ -16,7 +16,7 @@
 <style>
 
     #fondo-body {
-            background-image: url("{{ asset('assets/img/fondo-body2.png') }}");
+            background-image: url("{{ asset('assets/img/fondo_entramados.jpeg') }}");
     
         }
 

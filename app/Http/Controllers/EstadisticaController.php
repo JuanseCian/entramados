@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Legajo;
 use App\Models\Intervencion;
+use App\Models\Barrio;
 use App\Models\Problematica;
 use App\Models\SubProblematica;
 use DB;
@@ -14,10 +15,13 @@ class EstadisticaController extends Controller
     {
         $problematicas = Problematica::all();
         $subProblematicas = SubProblematica::all();
+        $barrios = Barrio::all();
+        
 
         $query = Legajo::query()
             ->join('problematica', 'legajo.id_problematica', '=', 'problematica.id')
-            ->join('sub_problematica', 'legajo.id_sub', '=', 'sub_problematica.id');
+            ->join('sub_problematica', 'legajo.id_sub', '=', 'sub_problematica.id')
+            ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id');
 
         // Filtros
         if ($request->filled('id_problematica')) {
@@ -45,11 +49,105 @@ class EstadisticaController extends Controller
             ->groupBy('problematica.nombre', 'sub_problematica.nombre')
             ->get();
 
+        $statsPorBarrio = Legajo::query()
+            ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id')
+            ->select(
+                'barrio.nombre as barrio',
+                DB::raw('COUNT(*) as total')
+            )
+            ->groupBy('barrio.nombre')
+            ->orderBy('barrio.nombre')
+            ->get();
+
+        // 📋 Detalle Barrio / Problemática / Sub
+        $detallePorBarrio = Legajo::query()
+            ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id')
+            ->join('problematica', 'legajo.id_problematica', '=', 'problematica.id')
+            ->join('sub_problematica', 'legajo.id_sub', '=', 'sub_problematica.id')
+            ->select(
+                'barrio.nombre as barrio',
+                'problematica.nombre as problematica',
+                'sub_problematica.nombre as sub_problematica',
+                DB::raw('COUNT(*) as total')
+            )
+            ->groupBy('barrio.nombre', 'problematica.nombre', 'sub_problematica.nombre')
+            ->orderBy('barrio.nombre')
+            ->get();
+
         return view('estadistica.legajos', compact(
             'stats',
+            'statsPorBarrio',
+            'detallePorBarrio',
             'problematicas',
-            'subProblematicas'
+            'subProblematicas',
+            'barrios'
         ));
+    }
+
+    //Método para exportar las estadísticas de legajos
+    public function exportLegajos(Request $request)
+    {
+        $query = Legajo::query()
+            ->join('problematica', 'legajo.id_problematica', '=', 'problematica.id')
+            ->join('sub_problematica', 'legajo.id_sub', '=', 'sub_problematica.id')
+            ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id');
+
+        if ($request->filled('id_problematica')) {
+            $query->where('legajo.id_problematica', $request->id_problematica);
+        }
+
+        if ($request->filled('id_sub_problematica')) {
+            $query->where('legajo.id_sub', $request->id_sub_problematica);
+        }
+
+        if ($request->filled('id_barrio')) {
+            $query->where('legajo.id_barrio', $request->id_barrio);
+        }
+
+        if ($request->filled('edad')) {
+            $query->whereRaw("TIMESTAMPDIFF(YEAR, fecha_nacimiento, CURDATE()) = ?", [$request->edad]);
+        }
+
+        if ($request->filled('anio')) {
+            $query->whereYear('legajo.created_at', $request->anio);
+        }
+
+        $data = $query->select(
+            'legajo.id',
+            'barrio.nombre as barrio',
+            'problematica.nombre as problematica',
+            'sub_problematica.nombre as sub_problematica',
+            'legajo.created_at as fecha'
+        )->get();
+
+        $filename = "legajos_" . date('Ymd_His') . ".csv";
+
+        $headers = [
+            "Content-type"        => "text/csv",
+            "Content-Disposition" => "attachment; filename=$filename",
+            "Pragma"              => "no-cache",
+            "Cache-Control"       => "must-revalidate, post-check=0, pre-check=0",
+            "Expires"            => "0"
+        ];
+
+        $callback = function() use ($data) {
+            $file = fopen('php://output', 'w');
+            fputcsv($file, ['ID', 'Barrio', 'Problemática', 'Sub-problemática', 'Fecha']);
+
+            foreach ($data as $row) {
+                fputcsv($file, [
+                    $row->id,
+                    $row->barrio,
+                    $row->problematica,
+                    $row->sub_problematica,
+                    $row->fecha
+                ]);
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
     }
 
 

@@ -146,8 +146,12 @@ require __DIR__.'/intervencion.php';
 
 //rutas de TipoIntervencion
 require __DIR__.'/tipointervencion.php';
+
 //rutas de Derivacion
 require __DIR__.'/Derivacion.php';
 
 //rutas de Estadistica 
 require __DIR__.'/estadistica.php';
+
+//rutas de Genero
+require __DIR__.'/genero.php';

@@ -33,6 +33,19 @@
                     </select>
                 </div>
 
+                <div class="col-md-3">
+                    <label>Barrio</label>
+                    <select name="barrio_id" class="form-control">
+                        <option value="">Todos</option>
+                        @foreach($barrios as $b)
+                            <option value="{{ $b->id }}" {{ request('barrio_id') == $b->id ? 'selected' : '' }}>
+                                {{ $b->nombre }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+
                 <div class="col-md-2">
                     <label>Edad</label>
                     <input type="number" name="edad" class="form-control" value="{{ request('edad') }}">
@@ -52,6 +65,13 @@
 
                 <div class="col-md-2 d-flex align-items-end">
                     <button class="btn btn-primary w-100">Filtrar</button>
+                </div>
+
+                <div class="col-md-2 d-flex align-items-end">
+                    <a href="{{ route('estadistica.legajos.export', request()->query()) }}"
+                    class="btn btn-success w-100">
+                    ⬇️ Descargar
+                    </a>
                 </div>
 
             </form>
@@ -85,7 +105,57 @@
             </div>
         </div>
     </div>
+
+    <div class="card mt-4">
+        <div class="card-header">🏘️ Casos por Barrio</div>
+        <div class="card-body p-2">
+
+            <div class="accordion" id="accordionBarrios">
+
+                @foreach($statsPorBarrio as $index => $barrio)
+                    <div class="accordion-item border-0 mb-1">
+                        
+                        <div class="barrio-row">
+                            <div class="barrio-header barrio-btn" data-target="#collapse{{ $index }}">
+                                <span class="barrio-title">{{ $barrio->barrio }}</span>
+                                <span class="barrio-total">{{ $barrio->total }}</span>
+                                <i class="bi bi-chevron-down chevron-icon"></i>
+                            </div>
+
+                            <div id="collapse{{ $index }}" class="barrio-collapse collapse">
+                                <table class="table barrio-table mb-0">
+                                    <thead>
+                                        <tr>
+                                            <td><strong>Problemática</strong></td>
+                                            <td><strong>Sub-problemática</strong></td>
+                                            <td><strong>Total</strong></td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach($detallePorBarrio->where('barrio', $barrio->barrio) as $d)
+                                            <tr>
+                                                <td>{{ $d->problematica }}</td>
+                                                <td>{{ $d->sub_problematica }}</td>
+                                                <td class="text-center fw-bold">{{ $d->total }}</td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+
+            </div>
+
+        </div>
+    </div>
+
+    
 </div>
+
+
+
 
 {{-- ESTILOS --}}
 <style>
@@ -114,6 +184,78 @@
         margin-right: 8px;
         border-radius: 3px;
     }
+
+    .simple-row {
+        background-color: #fff !important;
+        border: 1px solid #dee2e6;
+        font-size: 14px;
+    }
+
+    .simple-row:not(.collapsed) {
+        background-color: #f8f9fa !important;
+    }
+
+    .simple-row span {
+        font-weight: 500;
+    }
+
+    .w-33 {
+        width: 33.33%;
+    }
+    
+    .barrio-row {
+        border-bottom: 1px solid #dcdcdc;
+    }
+
+    .barrio-header {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        cursor: pointer;
+        background: #fff;
+    }
+
+    .barrio-header:hover {
+        background: #f6f6f6;
+    }
+
+    .barrio-title {
+        font-weight: 600;
+    }
+
+    .barrio-total {
+        border: 1px solid #ccc;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 13px;
+    }
+
+    .barrio-table td {
+        border: 1px solid #dee2e6;
+        padding: 6px 8px;
+        font-size: 13px;
+    }
+
+    .barrio-table td:nth-child(3) {
+        width: 60px;
+    }
+
+
+    .barrio-body {
+        padding: 10px 12px;
+        background: #fafafa;
+    }
+
+    .chevron-icon {
+        transition: transform 0.2s ease;
+    }
+    .chevron-icon.rotate {
+        transform: rotate(180deg);
+    }
+
+
 </style>
 
 {{-- CHART --}}
@@ -193,4 +335,22 @@
 
     renderChart();
 </script>
+
+<script>
+document.querySelectorAll('.barrio-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+        const target = document.querySelector(this.dataset.target);
+        const icon = this.querySelector('.chevron-icon');
+
+        if (target.classList.contains('show')) {
+            target.classList.remove('show');
+            icon.classList.remove('rotate');
+        } else {
+            target.classList.add('show');
+            icon.classList.add('rotate');
+        }
+    });
+});
+</script>
+z
 @endsection

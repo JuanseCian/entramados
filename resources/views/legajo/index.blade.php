@@ -23,6 +23,7 @@
                 <table class="table table-striped table-bordered">
                     <thead>
         <tr>
+            <th>N° Legajo</th>
             <th>Nombre</th>
             <th>Apellido</th>
             <th>DNI</th>
@@ -35,6 +36,7 @@
                         <tbody>
                             @foreach($legajos as $legajo)
                                 <tr>
+                                    <td>{{ $legajo->numero }}</td>
                                     <td>{{ $legajo->nombre }}</td>
                                     <td>{{ $legajo->apellido }}</td>
                                     <td>{{ $legajo->dni }}</td>

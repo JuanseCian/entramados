@@ -29,7 +29,7 @@
         <form action="{{ route('legajo.store') }}" method="POST" id="form-legajo" novalidate> 
         @csrf
         <div class="row g-3">
-        <div class="col-md-6 mb-3">
+        <div class="col-md-3 mb-3">
                     <label for="numero" class="form-label">Número de legajo</label>
                     <input type="text" class="form-control" id="numero" name="numero" required>
                     <div id="numero-error" class="text-danger"></div>
@@ -37,32 +37,44 @@
                 
 
   
-<br>
-<br>
+    <br>
+    <br>
                 <div class="col-md-3 mb-3" >
                     <label for="nombre" class="form-label">Nombre</label>
                     <input type="text" class="form-control" id="nombre" name="nombre" required>
                 </div>
+
                 <div class="col-md-3 mb-3">
                     <label for="apellido" class="form-label">Apellido</label>
                     <input type="text" class="form-control" id="apellido"  name="apellido" required>
                 </div>
-                <div class="col-md-6 mb-3">
-    <label for="id_localidad">Localidad</label>
-    <select name="id_localidad" id="id_localidad" class="form-control">
-        @foreach ($localidades as $localidad)
-            <option value="{{ $localidad->id }}">{{ $localidad->nombre }}</option>
-        @endforeach
-    </select>
-</div>
 
-<div class="col-md-6 mb-3">
-    <label for="id_barrio">Barrio:</label>
-    <select name="id_barrio" id="id_barrio" class="form-control">
-        <option value="">Seleccione un barrio</option>
-        <!-- Los barrios se llenarán dinámicamente -->
-    </select>
-</div>
+                <div class="col-md-3 mb-3">
+                    <label for="id_genero" class="form-label">Género</label>
+                    <select name="id_genero" id="id_genero" class="form-control" required>
+                        <option value="">Seleccione un género</option>
+                        @foreach ($generos as $genero)
+                            <option value="{{ $genero->id }}">{{ $genero->descripcion }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="id_localidad">Localidad</label>
+                    <select name="id_localidad" id="id_localidad" class="form-control">
+                        @foreach ($localidades as $localidad)
+                            <option value="{{ $localidad->id }}">{{ $localidad->nombre }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="id_barrio">Barrio:</label>
+                    <select name="id_barrio" id="id_barrio" class="form-control">
+                        <option value="">Seleccione un barrio</option>
+                        <!-- Los barrios se llenarán dinámicamente -->
+                    </select>
+                </div>
 
 
                 <div class="col-md-3 mb-3">
@@ -76,6 +88,7 @@
                     <input type="number" class="form-control" id="dni" name="dni">
                     <div id="dni-error" class="text-danger"></div>
                 </div>
+                
                 
 
                     

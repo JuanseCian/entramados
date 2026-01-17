@@ -14,7 +14,7 @@ class UserController extends Controller
 {
     public function index()
     {
-       // $usuarios = User::all();
+       
         $usuarios = DB::table('users')
         ->join('nivel', 'users.nivel_id', '=', 'nivel.id')
         ->select('users.*', 'nivel.nivel as nivel_nombre')
@@ -23,18 +23,12 @@ class UserController extends Controller
     }
     public function edit($id)
     {
-        // Buscar al usuario por su ID
+       
         $usuario = User::findOrFail($id);
         $nivel = DB::table('nivel')->get();
-        // Retornar la vista de edición con los datos del usuario
+        
         return view('usuarios.edit', compact('usuario','nivel'));
     }
-   /* public function edit($id)
-    {
-        $usuario = User::findOrFail($id);
-        $nivel = DB::table('nivel')->get();
-        return view('usuarios.edit', compact('usuario','nivel'));
-    }*/
 
     public function update(Request $request, $id)
     {

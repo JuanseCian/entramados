@@ -7,26 +7,18 @@ use Illuminate\Http\Request;
 
 class DerivacionController extends Controller
 {
-    /**
-     * Listado de derivaciones
-     */
+    
     public function index()
     {
         $derivaciones = Derivacion::orderBy('id')->get();
         return view('derivacion.index', compact('derivaciones'));
     }
 
-    /**
-     * Formulario de creación
-     */
     public function create()
     {
         return view('derivacion.create');
     }
 
-    /**
-     * Guardar nueva derivación
-     */
     public function store(Request $request)
     {
         $validator = \Validator::make(
@@ -57,19 +49,11 @@ class DerivacionController extends Controller
         ]);
     }
 
-
-
-    /**
-     * Formulario de edición
-     */
     public function edit(Derivacion $derivacion)
     {
         return view('derivacion.edit', compact('derivacion'));
     }
 
-    /**
-     * Actualizar derivación
-     */
     public function update(Request $request, Derivacion $derivacion)
     {
         $request->validate([
@@ -85,11 +69,6 @@ class DerivacionController extends Controller
             ->with('success', 'Derivación actualizada correctamente');
     }
 
-
-
-    /**
-     * Eliminar derivación
-     */
     public function destroy(Derivacion $derivacion)
     {
         if ($derivacion->intervenciones()->count() > 0) {

@@ -100,19 +100,16 @@ class LegajoController extends Controller
                 ->withInput();
         }
 
-        /* 1️⃣ Guardar legajo */
         DB::table('legajo')->insert($request->except('_token'));
 
         $legajo = Legajo::where('numero', $request->numero)->firstOrFail();
 
-        /* 2️⃣ Crear carpeta */
         $carpetaLegajo = public_path('archivos/legajo_' . $legajo->id);
 
         if (!File::exists($carpetaLegajo)) {
             File::makeDirectory($carpetaLegajo, 0755, true);
         }
 
-        /* 3️⃣ Generar Word */
         $phpWord = new PhpWord();
         $section = $phpWord->addSection();
 
@@ -144,13 +141,11 @@ class LegajoController extends Controller
             $section->addText('Sub-problemática: ' . $legajo->subProblematica->nombre);
         }
 
-        /* 4️⃣ Guardar Word */
         $nombreWord = 'legajo_' . $legajo->id . '.docx';
         $rutaWord = $carpetaLegajo . '/' . $nombreWord;
 
         IOFactory::createWriter($phpWord, 'Word2007')->save($rutaWord);
 
-        /* 5️⃣ Guardar en actas */
         Acta::create([
             'nombre' => $nombreWord,
             'id_legajo' => $legajo->id,
@@ -223,9 +218,6 @@ class LegajoController extends Controller
             ->with('success', 'Legajo eliminado con éxito');
     }
 
-    /**
-     * ⬇️ DESCARGAR ACTA
-     */
     public function downloadActa($id)
     {
         $acta = Acta::findOrFail($id);

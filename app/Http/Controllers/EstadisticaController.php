@@ -17,13 +17,11 @@ class EstadisticaController extends Controller
         $subProblematicas = SubProblematica::all();
         $barrios = Barrio::all();
         
-
         $query = Legajo::query()
             ->join('problematica', 'legajo.id_problematica', '=', 'problematica.id')
             ->join('sub_problematica', 'legajo.id_sub', '=', 'sub_problematica.id')
             ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id');
 
-        // Filtros
         if ($request->filled('id_problematica')) {
             $query->where('legajo.id_problematica', $request->id_problematica);
         }
@@ -40,7 +38,6 @@ class EstadisticaController extends Controller
             $query->whereYear('legajo.created_at', $request->anio);
         }
 
-        // Estadística
         $stats = $query
             ->select(
                 DB::raw("CONCAT(problematica.nombre,' / ',sub_problematica.nombre) as label"),
@@ -59,7 +56,6 @@ class EstadisticaController extends Controller
             ->orderBy('barrio.nombre')
             ->get();
 
-        // 📋 Detalle Barrio / Problemática / Sub
         $detallePorBarrio = Legajo::query()
             ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id')
             ->join('problematica', 'legajo.id_problematica', '=', 'problematica.id')
@@ -84,7 +80,6 @@ class EstadisticaController extends Controller
         ));
     }
 
-    //Método para exportar las estadísticas de legajos
     public function exportLegajos(Request $request)
     {
         $query = Legajo::query()
@@ -150,7 +145,6 @@ class EstadisticaController extends Controller
         return response()->stream($callback, 200, $headers);
     }
 
-
     public function intervenciones(Request $request)
     {
         $problematicas = Problematica::all();
@@ -190,7 +184,6 @@ class EstadisticaController extends Controller
             ->groupBy('problematica.nombre', 'sub_problematica.nombre')
             ->get();
 
-        // Legajos completos
         $legajosCompletos = Legajo::whereNotNull('id_problematica')
             ->whereNotNull('id_sub')
             ->count();
@@ -204,7 +197,6 @@ class EstadisticaController extends Controller
         ));
     }
 
-    //Método para exportar las estadísticas de intervenciones
     public function exportIntervenciones(Request $request)
     {
         $query = Intervencion::query()
@@ -259,7 +251,5 @@ class EstadisticaController extends Controller
 
         return response()->stream($callback, 200, $headers);
     }
-
-
 
 }

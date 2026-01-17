@@ -13,7 +13,6 @@ class CudController extends Controller
         return view('cud.create');
     }
 
-
     public function store(Request $request)
 {
     $request->validate([
@@ -28,7 +27,6 @@ class CudController extends Controller
     return response()->json(['success' => true, 'id' => $cud->id]);
 
 }
-
 
 public function edit($id)
 {
@@ -47,12 +45,10 @@ public function update(Request $request, $id)
         'vencimiento' => 'required|date|after_or_equal:vigencia',
     ]);
 
-
     $cud = Cud::findOrFail($id);
     $cud->update($validatedData);
 
     return redirect()->route('cud.edit', $cud->id)->with('success', 'CUD actualizado exitosamente');
 }
  
-
 }

@@ -11,7 +11,7 @@ class EncargadoController extends Controller
     public function index()
     {
         $encargados = DB::table('encargado')
-            ->whereNull('encargado.deleted_by') // Especificar la tabla
+            ->whereNull('encargado.deleted_by') 
             ->join('localidad', 'encargado.id_localidad', '=', 'localidad.id')
             ->select('encargado.*', 'localidad.nombre as localidad_nombre')
             ->get();
@@ -19,7 +19,6 @@ class EncargadoController extends Controller
         return view('encargado.index', compact('encargados'));
     }
     
-
     public function create()
     {
         $localidades = DB::table('localidad')->get();
@@ -37,16 +36,11 @@ class EncargadoController extends Controller
             'id_localidad' => 'required',
         ]);
     
-        // Crear el nuevo encargado
         Encargado::create($request->all());
     
-        // Redirigir con un mensaje de éxito
         return redirect()->route('encargado.create')->with('success', 'Encargado creado correctamente.');
     }
     
-    
-    
-
     public function edit($id)
     {
         $encargado = DB::table('encargado')->where('id', $id)->first();
@@ -78,24 +72,15 @@ class EncargadoController extends Controller
         return redirect()->route('encargado.index')->with('success', 'Encargado actualizado correctamente.');
     }
 
-   /* public function destroy($id)
-    {
-        DB::table('encargado')->where('id', $id)->delete();
-
-        return redirect()->route('encargado.index')->with('success', 'Encargado eliminado correctamente.');
-    }*/
-
     public function destroy(Request $request, $id)
 {
-    // Busca el encargado por su ID
+    
     $encargado = Encargado::find($id);
     
-    // Verifica si el encargado existe
     if (!$encargado) {
         return redirect()->route('encargado.index')->with('error', 'Encargado no encontrado.');
     }
     
-    // Verifica si tiene legajos relacionados
     if ($encargado->legajos()->count() > 0) {
         return response()->json([
             'success' => false,
@@ -103,10 +88,8 @@ class EncargadoController extends Controller
         ]);
     }
     
-    // Guarda el registro eliminado en la tabla registros_eliminados usando el método del modelo
     $encargado->registerDeletion($request->input('motivo'));
     
-    // Elimina el encargado
     $encargado->delete();
     
     return response()->json([

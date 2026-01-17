@@ -57,15 +57,13 @@ return view('problematicas.index', compact('problematicas'));
 
     public function destroy(Request $request, $id)
 {
-    // Busca la problematica por su ID
+
     $problematica = Problematica::find($id);
 
-    // Verifica si la problematica existe
     if (!$problematica) {
         return redirect()->route('problematicas.index')->with('error', 'Problemática no encontrada.');
     }
 
-    // Verifica si tiene subproblemáticas relacionadas
     if ($problematica->subProblematicas()->count() > 0) {
         return response()->json([
             'success' => false,
@@ -73,27 +71,23 @@ return view('problematicas.index', compact('problematicas'));
         ]);
     }
 
-    // Guarda el registro eliminado en la tabla registros_eliminados
     RegistrosEliminados::create([
-        'tabla' => 'problematica', // Nombre de la tabla de origen
-        'registro' => json_encode($problematica), // Guarda el registro en formato JSON
-        'deleted_by' => auth()->id(), // ID del usuario que eliminó el registro
-        'deleted_at' => now(), // Fecha de eliminación
-        'motivo' => $request->input('motivo'), // Motivo de la eliminación
+        'tabla' => 'problematica', 
+        'registro' => json_encode($problematica), 
+        'deleted_by' => auth()->id(), 
+        'deleted_at' => now(), 
+        'motivo' => $request->input('motivo'),
     ]);
 
-    // Elimina la problematica usando soft delete
     $problematica->deleted_by = auth()->id();
-    $problematica->save(); // Guarda el campo 'deleted_by'
-    $problematica->delete(); // Aplica el soft delete
+    $problematica->save(); 
+    $problematica->delete(); 
 
     return response()->json([
         'success' => true,
         'message' => 'Problemática eliminada correctamente.'
     ]);
 }
-
-
 
 public function checkDeletable($id)
 {
@@ -110,6 +104,5 @@ public function checkDeletable($id)
         'canDelete' => true
     ]);
 }
-
 
 }

@@ -41,14 +41,12 @@ class IntervencionController extends Controller
             'archivos.*' => 'mimes:pdf,jpg,jpeg,png|max:4096',
         ]);
 
-        // 📁 Carpeta del legajo
         $carpetaLegajo = public_path('archivos/legajo_' . $request->legajo_id);
 
         if (!File::exists($carpetaLegajo)) {
             File::makeDirectory($carpetaLegajo, 0755, true);
         }
 
-        // 1️⃣ Guardar intervención
         $intervencion = Intervencion::create($request->only([
             'legajo_id',
             'fecha',
@@ -59,7 +57,6 @@ class IntervencionController extends Controller
             'descripcion',
         ]));
 
-        // 2️⃣ Guardar archivos adjuntos
         if ($request->hasFile('archivos')) {
             foreach ($request->file('archivos') as $archivo) {
 
@@ -74,7 +71,6 @@ class IntervencionController extends Controller
             }
         }
 
-        // 3️⃣ Generar Word automáticamente
         $phpWord = new PhpWord();
         $section = $phpWord->addSection();
 

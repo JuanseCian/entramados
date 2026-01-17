@@ -10,25 +10,20 @@ use Illuminate\Http\Request;
 class EditRefController extends Controller
 {
 
-    
-
 public function index()
 {
     $referentes = ReferenteFamiliar::all();
     return view('referente_familiar.index', compact('referentes'));
 }
 
-    public function edit($id)
-    {
-        $referente = ReferenteFamiliar::findOrFail($id);
-        $provincias = Provincia::all();
-        $localidades = Localidad::where('id_provincia', $referente->localidad->id_provincia ?? 0)->get();
+public function edit($id)
+{
+    $referente = ReferenteFamiliar::findOrFail($id);
+    $provincias = Provincia::all();
+    $localidades = Localidad::where('id_provincia', $referente->localidad->id_provincia ?? 0)->get();
 
-        return view('ref.edit', compact('referente', 'provincias', 'localidades'));
-    }
-
-   
-
+    return view('ref.edit', compact('referente', 'provincias', 'localidades'));
+}
 
 public function update(Request $request, $id)
 {
@@ -49,7 +44,6 @@ public function update(Request $request, $id)
 
     $referente->update($request->all());
 
-    // Redirigir a la página de edición con un mensaje de éxito
     return redirect()->route('ref.edit', $referente->id)->with('success', 'Referente Familiar actualizado con éxito');
 }
 

@@ -110,7 +110,7 @@ class IntervencionController extends Controller
 
         return redirect()
             ->route('legajo.edit', $intervencion->legajo_id)
-            ->with('success', 'Intervención creada.');
+            ->with('success', 'Intervención y word creados.');
     }
       public function edit($id)
     {

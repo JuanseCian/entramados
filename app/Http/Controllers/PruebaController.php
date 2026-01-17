@@ -1,6 +1,6 @@
 
 <?php
-// app/Http/Controllers/PruebaController.php
+
 
 namespace App\Http\Controllers\Usuarios;
 

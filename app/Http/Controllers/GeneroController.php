@@ -7,20 +7,17 @@ use Illuminate\Http\Request;
 
 class GeneroController extends Controller
 {
-    // 📄 Listar todos
     public function index()
     {
         $generos = Genero::all();
         return view('genero.index', compact('generos'));
     }
 
-    // ➕ Formulario crear
     public function create()
     {
         return view('genero.create');
     }
 
-    // 💾 Guardar
     public function store(Request $request)
     {
         $request->validate([
@@ -34,13 +31,11 @@ class GeneroController extends Controller
         return redirect()->route('genero.index')->with('success', 'Genero creado correctamente');
     }
 
-    // ✏️ Formulario editar
     public function edit(Genero $genero)
     {
         return view('genero.edit', compact('genero'));
     }
 
-    // 🔄 Actualizar
     public function update(Request $request, Genero $genero)
     {
         $request->validate([
@@ -54,7 +49,6 @@ class GeneroController extends Controller
         return redirect()->route('genero.index')->with('success', 'Genero actualizado correctamente');
     }
 
-    // 🗑 Eliminar
     public function destroy(Genero $genero)
     {
         $genero->delete();

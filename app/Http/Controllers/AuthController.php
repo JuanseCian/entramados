@@ -61,7 +61,6 @@ class AuthController extends Controller
             $request->session()->regenerate();
             $user = Auth::user();
 
-
             if ($user->nivel_id == 1) {
                 return view('auth.sin_permiso');
             } elseif ($user->nivel_id == 3) {
@@ -92,8 +91,6 @@ class AuthController extends Controller
         $emailExists = User::where('email', $request->email)->exists();
         return response()->json(!$emailExists);
     }
-
-
 
 }
 

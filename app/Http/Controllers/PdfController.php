@@ -9,9 +9,7 @@ use ZipArchive;
 
 class PdfController extends Controller
 {
-    /**
-     * Mostrar listado de actas de un legajo
-     */
+
     public function listarPorLegajo($legajoId)
     {
         $legajo = Legajo::findOrFail($legajoId);
@@ -26,9 +24,6 @@ class PdfController extends Controller
         return view('legajo.listar', compact('legajo', 'actas'));
     }
 
-    /**
-     * Descargar una acta individual
-     */
     public function descargarActa($actaId)
     {
         $acta = Acta::findOrFail($actaId);
@@ -43,9 +38,6 @@ class PdfController extends Controller
         return response()->download($ruta, basename($ruta));
     }
 
-    /**
-     * Descargar todas las actas de un legajo en un ZIP
-     */
     public function descargarZipPorLegajo($legajoId)
     {
         $legajo = Legajo::findOrFail($legajoId);

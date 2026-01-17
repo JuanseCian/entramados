@@ -41,14 +41,12 @@ class IntervencionController extends Controller
             'archivos.*' => 'mimes:pdf,jpg,jpeg,png|max:4096',
         ]);
 
-        // 📁 Carpeta del legajo
         $carpetaLegajo = public_path('archivos/legajo_' . $request->legajo_id);
 
         if (!File::exists($carpetaLegajo)) {
             File::makeDirectory($carpetaLegajo, 0755, true);
         }
 
-        // 1️⃣ Guardar intervención
         $intervencion = Intervencion::create($request->only([
             'legajo_id',
             'fecha',
@@ -59,7 +57,6 @@ class IntervencionController extends Controller
             'descripcion',
         ]));
 
-        // 2️⃣ Guardar archivos adjuntos
         if ($request->hasFile('archivos')) {
             foreach ($request->file('archivos') as $archivo) {
 
@@ -74,7 +71,6 @@ class IntervencionController extends Controller
             }
         }
 
-        // 3️⃣ Generar Word automáticamente
         $phpWord = new PhpWord();
         $section = $phpWord->addSection();
 
@@ -133,28 +129,29 @@ class IntervencionController extends Controller
     }
 
     public function update(Request $request, $id)
-    {
-        $request->validate([
-            'fecha' => 'required|date',
-            'derivacion_id' => 'required|exists:derivacion,id',
-            'problematica_id' => 'required|exists:problematica,id',
-            'sub_problematica_id' => 'nullable|exists:sub_problematica,id',
-            'tipo_intervencion_id' => 'required|exists:tipo_intervencion,id',
-            'descripcion' => 'required|string',
-        ]);
+{
+    $request->validate([
+        'fecha' => 'required|date',
+        'derivacion_id' => 'required|exists:derivacion,id',
+        'problematica_id' => 'required|exists:problematica,id',
+        'sub_problematica_id' => 'nullable|exists:sub_problematica,id',
+        'tipo_intervencion_id' => 'required|exists:tipo_intervencion,id',
+        'descripcion' => 'required|string',
+    ]);
 
-        $intervencion = Intervencion::findOrFail($id);
+    $intervencion = Intervencion::findOrFail($id);
 
-        $intervencion->update([
-            'fecha' => $request->fecha,
-            'derivacion_id' => $request->derivacion_id,
-            'problematica_id' => $request->problematica_id,
-            'sub_problematica_id' => $request->sub_problematica_id,
-            'descripcion' => $request->descripcion,
-        ]);
+    $intervencion->update([
+        'fecha' => $request->fecha,
+        'derivacion_id' => $request->derivacion_id,
+        'problematica_id' => $request->problematica_id,
+        'sub_problematica_id' => $request->sub_problematica_id,
+        'tipo_intervencion_id' => $request->tipo_intervencion_id,
+        'descripcion' => $request->descripcion,
+    ]);
 
-        return redirect()
-            ->route('legajo.edit', $intervencion->legajo_id)
-            ->with('success', 'Intervención actualizada correctamente');
-    }
+    return redirect()
+        ->route('legajo.edit', $intervencion->legajo_id)
+        ->with('success', 'Intervención actualizada correctamente');
+}
 }

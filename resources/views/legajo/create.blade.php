@@ -877,7 +877,6 @@ $(document).ready(function() {
     });
 });
 </script>
-
 <script>
     const formLegajo = document.getElementById('form-legajo')
 

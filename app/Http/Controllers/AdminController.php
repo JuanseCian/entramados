@@ -1,7 +1,5 @@
 <?php
 
-
-
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
@@ -17,9 +15,6 @@ class AdminController extends Controller
   
         $usuariosPendientes = User::whereNull('aprobado')->get();
        
-
-
-
         $nivel = DB::table('nivel')->get();
 
         return view('usuarios.aprobar-usuario', compact('usuariosPendientes','nivel'));
@@ -29,14 +24,11 @@ class AdminController extends Controller
     {
 
         $usuario = User::findOrFail($id);
-
-
         $usuario->aprobado = true;
         $usuario->nivel_id = $request->input('nivel_id');
         $usuario->save();
 
         return redirect()->route('usuarios.pendientes')->with('success', 'Usuario aprobado correctamente.');
     }
-
 
 }

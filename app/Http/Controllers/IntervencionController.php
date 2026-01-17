@@ -112,4 +112,49 @@ class IntervencionController extends Controller
             ->route('legajo.edit', $intervencion->legajo_id)
             ->with('success', 'Intervención creada.');
     }
+      public function edit($id)
+    {
+        $intervencion = Intervencion::findOrFail($id);
+        $legajo = $intervencion->legajo;
+
+        $derivaciones = Derivacion::orderBy('descripcion')->get();
+        $problematicas = Problematica::orderBy('nombre')->get();
+        $subProblematicas = SubProblematica::orderBy('nombre')->get();
+        $tiposIntervencion = TipoIntervencion::orderBy('nombre')->get();
+
+        return view('intervencion.edit', compact(
+            'intervencion',
+            'legajo',
+            'derivaciones',
+            'problematicas',
+            'subProblematicas',
+            'tiposIntervencion'
+        ));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'fecha' => 'required|date',
+            'derivacion_id' => 'required|exists:derivacion,id',
+            'problematica_id' => 'required|exists:problematica,id',
+            'sub_problematica_id' => 'nullable|exists:sub_problematica,id',
+            'tipo_intervencion_id' => 'required|exists:tipo_intervencion,id',
+            'descripcion' => 'required|string',
+        ]);
+
+        $intervencion = Intervencion::findOrFail($id);
+
+        $intervencion->update([
+            'fecha' => $request->fecha,
+            'derivacion_id' => $request->derivacion_id,
+            'problematica_id' => $request->problematica_id,
+            'sub_problematica_id' => $request->sub_problematica_id,
+            'descripcion' => $request->descripcion,
+        ]);
+
+        return redirect()
+            ->route('legajo.edit', $intervencion->legajo_id)
+            ->with('success', 'Intervención actualizada correctamente');
+    }
 }

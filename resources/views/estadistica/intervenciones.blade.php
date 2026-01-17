@@ -4,6 +4,9 @@
 <div class="container">
     <h3 class="mb-4">📈 Estadísticas de Intervenciones</h3>
 
+    <div class="alert alert-success">
+        <strong>Total de intervenciones cargadas:</strong> {{ $totalIntervenciones }}
+    </div>
     {{-- RESUMEN --}}
     <div class="alert alert-info">
         <strong>Legajos completos cargados:</strong> {{ $legajosCompletos }}
@@ -53,10 +56,17 @@
                 <div class="col-md-2 d-flex align-items-end">
                     <button class="btn btn-primary w-100">Filtrar</button>
                 </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <a href="{{ route('estadistica.intervenciones.export', request()->query()) }}"
+                    class="btn btn-success w-100">
+                    ⬇️ Descargar
+                    </a>
+                </div>
 
             </form>
         </div>
     </div>
+    
 
     {{-- GRAFICO + SELECTOR --}}
     <div class="card">

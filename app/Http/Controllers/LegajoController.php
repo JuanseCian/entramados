@@ -7,6 +7,7 @@ use App\Models\Localidad;
 use App\Models\Barrio; 
 use App\Models\Cud;
 use App\Models\Encargado;
+use App\Models\Genero;
 use App\Models\Problematica;
 use App\Models\SubProblematica;
 use App\Models\ReferenteFamiliar;
@@ -24,8 +25,23 @@ class LegajoController extends Controller
         $problemas = DB::table('problematica')->whereNull('deleted_by')->get();
         $subProblematicas = DB::table('sub_problematica')->whereNull('deleted_by')->get();
         $localidades = Localidad::all(); 
-    
-        return view('legajo.create', compact('localidades', 'encargados', 'problemas', 'subProblematicas'));
+        $generos = Genero::all();
+
+        return view('legajo.create', compact('localidades', 'encargados', 'problemas', 'subProblematicas', 'generos'));
+    }
+
+    public function getBarrios($localidad_id)
+    {
+        // Busca los barrios que pertenezcan a esa localidad
+        $barrios = \App\Models\Barrio::where('id_localidad', $localidad_id)->get();
+        return response()->json($barrios);
+    }
+
+    public function getSubProblematicas($problematica_id)
+    {
+        // Busca las subproblemáticas de la problemática seleccionada
+        $sub = \App\Models\SubProblematica::where('id_problematica', $problematica_id)->get();
+        return response()->json($sub);
     }
 
     public function search(Request $request)
@@ -49,6 +65,7 @@ class LegajoController extends Controller
             'nombre' => 'required|string|max:30',
             'apellido' => 'required|string|max:30',
             'dni' => 'required|integer',
+            'id_genero' => 'required|exists:genero,id',
             'fecha_ingreso' => 'required|date',
             'motivo_ingreso' => 'required|string',
             'id_referente_familiar' => 'nullable|integer',

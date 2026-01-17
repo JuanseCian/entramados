@@ -322,9 +322,9 @@ border: 1px solid rgba(255, 255, 255, 0.8); /* Borde blanco con 50% de opacidad 
  /* home  */
 
 .text-large{
-    margin-top: 25px;
+    margin-top: 10px;
     font-size: 1.6rem;
-    color: #295f74f7;
+    color: #32b8adf7;
     font-weight: bold;
 }
 .separador{

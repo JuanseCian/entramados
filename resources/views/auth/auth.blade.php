@@ -10,7 +10,7 @@
     <style>
         /* 1. Mantenemos el fondo pero permitimos que el contenido dicte la altura */
         body { 
-            background-image: url('{{ asset('assets/img/fondo-body.png') }}'); 
+            background-image: url('{{ asset('assets/img/fondo_entramados.jpeg') }}'); 
             background-attachment: fixed; /* Para que el fondo no se mueva al hacer scroll */
             background-size: cover;
             min-height: 100vh; 

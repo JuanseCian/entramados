@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Jan 16, 2026 at 06:31 PM
+-- Generation Time: Jan 17, 2026 at 12:45 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -205,7 +205,8 @@ INSERT INTO `cud` (`id`, `numero_cud`, `provincia`, `observaciones`, `vigencia`,
 (66, '15', 'Río Negro', 'nose', '2024-01-13', '2025-04-04', '2024-10-24 02:16:26', NULL, NULL, NULL, NULL),
 (67, '16643788', 'Buenos Aires', 'nn', '2021-04-08', '2024-04-08', '2024-10-24 07:09:58', NULL, NULL, '2024-10-24 07:09:58', NULL),
 (68, 'N arg-01-00016643788-20121309-20150708-NQN-249', 'Buenos Aires', 'NN', '2021-04-08', '2024-04-08', '2024-10-24 07:29:20', NULL, NULL, '2024-10-24 07:29:20', NULL),
-(69, 'N arg-01-00016643788-20121309-20150708-NQN-223', 'Buenos Aires', 'NN', '2019-06-15', '2022-06-15', '2024-10-24 07:37:46', NULL, NULL, '2024-10-24 07:37:46', NULL);
+(69, 'N arg-01-00016643788-20121309-20150708-NQN-223', 'Buenos Aires', 'NN', '2019-06-15', '2022-06-15', '2024-10-24 07:37:46', NULL, NULL, '2024-10-24 07:37:46', NULL),
+(70, '8971227121', 'Buenos Aires', 'lala', '2026-01-05', '2026-01-23', '2026-01-17 02:01:36', NULL, NULL, '2026-01-17 02:01:36', NULL);
 
 -- --------------------------------------------------------
 
@@ -317,6 +318,27 @@ CREATE TABLE `failed_jobs` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `genero`
+--
+
+CREATE TABLE `genero` (
+  `id` int NOT NULL,
+  `descripcion` varchar(10) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `genero`
+--
+
+INSERT INTO `genero` (`id`, `descripcion`, `created_at`, `updated_at`) VALUES
+(1, 'HOMBRE', NULL, '2026-01-17 04:06:28'),
+(2, 'MUJER', NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `intervenciones`
 --
 
@@ -370,13 +392,14 @@ CREATE TABLE `legajo` (
   `nombre` varchar(700) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `apellido` varchar(30) DEFAULT NULL,
   `dni` varchar(15) NOT NULL,
+  `id_genero` int DEFAULT NULL,
   `fecha_ingreso` date NOT NULL,
   `motivo_ingreso` text NOT NULL,
   `id_referente_familiar` int DEFAULT NULL,
   `id_encargado` int NOT NULL,
   `id_localidad` int NOT NULL,
   `fecha_nacimiento` date NOT NULL,
-  `telefono` int DEFAULT NULL,
+  `telefono` varchar(30) DEFAULT NULL,
   `direccion` varchar(70) NOT NULL,
   `id_barrio` int DEFAULT NULL,
   `id_cud` int DEFAULT NULL,
@@ -394,14 +417,17 @@ CREATE TABLE `legajo` (
 -- Dumping data for table `legajo`
 --
 
-INSERT INTO `legajo` (`id`, `nombre`, `apellido`, `dni`, `fecha_ingreso`, `motivo_ingreso`, `id_referente_familiar`, `id_encargado`, `id_localidad`, `fecha_nacimiento`, `telefono`, `direccion`, `id_barrio`, `id_cud`, `id_problematica`, `id_sub`, `numero`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
-(53, 'BRAIAN', 'BRANDT', '56883967', '2024-08-14', 'MALTRATO - FISICO POR PARTE DE ADULTO/S RESPONSABLE', 25, 8, 5, '2018-03-21', NULL, 'CHOPIN Nº170', 2, NULL, 3, 12, '41705624', '2024-10-24 03:27:29', NULL, NULL, NULL, NULL),
-(54, 'JUANA', 'ACOSTA', '48568775', '2008-03-21', 'Negligencia', 26, 7, 5, '2008-08-31', NULL, 'Belgrano 1061', 43, NULL, 4, 17, '41730324', '2024-10-24 03:33:22', NULL, NULL, NULL, NULL),
-(55, 'TRINIDAD', 'ZANZO GOROSITO', '59165892', '2024-07-17', 'MALTRATO - FISICO POR PARTE DE ADULTO/S RESPONSABLE', 27, 8, 5, '2022-12-28', NULL, 'MORIDANI 1260', 72, NULL, 3, 12, '41863624', '2024-10-24 03:38:50', NULL, NULL, NULL, NULL),
-(56, 'ALONDRA', 'ACOSTA', '54513179', '2024-07-23', 'FALTA DE ACCESO A SERVICIOS-EDUCACION', NULL, 6, 5, '2015-03-09', NULL, 'B Cavalli', 1, 68, 8, 35, '414304/24', '2024-10-24 04:30:03', NULL, NULL, NULL, NULL),
-(58, 'JUAN', 'CIAN', '45032239', '2025-12-23', 'no se', 30, 3, 5, '2025-12-04', NULL, 'Almafuerte 748', 8, NULL, 4, 17, 'SNSN1', '2025-12-29 15:19:11', NULL, NULL, NULL, NULL),
-(59, 'HOLA', 'CAROLA', '12345678', '2025-12-23', 'tgrtjgrj', NULL, 9, 5, '2014-02-11', NULL, 'Almafuerte 748', 32, NULL, 13, 56, 'SNSN2', '2026-01-04 14:21:53', NULL, NULL, NULL, NULL),
-(60, 'pep', 'lolo', '214114', '2026-01-24', 'sqs', NULL, 3, 5, '2026-01-01', 313131, 'Almafuerte 749', 17, NULL, 13, 57, 'snsn4', '2026-01-15 22:49:36', NULL, NULL, NULL, NULL);
+INSERT INTO `legajo` (`id`, `nombre`, `apellido`, `dni`, `id_genero`, `fecha_ingreso`, `motivo_ingreso`, `id_referente_familiar`, `id_encargado`, `id_localidad`, `fecha_nacimiento`, `telefono`, `direccion`, `id_barrio`, `id_cud`, `id_problematica`, `id_sub`, `numero`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
+(53, 'BRAIAN', 'BRANDT', '56883967', NULL, '2024-08-14', 'MALTRATO - FISICO POR PARTE DE ADULTO/S RESPONSABLE', 25, 8, 5, '2018-03-21', NULL, 'CHOPIN Nº170', 2, NULL, 3, 12, '41705624', '2024-10-24 03:27:29', NULL, NULL, NULL, NULL),
+(54, 'JUANA', 'ACOSTA', '48568775', NULL, '2008-03-21', 'Negligencia', 26, 7, 5, '2008-08-31', NULL, 'Belgrano 1061', 43, NULL, 4, 17, '41730324', '2024-10-24 03:33:22', NULL, NULL, NULL, NULL),
+(55, 'TRINIDAD', 'ZANZO GOROSITO', '59165892', NULL, '2024-07-17', 'MALTRATO - FISICO POR PARTE DE ADULTO/S RESPONSABLE', 27, 8, 5, '2022-12-28', NULL, 'MORIDANI 1260', 72, NULL, 3, 12, '41863624', '2024-10-24 03:38:50', NULL, NULL, NULL, NULL),
+(56, 'ALONDRA', 'ACOSTA', '54513179', NULL, '2024-07-23', 'FALTA DE ACCESO A SERVICIOS-EDUCACION', NULL, 6, 5, '2015-03-09', NULL, 'B Cavalli', 1, 68, 8, 35, '414304/24', '2024-10-24 04:30:03', NULL, NULL, NULL, NULL),
+(58, 'JUAN', 'CIAN', '45032239', NULL, '2025-12-23', 'no se', 30, 3, 5, '2025-12-04', NULL, 'Almafuerte 748', 8, NULL, 4, 17, 'SNSN1', '2025-12-29 15:19:11', NULL, NULL, NULL, NULL),
+(59, 'HOLA', 'CAROLA', '12345678', NULL, '2025-12-23', 'tgrtjgrj', NULL, 9, 5, '2014-02-11', NULL, 'Almafuerte 748', 32, NULL, 13, 56, 'SNSN2', '2026-01-04 14:21:53', NULL, NULL, NULL, NULL),
+(60, 'pep', 'lolo', '214114', NULL, '2026-01-24', 'sqs', NULL, 3, 5, '2026-01-01', '313131', 'Almafuerte 749', 17, NULL, 13, 57, 'snsn4', '2026-01-15 22:49:36', NULL, NULL, NULL, NULL),
+(61, 'Dani', 'Abal', '41899221', NULL, '2026-01-15', 'jaja', NULL, 9, 5, '2025-02-06', '33649', 'jujuy 432', 63, 70, 1, 1, 'snsn6', '2026-01-16 23:02:50', NULL, NULL, NULL, NULL),
+(62, 'Enzo', 'Castonjauregui', '315596672', NULL, '2026-01-17', 'sasaas', NULL, 9, 5, '2026-01-15', '03364318066', 'jujuy 432', 63, NULL, 1, 1, 'snsn7', '2026-01-16 23:28:43', NULL, NULL, NULL, NULL),
+(63, 'nana', 'lala', '21121212', NULL, '2026-01-16', 'qwq', NULL, 8, 5, '2026-01-01', '21212121213', 'ALVERAR N° 814', 63, NULL, 15, 62, 'snsn8', '2026-01-16 23:29:46', NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -1176,6 +1202,12 @@ ALTER TABLE `failed_jobs`
   ADD UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`);
 
 --
+-- Indexes for table `genero`
+--
+ALTER TABLE `genero`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `intervenciones`
 --
 ALTER TABLE `intervenciones`
@@ -1299,7 +1331,7 @@ ALTER TABLE `barrio`
 -- AUTO_INCREMENT for table `cud`
 --
 ALTER TABLE `cud`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=70;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=71;
 
 --
 -- AUTO_INCREMENT for table `derivacion`
@@ -1320,6 +1352,12 @@ ALTER TABLE `failed_jobs`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `genero`
+--
+ALTER TABLE `genero`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
 -- AUTO_INCREMENT for table `intervenciones`
 --
 ALTER TABLE `intervenciones`
@@ -1329,7 +1367,7 @@ ALTER TABLE `intervenciones`
 -- AUTO_INCREMENT for table `legajo`
 --
 ALTER TABLE `legajo`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=64;
 
 --
 -- AUTO_INCREMENT for table `localidad`

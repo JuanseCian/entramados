@@ -133,28 +133,29 @@ class IntervencionController extends Controller
     }
 
     public function update(Request $request, $id)
-    {
-        $request->validate([
-            'fecha' => 'required|date',
-            'derivacion_id' => 'required|exists:derivacion,id',
-            'problematica_id' => 'required|exists:problematica,id',
-            'sub_problematica_id' => 'nullable|exists:sub_problematica,id',
-            'tipo_intervencion_id' => 'required|exists:tipo_intervencion,id',
-            'descripcion' => 'required|string',
-        ]);
+{
+    $request->validate([
+        'fecha' => 'required|date',
+        'derivacion_id' => 'required|exists:derivacion,id',
+        'problematica_id' => 'required|exists:problematica,id',
+        'sub_problematica_id' => 'nullable|exists:sub_problematica,id',
+        'tipo_intervencion_id' => 'required|exists:tipo_intervencion,id',
+        'descripcion' => 'required|string',
+    ]);
 
-        $intervencion = Intervencion::findOrFail($id);
+    $intervencion = Intervencion::findOrFail($id);
 
-        $intervencion->update([
-            'fecha' => $request->fecha,
-            'derivacion_id' => $request->derivacion_id,
-            'problematica_id' => $request->problematica_id,
-            'sub_problematica_id' => $request->sub_problematica_id,
-            'descripcion' => $request->descripcion,
-        ]);
+    $intervencion->update([
+        'fecha' => $request->fecha,
+        'derivacion_id' => $request->derivacion_id,
+        'problematica_id' => $request->problematica_id,
+        'sub_problematica_id' => $request->sub_problematica_id,
+        'tipo_intervencion_id' => $request->tipo_intervencion_id,
+        'descripcion' => $request->descripcion,
+    ]);
 
-        return redirect()
-            ->route('legajo.edit', $intervencion->legajo_id)
-            ->with('success', 'Intervención actualizada correctamente');
-    }
+    return redirect()
+        ->route('legajo.edit', $intervencion->legajo_id)
+        ->with('success', 'Intervención actualizada correctamente');
+}
 }

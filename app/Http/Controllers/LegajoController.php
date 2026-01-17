@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Legajo; 
-use App\Models\Localidad; 
-use App\Models\Barrio; 
+use App\Models\Legajo;
+use App\Models\Localidad;
+use App\Models\Barrio;
 use App\Models\Cud;
 use App\Models\Encargado;
 use App\Models\Genero;
@@ -12,10 +12,11 @@ use App\Models\Problematica;
 use App\Models\SubProblematica;
 use App\Models\ReferenteFamiliar;
 use App\Models\Acta;
-use App\Models\TipoIntervencion;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use PhpOffice\PhpWord\PhpWord;
+use PhpOffice\PhpWord\IOFactory;
 
 class LegajoController extends Controller
 {
@@ -24,23 +25,27 @@ class LegajoController extends Controller
         $encargados = DB::table('encargado')->whereNull('deleted_by')->get();
         $problemas = DB::table('problematica')->whereNull('deleted_by')->get();
         $subProblematicas = DB::table('sub_problematica')->whereNull('deleted_by')->get();
-        $localidades = Localidad::all(); 
+        $localidades = Localidad::all();
         $generos = Genero::all();
 
-        return view('legajo.create', compact('localidades', 'encargados', 'problemas', 'subProblematicas', 'generos'));
+        return view('legajo.create', compact(
+            'localidades',
+            'encargados',
+            'problemas',
+            'subProblematicas',
+            'generos'
+        ));
     }
 
     public function getBarrios($localidad_id)
     {
-        // Busca los barrios que pertenezcan a esa localidad
-        $barrios = \App\Models\Barrio::where('id_localidad', $localidad_id)->get();
+        $barrios = Barrio::where('id_localidad', $localidad_id)->get();
         return response()->json($barrios);
     }
 
     public function getSubProblematicas($problematica_id)
     {
-        // Busca las subproblemáticas de la problemática seleccionada
-        $sub = \App\Models\SubProblematica::where('id_problematica', $problematica_id)->get();
+        $sub = SubProblematica::where('id_problematica', $problematica_id)->get();
         return response()->json($sub);
     }
 
@@ -56,6 +61,12 @@ class LegajoController extends Controller
             ->get();
 
         return view('legajo.index', compact('legajos', 'q'));
+    }
+
+    public function index()
+    {
+        $legajos = Legajo::all();
+        return view('legajo.index', compact('legajos'));
     }
 
     public function store(Request $request)
@@ -79,25 +90,76 @@ class LegajoController extends Controller
         ]);
 
         $exists = DB::table('legajo')
-            ->where('numero', $request->input('numero'))
-            ->orWhere('dni', $request->input('dni'))
+            ->where('numero', $request->numero)
+            ->orWhere('dni', $request->dni)
             ->exists();
 
         if ($exists) {
-            return redirect()->back()->withErrors([
-                'numero' => 'El número de legajo o el DNI ya están registrados.'
-            ])->withInput();
+            return redirect()->back()
+                ->withErrors(['numero' => 'El número de legajo o el DNI ya están registrados.'])
+                ->withInput();
         }
 
+        /* 1️⃣ Guardar legajo */
         DB::table('legajo')->insert($request->except('_token'));
 
-        return redirect()->route('legajo.index')->with('success', 'Legajo creado correctamente.');
-    }
+        $legajo = Legajo::where('numero', $request->numero)->firstOrFail();
 
-    public function index()
-    {
-        $legajos = Legajo::all();
-        return view('legajo.index', compact('legajos')); 
+        /* 2️⃣ Crear carpeta */
+        $carpetaLegajo = public_path('archivos/legajo_' . $legajo->id);
+
+        if (!File::exists($carpetaLegajo)) {
+            File::makeDirectory($carpetaLegajo, 0755, true);
+        }
+
+        /* 3️⃣ Generar Word */
+        $phpWord = new PhpWord();
+        $section = $phpWord->addSection();
+
+        $section->addText(
+            'LEGAJO N° ' . $legajo->numero,
+            ['bold' => true, 'size' => 16]
+        );
+
+        $section->addTextBreak(1);
+        $section->addText('Apellido y Nombre: ' . $legajo->apellido . ', ' . $legajo->nombre);
+        $section->addText('DNI: ' . $legajo->dni);
+        $section->addText('Fecha de nacimiento: ' . $legajo->fecha_nacimiento);
+        $section->addText('Género: ' . optional($legajo->genero)->nombre);
+
+        $section->addTextBreak(1);
+        $section->addText('Fecha de ingreso: ' . $legajo->fecha_ingreso);
+        $section->addText('Motivo de ingreso:', ['bold' => true]);
+        $section->addText($legajo->motivo_ingreso);
+
+        $section->addTextBreak(1);
+        $section->addText('Dirección: ' . $legajo->direccion);
+        $section->addText('Localidad: ' . optional($legajo->localidad)->nombre);
+        $section->addText('Barrio: ' . optional($legajo->barrio)->nombre);
+
+        $section->addTextBreak(1);
+        $section->addText('Problemática: ' . optional($legajo->problematica)->nombre);
+
+        if ($legajo->subProblematica) {
+            $section->addText('Sub-problemática: ' . $legajo->subProblematica->nombre);
+        }
+
+        /* 4️⃣ Guardar Word */
+        $nombreWord = 'legajo_' . $legajo->id . '.docx';
+        $rutaWord = $carpetaLegajo . '/' . $nombreWord;
+
+        IOFactory::createWriter($phpWord, 'Word2007')->save($rutaWord);
+
+        /* 5️⃣ Guardar en actas */
+        Acta::create([
+            'nombre' => $nombreWord,
+            'id_legajo' => $legajo->id,
+            'ruta' => 'archivos/legajo_' . $legajo->id . '/' . $nombreWord,
+        ]);
+
+        return redirect()
+            ->route('legajo.index')
+            ->with('success', 'Legajo creado y acta generada correctamente.');
     }
 
     public function edit($id)
@@ -112,8 +174,14 @@ class LegajoController extends Controller
         $subProblematicas = SubProblematica::all();
 
         return view('legajo.edit', compact(
-            'legajo', 'localidades', 'barrios', 'cuds',
-            'encargados', 'problematicas', 'subProblematicas', 'referenteFamiliar'
+            'legajo',
+            'localidades',
+            'barrios',
+            'cuds',
+            'encargados',
+            'problematicas',
+            'subProblematicas',
+            'referenteFamiliar'
         ));
     }
 
@@ -138,16 +206,21 @@ class LegajoController extends Controller
             'id_sub' => 'nullable|integer',
         ]);
 
-        $legajo->update($request->except(['_token']));
+        $legajo->update($request->except('_token'));
 
-        return redirect()->route('legajo.index')->with('success', 'Legajo actualizado con éxito');
+        return redirect()
+            ->route('legajo.index')
+            ->with('success', 'Legajo actualizado con éxito');
     }
 
     public function destroy($id)
     {
-        $legajo = Legajo::findOrFail($id); 
-        $legajo->delete(); 
-        return redirect()->route('legajo.index')->with('success', 'Legajo eliminado con éxito');
+        $legajo = Legajo::findOrFail($id);
+        $legajo->delete();
+
+        return redirect()
+            ->route('legajo.index')
+            ->with('success', 'Legajo eliminado con éxito');
     }
 
     /**

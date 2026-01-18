@@ -171,7 +171,7 @@ class LegajoController extends Controller
 
         return view('legajo.edit', compact(
             'legajo', 'localidades', 'barrios', 'cuds',
-            'encargados', 'problematicas', 'subProblematicas', 'referenteFamiliar'
+            'encargados', 'problematicas', 'subProblematicas', 'referenteFamiliar', 'generos'
         ));
     }
 

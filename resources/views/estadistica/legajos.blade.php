@@ -45,6 +45,18 @@
                     </select>
                 </div>
 
+                <div class="col-md-3">
+                    <label>Género</label>
+                    <select name="genero_id" class="form-control">
+                        <option value="">Todos</option>
+                        @foreach($generos as $g)
+                            <option value="{{ $g->id }}" {{ request('genero_id') == $g->id ? 'selected' : '' }}>
+                                {{ $g->descripcion }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
 
                 <div class="col-md-2">
                     <label>Edad</label>
@@ -106,6 +118,31 @@
         </div>
     </div>
 
+    {{-- DETALLE POR GENERO --}}
+    <div class="card mt-4">
+        <div class="card-header">👤 Casos por Género</div>
+        <div class="card-body">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Género</th>
+                        <th class="text-center">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($statsPorGenero as $g)
+                        <tr>
+                            <td>{{ $g->genero }}</td>
+                            <td class="text-center fw-bold">{{ $g->total }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    {{-- DETALLE POR BARRIO --}}
     <div class="card mt-4">
         <div class="card-header">🏘️ Casos por Barrio</div>
         <div class="card-body p-2">

@@ -102,9 +102,31 @@
                     </ul> 
                 </li> 
                 <li class="sidebar-item">
-                <a href="{{ route('encargado.index') }}" class="sidebar-link">
-                <i class="fa-regular fa-address-book"></i>
+                    <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse"
+                        data-bs-target="#auth" aria-expanded="false" aria-controls="auth">
+                        <i class="fa-solid fa-map-location-dot" style="font-size:18px;"></i>
+                        <span>Zonas y Barrios</span>
+                    </a>
+                    <ul id="auth" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                            
+                            <li class="sidebar-item">
+                                <a href="{{ route('zona_barrio.index') }}" class="sidebar-link">Zonas</a>
+                            </li>
+                            <li class="sidebar-item">
+                                <a href="{{ route('barrio.index') }}" class="sidebar-link">Barrios</a>
+                            </li>
+                        </ul> 
+                </li> 
+                <li class="sidebar-item">
+                    <a href="{{ route('encargado.index') }}" class="sidebar-link">
+                        <i class="fa-regular fa-address-book"></i>
                         <span>Encargado</span>
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="{{ route('genero.index') }}" class="sidebar-link">
+                        <i class="fa-solid fa-transgender"></i>
+                        <span>Genero</span>
                     </a>
                 </li>
                 <li class="sidebar-item">

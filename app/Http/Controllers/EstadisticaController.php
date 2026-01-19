@@ -6,6 +6,7 @@ use App\Models\Legajo;
 use App\Models\Genero;
 use App\Models\Intervencion;
 use App\Models\Barrio;
+use App\Models\ZonaBarrio; 
 use App\Models\Problematica;
 use App\Models\SubProblematica;
 use DB;
@@ -59,6 +60,30 @@ class EstadisticaController extends Controller
             ->groupBy('problematica.nombre', 'sub_problematica.nombre')
             ->get();
 
+
+        // 🗺️ Por zona > barrio > problemática
+        $statsPorZona = Legajo::query()
+            ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id')
+            ->join('zona_barrio', 'barrio.zona_barrio_id', '=', 'zona_barrio.id')
+            ->join('problematica', 'legajo.id_problematica', '=', 'problematica.id')
+            ->join('sub_problematica', 'legajo.id_sub', '=', 'sub_problematica.id')
+            ->select(
+                'zona_barrio.nombre as zona',
+                'barrio.nombre as barrio',
+                'problematica.nombre as problematica',
+                'sub_problematica.nombre as sub_problematica',
+                DB::raw('COUNT(*) as total')
+            )
+            ->groupBy(
+                'zona_barrio.nombre',
+                'barrio.nombre',
+                'problematica.nombre',
+                'sub_problematica.nombre'
+            )
+            ->orderBy('zona_barrio.nombre')
+            ->orderBy('barrio.nombre')
+            ->get();
+
         // 🏘️ Por barrio
         $statsPorBarrio = Legajo::query()
             ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id')
@@ -93,6 +118,7 @@ class EstadisticaController extends Controller
 
         return view('estadistica.legajos', compact(
             'stats',
+            'statsPorZona',
             'statsPorBarrio',
             'detallePorBarrio',
             'statsPorGenero',

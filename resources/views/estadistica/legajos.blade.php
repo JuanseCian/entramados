@@ -142,44 +142,68 @@
     </div>
 
 
-    {{-- DETALLE POR BARRIO --}}
+    {{-- DETALLE POR ZONA / BARRIO --}}
     <div class="card mt-4">
-        <div class="card-header">🏘️ Casos por Barrio</div>
+        <div class="card-header">🗺️ Casos por Zona y Barrio</div>
         <div class="card-body p-2">
 
-            <div class="accordion" id="accordionBarrios">
+            <div class="accordion" id="accordionZonas">
 
-                @foreach($statsPorBarrio as $index => $barrio)
-                    <div class="accordion-item border-0 mb-1">
-                        
+                @foreach($statsPorZona->groupBy('zona') as $zona => $barriosZona)
+                    <div class="accordion-item border-0 mb-2">
+
+                        {{-- ZONA --}}
                         <div class="barrio-row">
-                            <div class="barrio-header barrio-btn" data-target="#collapse{{ $index }}">
-                                <span class="barrio-title">{{ $barrio->barrio }}</span>
-                                <span class="barrio-total">{{ $barrio->total }}</span>
+                            <div class="barrio-header barrio-btn fw-bold" data-target="#zona{{ \Str::slug($zona) }}">
+                                <span class="barrio-title">📍 {{ $zona }}</span>
+                                <span class="barrio-total">
+                                    {{ $barriosZona->sum('total') }}
+                                </span>
                                 <i class="bi bi-chevron-down chevron-icon"></i>
                             </div>
 
-                            <div id="collapse{{ $index }}" class="barrio-collapse collapse">
-                                <table class="table barrio-table mb-0">
-                                    <thead>
-                                        <tr>
-                                            <td><strong>Problemática</strong></td>
-                                            <td><strong>Sub-problemática</strong></td>
-                                            <td><strong>Total</strong></td>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach($detallePorBarrio->where('barrio', $barrio->barrio) as $d)
-                                            <tr>
-                                                <td>{{ $d->problematica }}</td>
-                                                <td>{{ $d->sub_problematica }}</td>
-                                                <td class="text-center fw-bold">{{ $d->total }}</td>
-                                            </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
+                            <div id="zona{{ \Str::slug($zona) }}" class="barrio-collapse collapse">
+
+                                {{-- BARRIOS DENTRO DE ZONA --}}
+                                @foreach($barriosZona->groupBy('barrio') as $barrio => $items)
+                                    <div class="barrio-row ms-3">
+
+                                        <div class="barrio-header barrio-btn" data-target="#barrio{{ \Str::slug($zona.$barrio) }}">
+                                            <span class="barrio-title">🏘️ {{ $barrio }}</span>
+                                            <span class="barrio-total">
+                                                {{ $items->sum('total') }}
+                                            </span>
+                                            <i class="bi bi-chevron-down chevron-icon"></i>
+                                        </div>
+
+                                        <div id="barrio{{ \Str::slug($zona.$barrio) }}" class="barrio-collapse collapse">
+
+                                            <table class="table barrio-table mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <td><strong>Problemática</strong></td>
+                                                        <td><strong>Sub-problemática</strong></td>
+                                                        <td><strong>Total</strong></td>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach($items as $d)
+                                                        <tr>
+                                                            <td>{{ $d->problematica }}</td>
+                                                            <td>{{ $d->sub_problematica }}</td>
+                                                            <td class="text-center fw-bold">{{ $d->total }}</td>
+                                                        </tr>
+                                                    @endforeach
+                                                </tbody>
+                                            </table>
+
+                                        </div>
+                                    </div>
+                                @endforeach
+
                             </div>
                         </div>
+
                     </div>
                 @endforeach
 
@@ -187,6 +211,7 @@
 
         </div>
     </div>
+
 
     
 </div>

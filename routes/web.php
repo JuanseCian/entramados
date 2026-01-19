@@ -104,7 +104,9 @@ Route::resource('referente_familiar', ReferenteFamiliarController::class);
 Route::get('referente_familiar/{id}/edit', [ReferenteFamiliarController::class, 'edit'])->name('referente_familiar.edit');
 
 
-
+Route::middleware(['auth'])->group(function () {
+    Route::resource('barrio', BarrioController::class);
+});
 Route::get('/get-barrios', [LegajoController::class, 'getBarrios'])->name('getBarrios');
 
 
@@ -155,3 +157,6 @@ require __DIR__.'/estadistica.php';
 
 //rutas de Genero
 require __DIR__.'/genero.php';
+
+//rutas de ZonaBarrio
+require __DIR__.'/zonabarrio.php';

@@ -208,6 +208,7 @@
 
 
 
+
     <div class="col-md-12 mb-3">
                             <br>
                             <label for="motivo" class="form-label">Motivo del ingreso</label>
@@ -475,7 +476,48 @@
 </div>
 </div>
 
+<script>
+document.addEventListener('DOMContentLoaded', function () {
 
+    document.getElementById('addCausa').addEventListener('click', function () {
+
+        const select = document.getElementById('causa_select');
+        const causaId = select.value;
+        const causaText = select.options[select.selectedIndex]?.text;
+
+        if (!causaId) return;
+
+        if (document.getElementById('causa-item-' + causaId)) {
+            alert('Esta causa ya fue agregada');
+            return;
+        }
+
+        const li = document.createElement('li');
+        li.className = 'list-group-item d-flex justify-content-between align-items-center';
+        li.id = 'causa-item-' + causaId;
+        li.innerHTML = `
+            ${causaText}
+            <button type="button" class="btn btn-sm btn-danger">Quitar</button>
+        `;
+
+        li.querySelector('button').addEventListener('click', function () {
+            li.remove();
+            document.getElementById('input-causa-' + causaId)?.remove();
+        });
+
+        document.getElementById('listaCausas').appendChild(li);
+
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'causas_penales[]';
+        input.value = causaId;
+        input.id = 'input-causa-' + causaId;
+
+        document.getElementById('inputsCausas').appendChild(input);
+        select.value = '';
+    });
+});
+</script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
 

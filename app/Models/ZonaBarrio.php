@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+    class ZonaBarrio extends Model
+    {
+        protected $table = 'zona_barrio';
+
+        protected $fillable = ['nombre'];
+
+        public $timestamps = false;
+    }

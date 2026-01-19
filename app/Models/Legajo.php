@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\Acta;
+use App\Models\CausaPenal;
 class Legajo extends Model
 {
     use SoftDeletes;
@@ -59,7 +60,16 @@ public function actas()
     {
         return $this->belongsTo(Cud::class, 'id_cud');
     }
-
+ 
+public function causasPenales()
+{
+    return $this->belongsToMany(
+        \App\Models\CausaPenal::class,
+        'legajo_causa_penal',
+        'legajo_id',
+        'causa_penal_id'
+    );
+}
     public function barrio()
     {
         return $this->belongsTo(Barrio::class, 'id_barrio');

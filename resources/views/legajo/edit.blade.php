@@ -208,7 +208,16 @@
                             @endforeach
                         </select>
                     </div>
+                    <div class="col-md-6 mb-3">
+                        <option value="{{ $causa->id }}"
+    {{ in_array(
+        $causa->id,
+        old('causas_penales', $legajo->causasPenales->pluck('id')->toArray())
+        ) ? 'selected' : '' }}>
+    {{ $causa->nombre }}
+</option>
 
+                    </div>
                     <div class="col-md-12 mb-3">
                         <label>Motivo de Ingreso</label>
                         <textarea name="motivo_ingreso" class="form-control" required>{{ old('motivo_ingreso', $legajo->motivo_ingreso) }}</textarea>

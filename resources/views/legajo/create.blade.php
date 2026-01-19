@@ -174,6 +174,39 @@
             @endforeach
         </select>
     </div>
+ <div class="col-md-12 mb-3">
+    <label class="form-label">Causas Penales</label>
+
+    <div class="col-md-6 mb-3">
+        <label for="causa_select">Causa Penal</label>
+
+        <div class="input-group">
+            <select id="causa_select" class="form-control">
+                <option value="">Seleccionar causa penal</option>
+                @foreach ($causaPenal as $causa)
+                    <option value="{{ $causa->id }}">
+                        {{ $causa->nombre }}
+                    </option>
+                @endforeach
+            </select>
+
+            <button type="button" class="btn btn-primary" id="addCausa">
+                Agregar
+            </button>
+        </div>
+    </div>
+
+    <div class="col-md-12 mb-3">
+        <label>Causas Penales Agregadas</label>
+        <ul class="list-group" id="listaCausas"></ul>
+    </div>
+
+    <!-- 🔴 ACÁ SE GUARDAN LOS INPUTS REALES -->
+    <div id="inputsCausas"></div>
+</div>
+
+
+
 
     <div class="col-md-12 mb-3">
                             <br>
@@ -441,6 +474,7 @@
 </div>
 </div>
 </div>
+
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {

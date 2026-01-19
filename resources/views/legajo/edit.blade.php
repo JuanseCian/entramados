@@ -37,7 +37,7 @@
             <div class="borde">
                 <div class="row g-3">
 
-                    <div class="col-md-6 mb-3">
+                    <div class="col-md-3 mb-3">
                         <label for="numero">Número</label>
                         <input type="text" name="numero" id="numero" class="form-control"
                                value="{{ old('numero', $legajo->numero) }}" required>
@@ -53,6 +53,18 @@
                         <label for="apellido">Apellido</label>
                         <input type="text" name="apellido" id="apellido" class="form-control"
                                value="{{ old('apellido', $legajo->apellido) }}">
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label for="id_genero">Género</label>
+                        <select name="id_genero" id="id_genero" class="form-control">
+                            @foreach($generos as $genero)
+                                <option value="{{ $genero->id }}"
+                                    {{ $genero->id == $legajo->id_genero ? 'selected' : '' }}>
+                                    {{ $genero->descripcion }}
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
 
                     <div class="col-md-6 mb-3">

@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Legajo;
+use App\Models\Genero;
 use App\Models\Intervencion;
 use App\Models\Barrio;
 use App\Models\Problematica;
@@ -16,18 +17,25 @@ class EstadisticaController extends Controller
         $problematicas = Problematica::all();
         $subProblematicas = SubProblematica::all();
         $barrios = Barrio::all();
-        
+        $generos = Genero::all();
+
         $query = Legajo::query()
             ->join('problematica', 'legajo.id_problematica', '=', 'problematica.id')
             ->join('sub_problematica', 'legajo.id_sub', '=', 'sub_problematica.id')
-            ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id');
+            ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id')
+            ->leftJoin('genero', 'legajo.id_genero', '=', 'genero.id');
 
+        // Filtros
         if ($request->filled('id_problematica')) {
             $query->where('legajo.id_problematica', $request->id_problematica);
         }
 
-        if ($request->filled('id_sub')) {
-            $query->where('legajo.id_sub', $request->id_sub);
+        if ($request->filled('id_sub_problematica')) {
+            $query->where('legajo.id_sub', $request->id_sub_problematica);
+        }
+
+        if ($request->filled('barrio_id')) {
+            $query->where('legajo.id_barrio', $request->barrio_id);
         }
 
         if ($request->filled('edad')) {
@@ -38,6 +46,11 @@ class EstadisticaController extends Controller
             $query->whereYear('legajo.created_at', $request->anio);
         }
 
+        if ($request->filled('genero_id')) {
+            $query->where('legajo.id_genero', $request->genero_id);
+        }
+
+        // 📊 Estadística principal
         $stats = $query
             ->select(
                 DB::raw("CONCAT(problematica.nombre,' / ',sub_problematica.nombre) as label"),
@@ -46,12 +59,10 @@ class EstadisticaController extends Controller
             ->groupBy('problematica.nombre', 'sub_problematica.nombre')
             ->get();
 
+        // 🏘️ Por barrio
         $statsPorBarrio = Legajo::query()
             ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id')
-            ->select(
-                'barrio.nombre as barrio',
-                DB::raw('COUNT(*) as total')
-            )
+            ->select('barrio.nombre as barrio', DB::raw('COUNT(*) as total'))
             ->groupBy('barrio.nombre')
             ->orderBy('barrio.nombre')
             ->get();
@@ -70,13 +81,25 @@ class EstadisticaController extends Controller
             ->orderBy('barrio.nombre')
             ->get();
 
+        // 👤 Por género
+        $statsPorGenero = Legajo::query()
+            ->join('genero', 'legajo.id_genero', '=', 'genero.id')
+            ->select(
+                'genero.descripcion as genero',
+                DB::raw('COUNT(*) as total')
+            )
+            ->groupBy('genero.descripcion')
+            ->get();
+
         return view('estadistica.legajos', compact(
             'stats',
             'statsPorBarrio',
             'detallePorBarrio',
+            'statsPorGenero',
             'problematicas',
             'subProblematicas',
-            'barrios'
+            'barrios',
+            'generos'
         ));
     }
 

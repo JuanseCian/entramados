@@ -220,16 +220,11 @@ public function store(Request $request)
         $encargados = Encargado::all();
         $problematicas = Problematica::all();
         $subProblematicas = SubProblematica::all();
+        $generos = Genero::all();
 
         return view('legajo.edit', compact(
-            'legajo',
-            'localidades',
-            'barrios',
-            'cuds',
-            'encargados',
-            'problematicas',
-            'subProblematicas',
-            'referenteFamiliar'
+            'legajo', 'localidades', 'barrios', 'cuds',
+            'encargados', 'problematicas', 'subProblematicas', 'referenteFamiliar', 'generos'
         ));
     }
 
@@ -241,6 +236,7 @@ public function store(Request $request)
             'numero' => 'required|string|max:50',
             'nombre' => 'required|string|max:30',
             'apellido' => 'required|string|max:30',
+            'id_genero' => 'required|exists:genero,id',
             'dni' => 'required|integer',
             'fecha_ingreso' => 'required|date',
             'motivo_ingreso' => 'required|string',

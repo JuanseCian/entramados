@@ -112,7 +112,7 @@ public function store(Request $request)
             ->withErrors(['numero' => 'El número de legajo o el DNI ya están registrados.'])
             ->withInput();
     }
-    dd($request->causas_penales);
+    
     // =========================
     // CREAR LEGAJO
     // =========================

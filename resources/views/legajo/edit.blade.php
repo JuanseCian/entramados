@@ -220,13 +220,7 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-md-6 mb-3">
-                        <option value="{{ $causa->id }}"
-    {{ in_array(
-        $causa->id,
-        old('causas_penales', $legajo->causasPenales->pluck('id')->toArray())
-        ) ? 'selected' : '' }}>
-    {{ $causa->nombre }}
+                    
 </option>
 
                     </div>

@@ -75,10 +75,7 @@ class LegajoController extends Controller
 
 public function store(Request $request)
 {
-    // =========================
-    // VALIDACIÓN
-    // =========================
-    $request->validate([
+    $data = $request->validate([
         'numero' => 'required|string|max:50',
         'nombre' => 'required|string|max:30',
         'apellido' => 'required|string|max:30',
@@ -94,122 +91,66 @@ public function store(Request $request)
         'id_barrio' => 'nullable|integer',
         'id_problematica' => 'required|integer',
         'id_sub' => 'nullable|integer',
-        // 👇 CAUSAS PENALES
-        'causas_penales' => 'nullable|array',
-        'causas_penales.*' => 'exists:causa_penal,id',
     ]);
 
-    // =========================
-    // DUPLICADOS
-    // =========================
-    $exists = DB::table('legajo')
-        ->where('numero', $request->numero)
-        ->orWhere('dni', $request->dni)
-        ->exists();
-
-    if ($exists) {
-        return redirect()->back()
+    if (
+        Legajo::where('numero', $data['numero'])
+            ->orWhere('dni', $data['dni'])
+            ->exists()
+    ) {
+        return back()
             ->withErrors(['numero' => 'El número de legajo o el DNI ya están registrados.'])
             ->withInput();
     }
-    
-    // =========================
-    // CREAR LEGAJO
-    // =========================
-    $legajo = Legajo::create($request->except([
-        '_token',
-        'causas_penales'
-    ]));
 
-    // =========================
-    // GUARDAR CAUSAS PENALES
-    // =========================
-    if ($request->filled('causas_penales')) {
-        $legajo->causasPenales()->sync($request->causas_penales);
-    }
+    $legajo = Legajo::create($data);
 
-    // =========================
-    // CARPETA DEL LEGAJO
-    // =========================
-    $carpetaLegajo = public_path('archivos/legajo_' . $legajo->id);
+    $carpetaLegajo = public_path("archivos/legajo_{$legajo->id}");
+    File::ensureDirectoryExists($carpetaLegajo, 0755, true);
 
-    if (!File::exists($carpetaLegajo)) {
-        File::makeDirectory($carpetaLegajo, 0755, true);
-    }
-
-    // =========================
-    // GENERAR WORD
-    // =========================
     $phpWord = new PhpWord();
     $section = $phpWord->addSection();
 
-    $section->addText(
-        'LEGAJO N° ' . $legajo->numero,
-        ['bold' => true, 'size' => 16]
-    );
+    $section->addText("LEGAJO N° {$legajo->numero}", ['bold' => true, 'size' => 16]);
+    $section->addTextBreak();
 
-    $section->addTextBreak(1);
-    $section->addText('Apellido y Nombre: ' . $legajo->apellido . ', ' . $legajo->nombre);
-    $section->addText('DNI: ' . $legajo->dni);
-    $section->addText('Fecha de nacimiento: ' . $legajo->fecha_nacimiento);
+    $section->addText("Apellido y Nombre: {$legajo->apellido}, {$legajo->nombre}");
+    $section->addText("DNI: {$legajo->dni}");
+    $section->addText("Fecha de nacimiento: {$legajo->fecha_nacimiento}");
     $section->addText('Género: ' . optional($legajo->genero)->nombre);
 
-    $section->addTextBreak(1);
-    $section->addText('Fecha de ingreso: ' . $legajo->fecha_ingreso);
+    $section->addTextBreak();
+    $section->addText("Fecha de ingreso: {$legajo->fecha_ingreso}");
     $section->addText('Motivo de ingreso:', ['bold' => true]);
     $section->addText($legajo->motivo_ingreso);
 
-    $section->addTextBreak(1);
-    $section->addText('Dirección: ' . $legajo->direccion);
+    $section->addTextBreak();
+    $section->addText("Dirección: {$legajo->direccion}");
     $section->addText('Localidad: ' . optional($legajo->localidad)->nombre);
     $section->addText('Barrio: ' . optional($legajo->barrio)->nombre);
 
-    $section->addTextBreak(1);
+    $section->addTextBreak();
     $section->addText('Problemática: ' . optional($legajo->problematica)->nombre);
 
     if ($legajo->subProblematica) {
         $section->addText('Sub-problemática: ' . $legajo->subProblematica->nombre);
     }
 
-    // =========================
-    // CAUSAS PENALES EN WORD
-    // =========================
-    if ($legajo->causasPenales->count()) {
-        $section->addTextBreak(1);
-        $section->addText('Causas Penales:', ['bold' => true]);
-
-        foreach ($legajo->causasPenales as $causa) {
-            $section->addText('- ' . $causa->nombre);
-        }
-    }
-
-    // =========================
-    // GUARDAR WORD
-    // =========================
-    $nombreWord = 'legajo_' . $legajo->id . '.docx';
-    $rutaWord = $carpetaLegajo . '/' . $nombreWord;
+    $nombreWord = "legajo_{$legajo->id}.docx";
+    $rutaWord = "{$carpetaLegajo}/{$nombreWord}";
 
     IOFactory::createWriter($phpWord, 'Word2007')->save($rutaWord);
 
-    // =========================
-    // REGISTRAR ACTA
-    // =========================
     Acta::create([
         'nombre' => $nombreWord,
         'id_legajo' => $legajo->id,
-        'ruta' => 'archivos/legajo_' . $legajo->id . '/' . $nombreWord,
+        'ruta' => "archivos/legajo_{$legajo->id}/{$nombreWord}",
     ]);
 
-    // =========================
-    // REDIRECCIÓN
-    // =========================
     return redirect()
         ->route('legajo.index')
         ->with('success', 'Legajo creado y acta generada correctamente.');
 }
-
-
-
     public function edit($id)
     {
         $legajo = Legajo::findOrFail($id);

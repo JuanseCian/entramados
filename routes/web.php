@@ -134,7 +134,6 @@ Route::get('/cud/{id}/edit', [CudController::class, 'edit'])->name('cud.edit');
 
 use App\Http\Controllers\EditRefController;
 
-
 Route::get('/referente_familiar/{id}/edit', [EditRefController::class, 'edit'])->name('ref.edit');
 Route::get('/ref/{id}/edit', [EditRefController::class, 'edit'])->name('ref.edit');
 Route::put('/ref/{id}', [EditRefController::class, 'update'])->name('ref.update');

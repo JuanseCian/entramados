@@ -2,7 +2,6 @@
 
 @section('content')
 
-
 <div class="container mt-4">
 <div class="custom-header">
     <h2 id="titulolegajo">Crear Legajo Personal del Menor</h2>
@@ -34,9 +33,7 @@
                     <input type="text" class="form-control" id="numero" name="numero" required>
                     <div id="numero-error" class="text-danger"></div>
         </div>
-                
 
-  
     <br>
     <br>
                 <div class="col-md-3 mb-3" >
@@ -88,11 +85,6 @@
                     <input type="number" class="form-control" id="dni" name="dni">
                     <div id="dni-error" class="text-danger"></div>
                 </div>
-                
-                
-
-                    
-              
 
                 <div class="col-md-3 mb-3">
                   
@@ -100,8 +92,6 @@
             <input type="number" class="form-control" id="telefono" name="telefono">
 
                 </div>
-
-  
 
                 <div class="col-md-3 mb-3">
                     <label for="direccion">Dirección</label>
@@ -117,10 +107,6 @@
                 <div class="col-md-6 mb-3">
         <button id="botonreferente" type="button" class="btn btn-light w-100" data-bs-toggle="modal" data-bs-target="#modalReferente">Agregar Referente familiar</button>
     </div>
-                
-
-                
-
 
             </div>
            
@@ -174,39 +160,6 @@
             @endforeach
         </select>
     </div>
- <div class="col-md-12 mb-3">
-    <label class="form-label">Causas Penales</label>
-
-    <div class="col-md-6 mb-3">
-        <label for="causa_select">Causa Penal</label>
-
-        <div class="input-group">
-            <select id="causa_select" class="form-control">
-                <option value="">Seleccionar causa penal</option>
-                @foreach ($causaPenal as $causa)
-                    <option value="{{ $causa->id }}">
-                        {{ $causa->nombre }}
-                    </option>
-                @endforeach
-            </select>
-
-            <button type="button" class="btn btn-primary" id="addCausa">
-                Agregar
-            </button>
-        </div>
-    </div>
-
-    <div class="col-md-12 mb-3">
-        <label>Causas Penales Agregadas</label>
-        <ul class="list-group" id="listaCausas"></ul>
-    </div>
-
-    <!-- 🔴 ACÁ SE GUARDAN LOS INPUTS REALES -->
-    <div id="inputsCausas"></div>
-</div>
-
-
-
 
     <div class="col-md-12 mb-3">
                             <br>
@@ -221,8 +174,6 @@
 <!-- Campo oculto para el ID del Referente Familiar -->
 <input type="hidden" id="id_referente_familiar" name="id_referente_familiar" value="{{ old('id_referente_familiar') }}">
 
-
-
 </div>
 
 </div>
@@ -230,16 +181,9 @@
 </div>
 <button type="submit" id="botonlegajo" class="btn btn-primary">Crear legajo</button>
 
-
-
-
-
 <!-- FIN DE SEGUNDA SECCION -->
 
-
-
         </form>
-        
 
 </div>
 </div>
@@ -475,7 +419,6 @@
 </div>
 </div>
 
-
 <script>
 document.addEventListener('DOMContentLoaded', function() {
 
@@ -592,7 +535,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 </script>
 
-
 <script>
     document.getElementById('id_problematica').addEventListener('change', function () {
         var problematicaId = this.value;
@@ -670,13 +612,8 @@ formCUD.addEventListener('submit', function(e) {
     }).finally(()=>{
         formCUD.reset()
     });
-
-
-    
 });
 
-    
-    
     </script>
 <script>
     const formReferente = document.getElementById('formReferente')
@@ -711,7 +648,6 @@ formCUD.addEventListener('submit', function(e) {
             confirmButtonColor: "#67A2F9"
             });
 
-            
         } else {
             Swal.fire({
             title: "Error Referente Familiar",
@@ -734,10 +670,6 @@ formCUD.addEventListener('submit', function(e) {
         formReferente.reset()
     });
     });
-    
-
-
-    
 
 </script>
 
@@ -759,8 +691,6 @@ formCUD.addEventListener('submit', function(e) {
     
     const formLegajo = document.getElementById("form-legajo")
     
-
-
     const validator = new window.JustValidate(formLegajo)
 
         validator.addField(numero,[
@@ -881,7 +811,6 @@ $(document).ready(function() {
     });
 });
 
-
 $(document).ready(function() {
     $('#numero').on('input', function() {
         let numero = $(this).val();
@@ -967,10 +896,5 @@ $(document).ready(function() {
         formLegajo.reset()
     });
     });
-    
-
-
-    
-
 </script>
 @endsection

@@ -79,12 +79,12 @@
                     <button class="btn btn-primary w-100">Filtrar</button>
                 </div>
 
-                <div class="col-md-2 d-flex align-items-end">
-                    <a href="{{ route('estadistica.legajos.export', request()->query()) }}"
-                    class="btn btn-success w-100">
-                    ⬇️ Descargar
-                    </a>
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="button" id="btnExportarTodo" class="btn btn-success w-100">
+                         Descargar Excel & Gráfico
+                    </button>
                 </div>
+
 
             </form>
         </div>
@@ -219,6 +219,8 @@
 
 
 
+
+
 {{-- ESTILOS --}}
 <style>
     .chart-container {
@@ -320,6 +322,38 @@
 
 </style>
 
+<script>
+    document.getElementById('btnExportarTodo').addEventListener('click', function () {
+        const canvas = document.getElementById('chartLegajos'); // 👈 ID correcto
+
+        if (!canvas) {
+            alert('No se encontró el gráfico');
+            return;
+        }
+
+        const image = canvas.toDataURL('image/png');
+
+        fetch("{{ route('estadistica.exportLegajos') }}", {
+            method: "POST",
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                chart: image
+            })
+        })
+        .then(res => res.blob())
+        .then(blob => {
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = "estadisticas.zip";
+            link.click();
+        });
+    });
+</script>
+
+
 {{-- CHART --}}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
@@ -414,5 +448,5 @@ document.querySelectorAll('.barrio-btn').forEach(btn => {
     });
 });
 </script>
-z
+
 @endsection

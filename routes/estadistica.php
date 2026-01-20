@@ -20,3 +20,7 @@ Route::get('/estadisticas/intervenciones', [EstadisticaController::class, 'inter
 //Descargar estadisticas de intervenciones
 Route::get('/estadistica/intervenciones/export', [EstadisticaController::class, 'exportIntervenciones'])
     ->name('estadistica.intervenciones.export');
+
+    
+Route::post('/estadisticas/legajos/export', [EstadisticaController::class, 'exportLegajos'])
+    ->name('estadistica.exportLegajos');

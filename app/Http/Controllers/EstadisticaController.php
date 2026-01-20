@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use App\Models\Legajo;
 use App\Models\Genero;
@@ -10,6 +11,9 @@ use App\Models\ZonaBarrio;
 use App\Models\Problematica;
 use App\Models\SubProblematica;
 use DB;
+use ZipArchive;
+use App\Exports\LegajosExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class EstadisticaController extends Controller
 {
@@ -129,32 +133,23 @@ class EstadisticaController extends Controller
         ));
     }
 
+    
     public function exportLegajos(Request $request)
     {
+        // 📊 1) Guardar gráfico
+        if ($request->has('chart')) {
+            $image = $request->chart;
+            $image = str_replace('data:image/png;base64,', '', $image);
+            $image = base64_decode($image);
+
+            Storage::put('exports/grafico.png', $image);
+        }
+
+        // 📄 2) Excel DETALLADO
         $query = Legajo::query()
             ->join('problematica', 'legajo.id_problematica', '=', 'problematica.id')
             ->join('sub_problematica', 'legajo.id_sub', '=', 'sub_problematica.id')
             ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id');
-
-        if ($request->filled('id_problematica')) {
-            $query->where('legajo.id_problematica', $request->id_problematica);
-        }
-
-        if ($request->filled('id_sub_problematica')) {
-            $query->where('legajo.id_sub', $request->id_sub_problematica);
-        }
-
-        if ($request->filled('id_barrio')) {
-            $query->where('legajo.id_barrio', $request->id_barrio);
-        }
-
-        if ($request->filled('edad')) {
-            $query->whereRaw("TIMESTAMPDIFF(YEAR, fecha_nacimiento, CURDATE()) = ?", [$request->edad]);
-        }
-
-        if ($request->filled('anio')) {
-            $query->whereYear('legajo.created_at', $request->anio);
-        }
 
         $data = $query->select(
             'legajo.id',
@@ -164,34 +159,46 @@ class EstadisticaController extends Controller
             'legajo.created_at as fecha'
         )->get();
 
-        $filename = "legajos_" . date('Ymd_His') . ".csv";
+        Excel::store(new LegajosExport($data), 'exports/legajos.xlsx');
 
-        $headers = [
-            "Content-type"        => "text/csv",
-            "Content-Disposition" => "attachment; filename=$filename",
-            "Pragma"              => "no-cache",
-            "Cache-Control"       => "must-revalidate, post-check=0, pre-check=0",
-            "Expires"            => "0"
-        ];
+        // 📈 3) RESUMEN SUPERFICIAL
+        $resumen = Legajo::query()
+            ->join('problematica', 'legajo.id_problematica', '=', 'problematica.id')
+            ->join('sub_problematica', 'legajo.id_sub', '=', 'sub_problematica.id')
+            ->select(
+                'problematica.nombre as problematica',
+                'sub_problematica.nombre as sub_problematica',
+                \DB::raw('COUNT(*) as total')
+            )
+            ->groupBy('problematica.nombre', 'sub_problematica.nombre')
+            ->get();
 
-        $callback = function() use ($data) {
-            $file = fopen('php://output', 'w');
-            fputcsv($file, ['ID', 'Barrio', 'Problemática', 'Sub-problemática', 'Fecha']);
+        $csv = fopen(storage_path('app/exports/resumen.csv'), 'w');
+        fputcsv($csv, ['Problemática', 'Sub-problemática', 'Cantidad de casos']);
 
-            foreach ($data as $row) {
-                fputcsv($file, [
-                    $row->id,
-                    $row->barrio,
-                    $row->problematica,
-                    $row->sub_problematica,
-                    $row->fecha
-                ]);
-            }
+        foreach ($resumen as $r) {
+            fputcsv($csv, [
+                $r->problematica,
+                $r->sub_problematica,
+                $r->total
+            ]);
+        }
+        fclose($csv);
 
-            fclose($file);
-        };
+        // 📦 4) ZIP
+        $zipPath = storage_path('app/exports/estadisticas.zip');
+        $zip = new ZipArchive;
 
-        return response()->stream($callback, 200, $headers);
+        if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE)) {
+            $zip->addFile(storage_path('app/exports/legajos.xlsx'), 'legajos.xlsx');
+            $zip->addFile(storage_path('app/exports/grafico.png'), 'grafico.png');
+            $zip->addFile(storage_path('app/exports/resumen.csv'), 'resumen.csv');
+            $zip->close();
+        }
+
+        return response()->download($zipPath, 'estadisticas.zip', [
+            'Content-Type' => 'application/zip'
+        ]);
     }
 
     public function intervenciones(Request $request)

@@ -16,4 +16,9 @@ class Barrio extends Model
         'nombre',
         'id_localidad',
     ];
+
+    public function localidad()
+    {
+        return $this->belongsTo(Localidad::class, 'id_localidad');
+    }
 }

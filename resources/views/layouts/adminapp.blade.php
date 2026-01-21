@@ -50,10 +50,10 @@
                 <button class="toggle-btn" type="button">
 <!--  <i class="lni lni-grid-alt"></i>  --> 
                         <img src="{{ asset('assets/img/entramados_logo.png') }}" alt="Logo" class="logo-icon">
-                 </button>
+                </button>
                 <div class="sidebar-logo">
                 <img src="{{ asset('assets/img/logotipo.svg') }}" alt="Logo" class="logo-logotipo">
-                 <!--    <a href="#">Entramados</a> -->
+                <!--    <a href="#">Entramados</a> -->
                 </div>
             </div>
             <ul class="sidebar-nav">
@@ -67,7 +67,7 @@
                     </a>
                 </li>
                 @endif
-          <!--       <li class="sidebar-item">
+                <!--  <li class="sidebar-item">
                     <a href="#" class="sidebar-link">
                         <i class="lni lni-agenda"></i>
                         <span>Medidas de Abrigo 60/180</span>
@@ -81,11 +81,11 @@
                 </li>
                 <li class="sidebar-item">
                     <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse"
-                        data-bs-target="#auth" aria-expanded="false" aria-controls="auth">
+                        data-bs-target="#problematicasMenu" aria-expanded="false" aria-controls="problematicasMenu">
                         <i class="fas fa-th-list"></i>
                         <span>Problemáticas</span>
                     </a>
-                  <ul id="auth" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                    <ul id="problematicasMenu" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
                         <li class="sidebar-item">
                             <a href="{{ route('derivacion.index') }}" class="sidebar-link">Derivaciones</a>
                         </li>
@@ -98,25 +98,25 @@
                         <li class="sidebar-item">
                             <a href="{{ route('tipo_intervencion.index') }}" class="sidebar-link">Tipos de Intervenciones</a>
                         </li>
-                    
                     </ul> 
                 </li> 
+
                 <li class="sidebar-item">
                     <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse"
-                        data-bs-target="#auth" aria-expanded="false" aria-controls="auth">
+                        data-bs-target="#zonasMenu" aria-expanded="false" aria-controls="zonasMenu">
                         <i class="fa-solid fa-map-location-dot" style="font-size:18px;"></i>
                         <span>Zonas y Barrios</span>
                     </a>
-                    <ul id="auth" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
-                            
-                            <li class="sidebar-item">
-                                <a href="{{ route('zona_barrio.index') }}" class="sidebar-link">Zonas</a>
-                            </li>
-                            <li class="sidebar-item">
-                                <a href="{{ route('barrio.index') }}" class="sidebar-link">Barrios</a>
-                            </li>
-                        </ul> 
-                </li> 
+                    <ul id="zonasMenu" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                        <li class="sidebar-item">
+                            <a href="{{ route('zona_barrio.index') }}" class="sidebar-link">Zonas</a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="{{ route('barrio.index') }}" class="sidebar-link">Barrios</a>
+                        </li>
+                    </ul> 
+                </li>
+
                 <li class="sidebar-item">
                     <a href="{{ route('encargado.index') }}" class="sidebar-link">
                         <i class="fa-regular fa-address-book"></i>

@@ -520,9 +520,13 @@ CREATE TABLE `legajo_causa_penal` (
   `id` int NOT NULL,
   `legajo_id` int NOT NULL,
   `causa_penal_id` int NOT NULL,
+  `IPP` bigint NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `fecha` date DEFAULT NULL,
+  `descripcion` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
 
 -- --------------------------------------------------------
 
@@ -1630,6 +1634,7 @@ ALTER TABLE `legajo`
 ALTER TABLE `legajo_causa_penal`
   ADD CONSTRAINT `fk_causa_penal` FOREIGN KEY (`causa_penal_id`) REFERENCES `causa_penal` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `fk_legajo` FOREIGN KEY (`legajo_id`) REFERENCES `legajo` (`id`) ON DELETE CASCADE;
+COMMIT;
 
 --
 -- Constraints for table `localidad`

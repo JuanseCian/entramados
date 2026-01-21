@@ -61,14 +61,14 @@ public function actas()
         return $this->belongsTo(Cud::class, 'id_cud');
     }
  
+
 public function causasPenales()
 {
     return $this->belongsToMany(
-        \App\Models\CausaPenal::class,
-        'legajo_causa_penal',
-        'legajo_id',
-        'causa_penal_id'
-    );
+        CausaPenal::class,
+        'legajo_causa_penal'
+    )->withPivot('IPP', 'fecha', 'descripcion')
+     ->withTimestamps();
 }
     public function barrio()
     {

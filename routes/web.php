@@ -14,6 +14,7 @@ use App\Http\Controllers\CudController;
 use App\Http\Controllers\LocalidadController;
 use App\Http\Controllers\RegistrosEliminadosController;
 use App\Http\Controllers\PdfController;
+use App\Http\Controllers\CausaController;
 
 
 
@@ -159,3 +160,6 @@ require __DIR__.'/genero.php';
 
 //rutas de ZonaBarrio
 require __DIR__.'/zonabarrio.php';
+
+//rutas de Intervencion
+require __DIR__.'/causa.php';

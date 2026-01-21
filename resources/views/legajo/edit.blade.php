@@ -149,18 +149,25 @@
 
                         <div class="col-md-6">
                             <div class="d-grid gap-3">
-
-                                <button type="button" class="btn btn-outline-info w-100"
+                                <div class="mb-1">
+                                    <button type="button" class="btn btn-outline-info w-100"
                                         data-bs-toggle="modal"
                                         data-bs-target="#modalIntervenciones">
                                     Ver intervenciones
                                 </button>
-
-                                <a href="{{ route('intervencion.create', $legajo->id) }}"
+                                </div>
+                                
+                                <div class="mb-1">
+                                    <a href="{{ route('intervencion.create', $legajo->id) }}"
                                    class="btn btn-outline-primary w-100">
                                     Agregar intervención
                                 </a>
-
+                                </div>
+                                
+                                <a href="{{ route('causa.create', $legajo->id) }}"
+                                   class="btn btn-outline-primary w-100">
+                                    Agregar causa
+                                </a>
                             </div>
                         </div>
                     </div>

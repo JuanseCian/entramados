@@ -11,6 +11,7 @@ use App\Models\Genero;
 use App\Models\Problematica;
 use App\Models\SubProblematica;
 use App\Models\ReferenteFamiliar;
+use App\Models\CausaPenal;
 use App\Models\Acta;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -67,11 +68,13 @@ class LegajoController extends Controller
         return view('legajo.index', compact('legajos', 'q'));
     }
 
-    public function index()
-    {
-        $legajos = Legajo::all();
-        return view('legajo.index', compact('legajos'));
-    }
+   public function index()
+{
+    $legajos = Legajo::with(['problematica', 'causasPenales'])->get();
+
+    return view('legajo.index', compact('legajos'));
+}
+
 
 public function store(Request $request)
 {

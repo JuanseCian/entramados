@@ -42,7 +42,13 @@
                                     <td>{{ $legajo->dni }}</td>
                                     <td>{{ $legajo->fecha_ingreso }}</td>
                                     <td>{{ $legajo->motivo_ingreso }}</td>
-                                    
+                                    <td>
+                                        @if($legajo->causasPenales->isNotEmpty())
+                                            {{ $legajo->causasPenales->pluck('nombre')->join(', ') }}
+                                        @else
+                                            —
+                                        @endif
+                                    </td>
                                     <td>{{ $legajo->problematica->nombre ?? '—' }}</td>
                                     
                                     <td>

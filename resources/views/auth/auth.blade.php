@@ -52,10 +52,14 @@
         .is-flipped .flip-card-front { z-index: 1; }
         .is-flipped .flip-card-back { z-index: 2;}
 
-        .background-image { 
-            background-image: url('{{ asset('assets/img/fondo-03.png') }}'); 
-            background-size: cover; 
+        .background-image {
+            background-image: 
+                linear-gradient(rgba(31, 61, 73, 0.75), rgba(42, 94, 115, 0.85)),
+                url('{{ asset('assets/img/fondo-03.png') }}');
+            background-size: cover;
+            background-position: center;
         }
+
 
         .card { 
             border-radius: 15px; 
@@ -86,8 +90,7 @@
                         <div class="col-md-6 background-image d-none d-md-block">
                              <div class="d-flex align-items-center justify-content-center h-100 p-5 text-white">
                                 <div>
-                                    <img src="{{ asset('assets/img/prodenia horizontal_Mesa de trabajo 1_Mesa de trabajo 1.png') }}" class="img-fluid mb-4">
-                                    <h2 class="h3">Protección de derechos de niños, niñas y adolescentes.</h2>
+                                    <img src="{{ asset('assets/img/entramados_horizontal.png') }}" class="img-fluid mb-4">
                                 </div>
                              </div>
                         </div>

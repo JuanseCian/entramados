@@ -3,17 +3,17 @@
 @section('content')
 
 <div class="container mt-4">
-<div class="custom-header">
-    <h2 id="titulolegajo">Crear Legajo Personal del Menor</h2>
-</div>
+    <div class="custom-header">
+        <h2 id="titulolegajo">Crear Legajo Personal del Menor</h2>
+    </div>
     <div class="card p-4 transparent-card" id="contenedorlegajo">
 
     <br>
 <!-- PRIMERA SECCION: DATOS PERSONALES -->
 
-                 <div class="section1">
-          <h2 class="titulosection1">Datos personales</h2>
-       </div>   
+        <div class="section1">
+            <h2 class="titulosection1">Datos personales</h2>
+        </div>   
         <div class="borde">
         <br>
     @if ($errors->any())
@@ -419,482 +419,486 @@
 </div>
 </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
+<div class="js">
 
-    // --- LÓGICA DE LOCALIDAD -> BARRIO ---
-    const selectLocalidad = document.getElementById('id_localidad');
-    const selectBarrio = document.getElementById('id_barrio');
 
-    if (selectLocalidad) {
-        selectLocalidad.addEventListener('change', function() {
-            const localidadId = this.value;
-            
-            // Limpiar barrios actuales
-            selectBarrio.innerHTML = '<option value="">Cargando...</option>';
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
 
-            if (!localidadId) {
-                selectBarrio.innerHTML = '<option value="">Seleccione un barrio</option>';
-                return;
-            }
+        // --- LÓGICA DE LOCALIDAD -> BARRIO ---
+        const selectLocalidad = document.getElementById('id_localidad');
+        const selectBarrio = document.getElementById('id_barrio');
 
-            fetch(`/get-barrios/${localidadId}`)
-                .then(response => response.json())
-                .then(data => {
+        if (selectLocalidad) {
+            selectLocalidad.addEventListener('change', function() {
+                const localidadId = this.value;
+                
+                // Limpiar barrios actuales
+                selectBarrio.innerHTML = '<option value="">Cargando...</option>';
+
+                if (!localidadId) {
                     selectBarrio.innerHTML = '<option value="">Seleccione un barrio</option>';
-                    data.forEach(barrio => {
-                        const option = document.createElement('option');
-                        option.value = barrio.id;
-                        option.textContent = barrio.nombre;
-                        selectBarrio.appendChild(option);
+                    return;
+                }
+
+                fetch(`/get-barrios/${localidadId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        selectBarrio.innerHTML = '<option value="">Seleccione un barrio</option>';
+                        data.forEach(barrio => {
+                            const option = document.createElement('option');
+                            option.value = barrio.id;
+                            option.textContent = barrio.nombre;
+                            selectBarrio.appendChild(option);
+                        });
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        selectBarrio.innerHTML = '<option value="">Error al cargar</option>';
                     });
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    selectBarrio.innerHTML = '<option value="">Error al cargar</option>';
-                });
-        });
-    }
+            });
+        }
 
-    // --- LÓGICA DE PROBLEMÁTICA -> SUB-PROBLEMÁTICA ---
-    const selectProblematica = document.getElementById('id_problematica');
-    const selectSub = document.getElementById('id_sub');
+        // --- LÓGICA DE PROBLEMÁTICA -> SUB-PROBLEMÁTICA ---
+        const selectProblematica = document.getElementById('id_problematica');
+        const selectSub = document.getElementById('id_sub');
 
-    if (selectProblematica) {
-        selectProblematica.addEventListener('change', function() {
-            const problematicaId = this.value;
+        if (selectProblematica) {
+            selectProblematica.addEventListener('change', function() {
+                const problematicaId = this.value;
 
-            selectSub.innerHTML = '<option value="">Cargando...</option>';
+                selectSub.innerHTML = '<option value="">Cargando...</option>';
 
-            if (!problematicaId) {
-                selectSub.innerHTML = '<option value="">Selecciona una sub problemática (opcional)</option>';
-                return;
-            }
-
-            fetch(`/get-sub-problematicas/${problematicaId}`)
-                .then(response => response.json())
-                .then(data => {
+                if (!problematicaId) {
                     selectSub.innerHTML = '<option value="">Selecciona una sub problemática (opcional)</option>';
-                    data.forEach(sub => {
-                        const option = document.createElement('option');
-                        option.value = sub.id;
-                        option.textContent = sub.nombre;
-                        selectSub.appendChild(option);
+                    return;
+                }
+
+                fetch(`/get-sub-problematicas/${problematicaId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        selectSub.innerHTML = '<option value="">Selecciona una sub problemática (opcional)</option>';
+                        data.forEach(sub => {
+                            const option = document.createElement('option');
+                            option.value = sub.id;
+                            option.textContent = sub.nombre;
+                            selectSub.appendChild(option);
+                        });
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        selectSub.innerHTML = '<option value="">Error al cargar</option>';
                     });
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    selectSub.innerHTML = '<option value="">Error al cargar</option>';
+            });
+        }
+    });
+    </script>
+
+    <script>
+        document.getElementById('id_localidad').addEventListener('change', function() {
+        var localidadId = this.value;
+
+        fetch(`/get-barrios?localidad_id=${localidadId}`)
+            .then(response => response.json())
+            .then(data => {
+                var barrioSelect = document.getElementById('id_barrio');
+                barrioSelect.innerHTML = '';
+
+                data.forEach(function(barrio) {
+                    var option = document.createElement('option');
+                    option.value = barrio.id;
+                    option.textContent = barrio.nombre;
+                    barrioSelect.appendChild(option);
                 });
-        });
-    }
-});
-</script>
-
-<script>
-    document.getElementById('id_localidad').addEventListener('change', function() {
-    var localidadId = this.value;
-
-    fetch(`/get-barrios?localidad_id=${localidadId}`)
-        .then(response => response.json())
-        .then(data => {
-            var barrioSelect = document.getElementById('id_barrio');
-            barrioSelect.innerHTML = '';
-
-            data.forEach(function(barrio) {
-                var option = document.createElement('option');
-                option.value = barrio.id;
-                option.textContent = barrio.nombre;
-                barrioSelect.appendChild(option);
-            });
-        })
-        .catch(error => console.error('Error:', error));
-});
-
-</script>
-<script>
-    document.getElementById('id_provincia').addEventListener('change', function () {
-        var provinciaId = this.value;
-        var localidadSelect = document.getElementById('id_localidad');
-
-        localidadSelect.innerHTML = '<option value="">Seleccione una localidad</option>';
-
-        if (provinciaId) {
-            fetch(`/get-localidades/${provinciaId}`)
-                .then(response => response.json())
-                .then(data => {
-                    data.forEach(function (localidad) {
-                        var option = document.createElement('option');
-                        option.value = localidad.id;
-                        option.text = localidad.nombre;
-                        localidadSelect.appendChild(option);
-                    });
-                })
-                .catch(error => console.error('Error al cargar las localidades:', error));
-        }
+            })
+            .catch(error => console.error('Error:', error));
     });
-</script>
-
-<script>
-    document.getElementById('id_problematica').addEventListener('change', function () {
-        var problematicaId = this.value;
-        var subProblematicaSelect = document.getElementById('id_sub');
-
-        subProblematicaSelect.innerHTML = '<option value="">Selecciona una sub problemática (opcional)</option>';
-
-        if (problematicaId) {
-            fetch(`/get-sub-problematicas/${problematicaId}`)
-                .then(response => response.json())
-                .then(data => {
-                    data.forEach(function (subProblematica) {
-                        var option = document.createElement('option');
-                        option.value = subProblematica.id;
-                        option.text = subProblematica.nombre;
-                        subProblematicaSelect.appendChild(option);
-                    });
-                })
-                .catch(error => console.error('Error al cargar las sub problemáticas:', error));
-        }
-    });
-</script>
-<script>
-
-const formCUD=document.getElementById('formCUD')
-formCUD.addEventListener('submit', function(e) {
-    e.preventDefault(); 
-
-    let formData = new FormData(this);
-
-    fetch("{{ route('cud.store') }}", {
-        method: 'POST',
-        headers: {
-            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-            'Accept': 'application/json',
-        },
-        body: formData
-    })
-    .then(response => {
-        if (!response.ok) {
-            throw new Error('Error en la respuesta de la red');
-        }
-        return response.json();
-    })
-    .then(data => {
-        if (data.success) {
-            let id = data.id;
-            document.getElementById('id_cud').value = id;
-            Swal.fire({
-            title: "CUD creado",
-            text: "El cud fué creado con éxito",
-            icon: "success",
-            confirmButtonColor: "#67A2F9"
-            });
-
-            
-        } else {
-            Swal.fire({
-            title: "Error de CUD",
-            text: "ocurrió un error al crear CUD",
-            icon: "error",
-            confirmButtonColor: "#67A2F9"
-
-            });
-        }
-    })
-    .catch(error => {
-        Swal.fire({
-            title: "Error de CUD",
-            text: "ocurrió un error al crear CUD",
-            icon: "error",
-            confirmButtonColor: "#67A2F9"
-
-            });
-    }).finally(()=>{
-        formCUD.reset()
-    });
-});
 
     </script>
-<script>
-    const formReferente = document.getElementById('formReferente')
+    <script>
+        document.getElementById('id_provincia').addEventListener('change', function () {
+            var provinciaId = this.value;
+            var localidadSelect = document.getElementById('id_localidad');
 
-    formReferente.addEventListener('submit', function(e) {
-    e.preventDefault(); 
+            localidadSelect.innerHTML = '<option value="">Seleccione una localidad</option>';
 
-    let formData = new FormData(this);
+            if (provinciaId) {
+                fetch(`/get-localidades/${provinciaId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        data.forEach(function (localidad) {
+                            var option = document.createElement('option');
+                            option.value = localidad.id;
+                            option.text = localidad.nombre;
+                            localidadSelect.appendChild(option);
+                        });
+                    })
+                    .catch(error => console.error('Error al cargar las localidades:', error));
+            }
+        });
+    </script>
 
-    fetch("{{ route('referente_familiar.store') }}", {
-        method: 'POST',
-        headers: {
-            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-            'Accept': 'application/json',
-        },
-        body: formData
-    })
-    .then(response => {
-        if (!response.ok) {
-            throw new Error('Error en la respuesta de la red');
-        }
-        return response.json();
-    })
-    .then(data => {
-        if (data.success) {
-            let id = data.id;
-            document.getElementById('id_referente_familiar').value = id;
-            Swal.fire({
-            title: "Referente agregado",
-            text: "El referente familiar se agregó con éxito",
-            icon: "success",
-            confirmButtonColor: "#67A2F9"
-            });
+    <script>
+        document.getElementById('id_problematica').addEventListener('change', function () {
+            var problematicaId = this.value;
+            var subProblematicaSelect = document.getElementById('id_sub');
 
-        } else {
-            Swal.fire({
-            title: "Error Referente Familiar",
-            text: "ocurrió un error al agregar referente",
-            icon: "error",
-            confirmButtonColor: "#67A2F9"
+            subProblematicaSelect.innerHTML = '<option value="">Selecciona una sub problemática (opcional)</option>';
 
-            });
-        }
-    })
-    .catch(error => {
-        Swal.fire({
-            title: "Error Envío de Referente",
-            text: "ocurrió un error al enviar referente",
-            icon: "error",
-            confirmButtonColor: "#67A2F9"
+            if (problematicaId) {
+                fetch(`/get-sub-problematicas/${problematicaId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        data.forEach(function (subProblematica) {
+                            var option = document.createElement('option');
+                            option.value = subProblematica.id;
+                            option.text = subProblematica.nombre;
+                            subProblematicaSelect.appendChild(option);
+                        });
+                    })
+                    .catch(error => console.error('Error al cargar las sub problemáticas:', error));
+            }
+        });
+    </script>
+    <script>
 
-            });
-    }).finally(()=>{
-        formReferente.reset()
-    });
-    });
+    const formCUD=document.getElementById('formCUD')
+    formCUD.addEventListener('submit', function(e) {
+        e.preventDefault(); 
 
-</script>
+        let formData = new FormData(this);
 
-<!--Validador de formulario JS-->
-<script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
-<script >
-    
-    
-    const numero = document.getElementById("numero")
-    const nombre = document.getElementById("nombre")
-    const apellido = document.getElementById("apellido")
-    const dni = document.getElementById("dni")
-    const telefono = document.getElementById("telefono")
-    const direccion = document.getElementById("direccion")
-    const idProblematica = document.getElementById("id_problematica")
-    const IdReferenteFamiliar = document.getElementById("id_referente_familiar")
-    const fechaNacimiento = document.getElementById("fecha_nacimiento")
-    const fechaIngreso = document.getElementById("fecha")
-    
-    const formLegajo = document.getElementById("form-legajo")
-    
-    const validator = new window.JustValidate(formLegajo)
-
-        validator.addField(numero,[
-            {
-                rule: 'required',
-                errorMessage: "El numero es requerido",
-                errorLabelCssClass: ['invalid'],
-                errorMessage: "El numero es requerido"
-            },{
-                rule: 'minLength',
-                value: 5,
-                errorMessage: "El numero no debe menor a 5"
+        fetch("{{ route('cud.store') }}", {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'Accept': 'application/json',
             },
-            {
-                rule: 'maxLength',
-                value: 50,
-                errorMessage: "El numero es muy grande"
-            },
-            
-        ]).addField(nombre,[
-            {
-                rule: 'required',
-                errorMessage: "El nombre es requerido"
-            },{
-                rule: 'maxLength',
-                value: 50,
-                errorMessage: "El nombre no debe tener más de 50 caracteres"
+            body: formData
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Error en la respuesta de la red');
             }
-        ]).addField(apellido,[
-            {
-                rule: 'required',
-                errorMessage: "El apellido es requerido"
-            },{
-                rule: 'maxLength',
-                value: 50,
-                errorMessage: "El apellido no debe tener más de 50 caracteres"
-            }
-        ])/*.addField(dni,[
-            {
-                rule: 'required',
-                errorMessage: "El DNI es requerido"
-            },{
-                rule: 'maxLength',
-                value: 50,
-                errorMessage: "El DNI no debe tener más de 50 caracteres"
-            }
-        ])*/.addField(telefono,[
-            {
-                rule: 'required',
-                errorMessage: "El teléfono es requerido"
-            },{
-                rule: 'minNumber',
-                value: 0,
-                errorMessage: "El numero no debe menor a 1"
-            }
-        ]).addField(direccion,[
-            {
-                rule: 'required',
-                errorMessage: "La dirección es requerida"
-            },{
-                rule: 'maxLength',
-                value: 100,
-                errorMessage: "La dirección es muy larga"
-            }
-        ]).addField(idProblematica,[
-            {
-                rule: 'required',
-                errorMessage: "La problemática es requerida"
-            },{
-                rule: 'maxLength',
-                value: 50,
-                errorMessage: "La problemática no debe tener más de 50 caracteres"
-            }
-        ]).addField(fechaNacimiento,[
-            {
-                rule: 'required',
-                errorMessage: "La fecha de nacimiento es requerida"
-            }
-        ]).addField(fechaIngreso,[
-            {
-                rule: 'required',
-                errorMessage: "La fecha de ingreso al sistema es requerida"
-            }
-        ]).onSuccess(( event ) => {
-                    event.currentTarget.submit();
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                let id = data.id;
+                document.getElementById('id_cud').value = id;
+                Swal.fire({
+                title: "CUD creado",
+                text: "El cud fué creado con éxito",
+                icon: "success",
+                confirmButtonColor: "#67A2F9"
                 });
 
+                
+            } else {
+                Swal.fire({
+                title: "Error de CUD",
+                text: "ocurrió un error al crear CUD",
+                icon: "error",
+                confirmButtonColor: "#67A2F9"
 
-</script>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-<script>
-
-
-$(document).ready(function() {
-    $('input[name="dni"]').on('input', function() {
-        let dni = $(this).val();
-
-        if (dni.length > 0 && dni.length <= 50) {
-            $.ajax({
-                url: '{{ route("validate.dni") }}',
-                method: 'POST',
-                data: {
-                    _token: '{{ csrf_token() }}',
-                    dni: dni
-                },
-                success: function(response) {
-                    if (!response) {
-                        $('#dni-error').text('El DNI ya está registrado.');
-                    } else {
-                        $('#dni-error').text('');
-                    }
-                }
-            });
-        } else {
-            $('#dni-error').text('El DNI no debe tener más de 50 caracteres.');
-        }
-    });
-});
-
-$(document).ready(function() {
-    $('#numero').on('input', function() {
-        let numero = $(this).val();
-
-        if (numero.length > 0) {
-            $.ajax({
-                url: '{{ route("validate.numero") }}',
-                method: 'POST',
-                data: {
-                    _token: '{{ csrf_token() }}',
-                    numero: numero
-                },
-                success: function(response) {
-                    if (!response.valid) {
-                        $('#numero-error').text('El número de legajo ya está registrado.');
-                    } else {
-                        $('#numero-error').text('');
-                    }
-                },
-                error: function(xhr, status, error) {
-                    console.error('Error en la validación del número de legajo:', error);
-                }
-            });
-        } else {
-            $('#numero-error').text('');
-        }
-    });
-});
-</script>
-<script>
-    const formLegajo = document.getElementById('form-legajo')
-
-    formLegajo.addEventListener('submit', function(e) {
-    e.preventDefault(); 
-
-    let formData = new FormData(this);
-
-    fetch("{{ route('legajo.store') }}", {
-        method: 'POST',
-        headers: {
-            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-            'Accept': 'application/json',
-        },
-        body: formData
-    })
-    .then(response => {
-        if (!response.ok) {
-            throw new Error('Error en la respuesta de la red');
-        }
-        return response.json();
-    })
-    .then(data => {
-        if (data.success) {
-            let id = data.id;
-            document.getElementById('id_referente_familiar').value = id;
+                });
+            }
+        })
+        .catch(error => {
             Swal.fire({
-            title: "Legajo agregado",
-            text: "El legajo se creó con éxito",
-            icon: "success",
-            confirmButtonColor: "#67A2F9"
-            });
+                title: "Error de CUD",
+                text: "ocurrió un error al crear CUD",
+                icon: "error",
+                confirmButtonColor: "#67A2F9"
 
-            
-        } else {
+                });
+        }).finally(()=>{
+            formCUD.reset()
+        });
+    });
+
+        </script>
+    <script>
+        const formReferente = document.getElementById('formReferente')
+
+        formReferente.addEventListener('submit', function(e) {
+        e.preventDefault(); 
+
+        let formData = new FormData(this);
+
+        fetch("{{ route('referente_familiar.store') }}", {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'Accept': 'application/json',
+            },
+            body: formData
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Error en la respuesta de la red');
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                let id = data.id;
+                document.getElementById('id_referente_familiar').value = id;
+                Swal.fire({
+                title: "Referente agregado",
+                text: "El referente familiar se agregó con éxito",
+                icon: "success",
+                confirmButtonColor: "#67A2F9"
+                });
+
+            } else {
+                Swal.fire({
+                title: "Error Referente Familiar",
+                text: "ocurrió un error al agregar referente",
+                icon: "error",
+                confirmButtonColor: "#67A2F9"
+
+                });
+            }
+        })
+        .catch(error => {
             Swal.fire({
-            title: "Error legajo Familiar",
-            text: "ocurrió un error al crear legajo",
-            icon: "error",
-            confirmButtonColor: "#67A2F9"
+                title: "Error Envío de Referente",
+                text: "ocurrió un error al enviar referente",
+                icon: "error",
+                confirmButtonColor: "#67A2F9"
 
-            });
-        }
-    })
-    .catch(error => {
-        Swal.fire({
-            title: "Error Envío de Referente",
-            text: "ocurrió un error al enviar referente",
-            icon: "error",
-            confirmButtonColor: "#67A2F9"
+                });
+        }).finally(()=>{
+            formReferente.reset()
+        });
+        });
 
-            });
-    }).finally(()=>{
-        formLegajo.reset()
+    </script>
+
+    <!--Validador de formulario JS-->
+    <script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
+    <script >
+        
+        
+        const numero = document.getElementById("numero")
+        const nombre = document.getElementById("nombre")
+        const apellido = document.getElementById("apellido")
+        const dni = document.getElementById("dni")
+        const telefono = document.getElementById("telefono")
+        const direccion = document.getElementById("direccion")
+        const idProblematica = document.getElementById("id_problematica")
+        const IdReferenteFamiliar = document.getElementById("id_referente_familiar")
+        const fechaNacimiento = document.getElementById("fecha_nacimiento")
+        const fechaIngreso = document.getElementById("fecha")
+        
+        const formLegajo = document.getElementById("form-legajo")
+        
+        const validator = new window.JustValidate(formLegajo)
+
+            validator.addField(numero,[
+                {
+                    rule: 'required',
+                    errorMessage: "El numero es requerido",
+                    errorLabelCssClass: ['invalid'],
+                    errorMessage: "El numero es requerido"
+                },{
+                    rule: 'minLength',
+                    value: 5,
+                    errorMessage: "El numero no debe menor a 5"
+                },
+                {
+                    rule: 'maxLength',
+                    value: 50,
+                    errorMessage: "El numero es muy grande"
+                },
+                
+            ]).addField(nombre,[
+                {
+                    rule: 'required',
+                    errorMessage: "El nombre es requerido"
+                },{
+                    rule: 'maxLength',
+                    value: 50,
+                    errorMessage: "El nombre no debe tener más de 50 caracteres"
+                }
+            ]).addField(apellido,[
+                {
+                    rule: 'required',
+                    errorMessage: "El apellido es requerido"
+                },{
+                    rule: 'maxLength',
+                    value: 50,
+                    errorMessage: "El apellido no debe tener más de 50 caracteres"
+                }
+            ])/*.addField(dni,[
+                {
+                    rule: 'required',
+                    errorMessage: "El DNI es requerido"
+                },{
+                    rule: 'maxLength',
+                    value: 50,
+                    errorMessage: "El DNI no debe tener más de 50 caracteres"
+                }
+            ])*/.addField(telefono,[
+                {
+                    rule: 'required',
+                    errorMessage: "El teléfono es requerido"
+                },{
+                    rule: 'minNumber',
+                    value: 0,
+                    errorMessage: "El numero no debe menor a 1"
+                }
+            ]).addField(direccion,[
+                {
+                    rule: 'required',
+                    errorMessage: "La dirección es requerida"
+                },{
+                    rule: 'maxLength',
+                    value: 100,
+                    errorMessage: "La dirección es muy larga"
+                }
+            ]).addField(idProblematica,[
+                {
+                    rule: 'required',
+                    errorMessage: "La problemática es requerida"
+                },{
+                    rule: 'maxLength',
+                    value: 50,
+                    errorMessage: "La problemática no debe tener más de 50 caracteres"
+                }
+            ]).addField(fechaNacimiento,[
+                {
+                    rule: 'required',
+                    errorMessage: "La fecha de nacimiento es requerida"
+                }
+            ]).addField(fechaIngreso,[
+                {
+                    rule: 'required',
+                    errorMessage: "La fecha de ingreso al sistema es requerida"
+                }
+            ]).onSuccess(( event ) => {
+                        event.currentTarget.submit();
+                    });
+
+
+    </script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+
+
+    $(document).ready(function() {
+        $('input[name="dni"]').on('input', function() {
+            let dni = $(this).val();
+
+            if (dni.length > 0 && dni.length <= 50) {
+                $.ajax({
+                    url: '{{ route("validate.dni") }}',
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        dni: dni
+                    },
+                    success: function(response) {
+                        if (!response) {
+                            $('#dni-error').text('El DNI ya está registrado.');
+                        } else {
+                            $('#dni-error').text('');
+                        }
+                    }
+                });
+            } else {
+                $('#dni-error').text('El DNI no debe tener más de 50 caracteres.');
+            }
+        });
     });
+
+    $(document).ready(function() {
+        $('#numero').on('input', function() {
+            let numero = $(this).val();
+
+            if (numero.length > 0) {
+                $.ajax({
+                    url: '{{ route("validate.numero") }}',
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        numero: numero
+                    },
+                    success: function(response) {
+                        if (!response.valid) {
+                            $('#numero-error').text('El número de legajo ya está registrado.');
+                        } else {
+                            $('#numero-error').text('');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error en la validación del número de legajo:', error);
+                    }
+                });
+            } else {
+                $('#numero-error').text('');
+            }
+        });
     });
-</script>
+    </script>
+    <script>
+        const formLegajo = document.getElementById('form-legajo')
+
+        formLegajo.addEventListener('submit', function(e) {
+        e.preventDefault(); 
+
+        let formData = new FormData(this);
+
+        fetch("{{ route('legajo.store') }}", {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'Accept': 'application/json',
+            },
+            body: formData
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Error en la respuesta de la red');
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                let id = data.id;
+                document.getElementById('id_referente_familiar').value = id;
+                Swal.fire({
+                title: "Legajo agregado",
+                text: "El legajo se creó con éxito",
+                icon: "success",
+                confirmButtonColor: "#67A2F9"
+                });
+
+                
+            } else {
+                Swal.fire({
+                title: "Error legajo Familiar",
+                text: "ocurrió un error al crear legajo",
+                icon: "error",
+                confirmButtonColor: "#67A2F9"
+
+                });
+            }
+        })
+        .catch(error => {
+            Swal.fire({
+                title: "Error Envío de Referente",
+                text: "ocurrió un error al enviar referente",
+                icon: "error",
+                confirmButtonColor: "#67A2F9"
+
+                });
+        }).finally(()=>{
+            formLegajo.reset()
+        });
+        });
+    </script>
+</div>
 @endsection

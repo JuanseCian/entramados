@@ -55,8 +55,7 @@
                                         <a href="{{ route('legajo.edit', $legajo->id) }}" class="btn btn-primary btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>
                                         <form action="{{ route('legajo.destroy', $legajo->id) }}" method="POST" style="display:inline;">
                                             @csrf
-                                                   
-                                    <td>
+                                    </td>
                               
                                 </tr>
                             @endforeach

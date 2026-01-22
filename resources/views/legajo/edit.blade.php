@@ -118,7 +118,7 @@
 
                     <!-- BLOQUE ACCIONES -->
                     <div class="row mt-4">
-                        <div class="col-md-6">
+                        <div class="col-md-8">
                             <div class="d-grid gap-3">
 
                                 <input type="hidden" name="id_cud" value="{{ $legajo->id_cud }}">
@@ -139,7 +139,7 @@
                                         Editar referente familiar
                                     </button>
                                 @else
-                                    <button class="btn btn-light w-100" disabled>
+                                    <button class=" btn btn-light w-100" disabled>
                                         Referente familiar no asignado
                                     </button>
                                 @endif
@@ -147,32 +147,59 @@
                             </div>
                         </div>
 
-                        <div class="col-md-6">
-                            <div class="d-grid gap-3">
-                                <div class="mb-1">
-                                    <button type="button" class="btn btn-outline-info w-100"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#modalIntervenciones">
-                                    Ver intervenciones
-                                </button>
-                                </div>
-                                
-                                <div class="mb-1">
-                                    <a href="{{ route('intervencion.create', $legajo->id) }}"
-                                   class="btn btn-outline-primary w-100">
-                                    Agregar intervención
-                                </a>
-                                </div>
-                                
-                                <a href="{{ route('causa.create', $legajo->id) }}"
-                                   class="btn btn-outline-primary w-100">
-                                    Agregar causa
-                                </a>
-                            </div>
-                        </div>
+                        
                     </div>
 
                 </div>
+            </div>
+
+            {{-- MÓDULOS INTERMEDIOS --}}
+            <div class="row mt-4 mb-4">
+
+                <!-- INTERVENCIONES -->
+                <div class="col-md-6 mb-3">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-header bg-info text-white fw-bold">
+                            🧩 Intervenciones
+                        </div>
+                        <div class="card-body d-grid gap-3">
+                            <button type="button"
+                                    class="btn btn-outline-info"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalIntervenciones">
+                                Ver intervenciones
+                            </button>
+
+                            <a href="{{ route('intervencion.create', $legajo->id) }}"
+                            class="btn btn-outline-primary">
+                                Agregar intervención
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CAUSAS PENALES -->
+                <div class="col-md-6 mb-3">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-header bg-primary text-dark fw-bold">
+                            ⚖️ Causas penales
+                        </div>
+                        <div class="card-body d-grid gap-3">
+                            <button type="button"
+                                    class="btn btn-outline-info"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalCausas">
+                                Ver causas penales
+                            </button>
+
+                            <a href="{{ route('causa.create', $legajo->id) }}"
+                            class="btn btn-outline-primary">
+                                Agregar causa penal
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
             <br>
@@ -280,15 +307,15 @@
 
                                         <!-- VER / EDITAR -->
                                         <a href="{{ route('intervenciones.edit', $intervencion->id) }}"
-                                           class="btn btn-sm btn-outline-primary">
+                                        class="btn btn-sm btn-outline-primary">
                                             Ver / Editar
                                         </a>
 
                                         <!-- DESCARGAR ACTAS -->
                                         @if($legajo->actas->count())
                                             <a href="{{ route('actas.listar', $legajo->id) }}"
-                                               class="btn btn-sm btn-outline-success"
-                                               target="_blank">
+                                            class="btn btn-sm btn-outline-success"
+                                            target="_blank">
                                                 Descargar
                                             </a>
                                         @else
@@ -316,4 +343,52 @@
         </div>
     </div>
 </div>
+
+<!-- MODAL CAUSAS PENALES -->
+<div class="modal fade" id="modalCausas" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Causas penales del legajo Nº {{ $legajo->numero }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                @if($legajo->causasPenales && $legajo->causasPenales->count())
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>IPP</th>
+                                <th>Fecha</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($legajo->causasPenales as $causa)
+                                <tr>
+                                    <td>{{ $causa->nombre }}</td>
+                                    <td>{{ $causa->pivot->IPP }}</td>
+                                    <td>{{ \Carbon\Carbon::parse($causa->pivot->fecha)->format('d/m/Y') }}</td>
+                                    <td>{{ $causa->pivot->descripcion }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                @else
+                    <div class="alert alert-secondary text-center">
+                        Este legajo no tiene causas penales registradas.
+                    </div>
+                @endif
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
 @endsection

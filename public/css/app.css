@@ -106,7 +106,7 @@ li{
     width: 95%;
     border-top-left-radius: 30px;
     border-top-right-radius:  30px ;
-    background-color: #67A2F9 !important;
+    background-color: #2A5E72 !important;
     color: white !important;
 }
 
@@ -148,7 +148,7 @@ margin-top: 0px;
  }
 
 .section1{
-    background-color: #67A2F9 ; 
+    background-color: #2A5E72 ; 
     width: 25%;
     border-top-left-radius:10px ;
     border-top-right-radius:10px ;
@@ -166,7 +166,7 @@ margin-top: 0px;
     background-color: rgba(252, 252, 252, 0.5);
 }
 .borde{
-    border: 2px solid #67A2F9 ; /* Borde azul */
+    border: 2px solid #2A5E72 ; /* Borde azul */
     padding: 40px;
     margin-bottom: 30px;
     border-bottom-left-radius: 10px; /* Bordes redondeados para la tarjeta */
@@ -304,7 +304,7 @@ border: 1px solid rgba(255, 255, 255, 0.8); /* Borde blanco con 50% de opacidad 
  */
  .headerlegajo {
    
-        background-color: #67A2F9 !important;
+        background-color: #2A5E72 !important;
         color: white !important;
         height: 30px;
         font-family: Arial, Helvetica, sans-serif;

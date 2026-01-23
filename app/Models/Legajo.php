@@ -19,6 +19,7 @@ class Legajo extends Model
         'nombre',
         'apellido',
         'dni',
+        'fase',
         'fecha_ingreso',
         'motivo_ingreso',
         'id_referente_familiar',
@@ -27,6 +28,8 @@ class Legajo extends Model
         'id_localidad',
         'fecha_nacimiento',
         'direccion',
+        'id_genero',
+        'organismo_id',
         'id_barrio',
         'id_cud',
         'id_problematica',
@@ -100,7 +103,11 @@ public function causasPenales()
         return $this->belongsTo(TipoIntervencion::class);
     }
 
-    
+    public function organismo()
+    {
+        return $this->belongsTo(Organismo::class);
+    }
+
 
 
 }

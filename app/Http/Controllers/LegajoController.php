@@ -9,6 +9,7 @@ use App\Models\Cud;
 use App\Models\Encargado;
 use App\Models\Genero;
 use App\Models\Problematica;
+use App\Models\Organismo;
 use App\Models\SubProblematica;
 use App\Models\ReferenteFamiliar;
 use App\Models\CausaPenal;
@@ -28,9 +29,10 @@ class LegajoController extends Controller
         $subProblematicas = DB::table('sub_problematica')->whereNull('deleted_by')->get();
         $localidades = Localidad::all();
         $generos = Genero::all();
+        $organismos = Organismo::all();
         $causaPenal = DB::table('causa_penal')
-    ->orderBy('nombre')
-    ->get();
+            ->orderBy('nombre')
+            ->get();
 
         return view('legajo.create', compact(
             'localidades',
@@ -38,6 +40,7 @@ class LegajoController extends Controller
             'problemas',
             'subProblematicas',
             'generos',
+            'organismos',
             'causaPenal'
         ));
     }
@@ -62,20 +65,23 @@ class LegajoController extends Controller
             ->orWhere('dni', 'LIKE', "%$q%")
             ->orWhere('nombre', 'LIKE', "%$q%")
             ->orWhere('apellido', 'LIKE', "%$q%")
+            ->orWhereHas('causasPenales', function ($query) use ($q) {
+                $query->where('legajo_causa_penal.IPP', 'LIKE', "%$q%");
+            })
             ->orderBy('apellido')
-            ->get();
+            ->paginate(10);
 
         return view('legajo.index', compact('legajos', 'q'));
     }
 
-  public function index()
-{
-    $legajos = Legajo::with(['problematica', 'causasPenales'])
-    ->orderBy('apellido')
-    ->simplePaginate(20);
+    public function index()
+    {
+        $legajos = Legajo::with(['problematica', 'causasPenales'])
+        ->orderBy('id', 'desc')
+        ->simplePaginate(20);
 
-    return view('legajo.index', compact('legajos'));
-}
+        return view('legajo.index', compact('legajos'));
+    }
 
 
     public function store(Request $request)
@@ -92,6 +98,8 @@ class LegajoController extends Controller
             'id_cud' => 'nullable|integer', 
             'id_encargado' => 'required|integer',
             'id_localidad' => 'required|integer',
+            'organismo_id' => 'required|integer',
+            'fase' => 'required|string',
             'fecha_nacimiento' => 'required|date',
             'direccion' => 'required|string|max:70',
             'id_barrio' => 'nullable|integer',
@@ -169,11 +177,12 @@ class LegajoController extends Controller
         $problematicas = Problematica::all();
         $subProblematicas = SubProblematica::all();
         $generos = Genero::all();
+        $organismos = Organismo::all(); 
         $legajo = Legajo::with(['intervenciones', 'causasPenales'])->findOrFail($id); 
 
         return view('legajo.edit', compact(
             'legajo', 'localidades', 'barrios', 'cuds',
-            'encargados', 'problematicas', 'subProblematicas', 'referenteFamiliar', 'generos'
+            'encargados', 'problematicas', 'subProblematicas', 'referenteFamiliar', 'generos', 'organismos'
         ));
     }
 
@@ -189,6 +198,7 @@ class LegajoController extends Controller
             'dni' => 'required|integer',
             'fecha_ingreso' => 'required|date',
             'motivo_ingreso' => 'required|string',
+            'fase' => 'required|string',
             'id_referente_familiar' => 'nullable|integer',
             'id_encargado' => 'required|integer',
             'id_localidad' => 'required|integer',
@@ -196,6 +206,7 @@ class LegajoController extends Controller
             'direccion' => 'required|string|max:70',
             'id_barrio' => 'nullable|integer',
             'id_problematica' => 'required|integer',
+            'organismo_id' => 'required|integer',
             'id_sub' => 'nullable|integer',
         ]);
 

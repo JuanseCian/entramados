@@ -30,6 +30,7 @@
                             <th>DNI</th>
                             <th>Fecha de Ingreso</th>
                             <th>Motivo de Ingreso</th>
+                            <th>Causas Penales</th>
                             <th>Problemática</th>
                             <th>Acciones</th>
                         </tr>

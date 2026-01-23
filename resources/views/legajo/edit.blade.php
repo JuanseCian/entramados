@@ -232,6 +232,27 @@
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
+                        <label for="organismo_id">Organismo</label>
+                        <select name="organismo_id" id="organismo_id" class="form-control">
+                            <option value="">Seleccione un organismo</option>
+                            @foreach($organismos as $organismo)
+                                <option value="{{ $organismo->id }}"
+                                    {{ $organismo->id == $legajo->organismo_id ? 'selected' : '' }}>
+                                    {{ $organismo->descripcion }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                    <label for="fase">Fase</label>
+                    <input type="text"
+                        name="fase"
+                        id="fase"
+                        class="form-control"
+                        value="{{ old('fase', $legajo->fase) }}"
+                        placeholder="Ingrese la fase">
+                </div>
+                    <div class="col-md-6 mb-3">
                         <label>Problemática</label>
                         <select name="id_problematica" class="form-control" required>
                             @foreach($problematicas as $p)

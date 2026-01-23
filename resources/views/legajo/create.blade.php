@@ -140,33 +140,45 @@
                                 </div>
                             <br>
 
+                            
                             <div class="row">
-                            <div class="col-md-6 mb-6">
-                            <label for="id_problematica">Problemática</label>
-        <select name="id_problematica" id="id_problematica" class="form-control" required>
-            <option value="">Selecciona una problemática</option>
-            @foreach ($problemas as $problema)
-                <option value="{{ $problema->id }}">{{ $problema->nombre }}</option>
-            @endforeach
-        </select>
-                            </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="organismo_id">Organismo</label>
+                                    <select name="organismo_id" id="organismo_id" class="form-control">
+                                        <option value="">Seleccione un organismo</option>
+                                        @foreach ($organismos as $organismo)
+                                            <option value="{{ $organismo->id }}">{{ $organismo->descripcion }}</option>
+                                        @endforeach
+                                    </select>
 
-    <div class="col-md-6 mb-3">
-                            <label for="sub">Sub Problematica</label>
-                            <select name="id_sub" id="id_sub" class="form-control">
-            <option value="">Selecciona una sub problemática (opcional)</option>
-            @foreach ($subProblematicas as $subProblematica)
-                <option value="{{ $subProblematica->id }}">{{ $subProblematica->nombre }}</option>
-            @endforeach
-        </select>
-    </div>
-
-    <div class="col-md-12 mb-3">
-                            <br>
-                            <label for="motivo" class="form-label">Motivo del ingreso</label>
-                            <textarea  id="motivo"  name= "motivo_ingreso"class="form-control"></textarea>
-
-    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="fase">Fase</label>
+                                    <input type="text" name="fase" id="fase" class="form-control" placeholder="Ingrese la fase">
+                                </div>
+                                <div class="col-md-6 mb-6">
+                                    <label for="id_problematica">Problemática</label>
+                                    <select name="id_problematica" id="id_problematica" class="form-control" required>
+                                        <option value="">Selecciona una problemática</option>
+                                        @foreach ($problemas as $problema)
+                                            <option value="{{ $problema->id }}">{{ $problema->nombre }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="sub">Sub Problematica</label>
+                                    <select name="id_sub" id="id_sub" class="form-control">
+                                            <option value="">Selecciona una sub problemática (opcional)</option>
+                                            @foreach ($subProblematicas as $subProblematica)
+                                            <option value="{{ $subProblematica->id }}">{{ $subProblematica->nombre }}</option>
+                                            @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    <br>
+                                    <label for="motivo" class="form-label">Motivo del ingreso</label>
+                                    <textarea  id="motivo"  name= "motivo_ingreso"class="form-control"></textarea>
+                                </div>
 
 <!-- Campo oculto para el ID del CUD -->
 <input type="hidden" id="id_cud" name="id_cud" value="{{ old('id_cud') }}">

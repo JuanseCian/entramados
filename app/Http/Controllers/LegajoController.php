@@ -68,12 +68,14 @@ class LegajoController extends Controller
         return view('legajo.index', compact('legajos', 'q'));
     }
 
-   public function index()
-    {
-        $legajos = Legajo::with(['problematica', 'causasPenales'])->get();
+  public function index()
+{
+    $legajos = Legajo::with(['problematica', 'causasPenales'])
+    ->orderBy('apellido')
+    ->simplePaginate(20);
 
-        return view('legajo.index', compact('legajos'));
-    }
+    return view('legajo.index', compact('legajos'));
+}
 
 
     public function store(Request $request)

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Jan 21, 2026 at 01:03 PM
+-- Generation Time: Jan 23, 2026 at 11:54 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -53,7 +53,17 @@ INSERT INTO `actas` (`id`, `nombre`, `id_legajo`, `ruta`, `created_at`, `updated
 (7, 'intervencion_28.docx', 58, 'archivos/intervencion_28.docx', '2026-01-13 20:48:01', NULL, NULL, '2026-01-13 20:48:01', NULL),
 (8, 'intervencion_29.docx', 60, 'archivos/legajo_60/intervencion_29.docx', '2026-01-16 01:50:09', NULL, NULL, '2026-01-16 01:50:09', NULL),
 (9, 'legajo_64.docx', 64, 'archivos/legajo_64/legajo_64.docx', '2026-01-17 20:19:29', NULL, NULL, '2026-01-17 20:19:29', NULL),
-(10, 'legajo_66.docx', 66, 'archivos/legajo_66/legajo_66.docx', '2026-01-20 01:36:28', NULL, NULL, '2026-01-20 01:36:28', NULL);
+(10, 'legajo_66.docx', 66, 'archivos/legajo_66/legajo_66.docx', '2026-01-20 01:36:28', NULL, NULL, '2026-01-20 01:36:28', NULL),
+(11, 'intervencion_30.docx', 66, 'archivos/legajo_66/intervencion_30.docx', '2026-01-22 21:27:56', NULL, NULL, '2026-01-22 21:27:56', NULL),
+(12, 'legajo_67.docx', 67, 'archivos/legajo_67/legajo_67.docx', '2026-01-22 21:46:43', NULL, NULL, '2026-01-22 21:46:43', NULL),
+(13, 'legajo_68.docx', 68, 'archivos/legajo_68/legajo_68.docx', '2026-01-22 21:53:31', NULL, NULL, '2026-01-22 21:53:31', NULL),
+(14, 'legajo_69.docx', 69, 'archivos/legajo_69/legajo_69.docx', '2026-01-22 21:56:31', NULL, NULL, '2026-01-22 21:56:31', NULL),
+(15, 'legajo_70.docx', 70, 'archivos/legajo_70/legajo_70.docx', '2026-01-24 00:48:41', NULL, NULL, '2026-01-24 00:48:41', NULL),
+(16, 'legajo_71.docx', 71, 'archivos/legajo_71/legajo_71.docx', '2026-01-24 02:14:10', NULL, NULL, '2026-01-24 02:14:10', NULL),
+(17, 'legajo_72.docx', 72, 'archivos/legajo_72/legajo_72.docx', '2026-01-24 02:16:17', NULL, NULL, '2026-01-24 02:16:17', NULL),
+(18, 'legajo_73.docx', 73, 'archivos/legajo_73/legajo_73.docx', '2026-01-24 02:19:55', NULL, NULL, '2026-01-24 02:19:55', NULL),
+(19, 'legajo_74.docx', 74, 'archivos/legajo_74/legajo_74.docx', '2026-01-24 02:26:03', NULL, NULL, '2026-01-24 02:26:03', NULL),
+(20, 'legajo_75.docx', 75, 'archivos/legajo_75/legajo_75.docx', '2026-01-24 02:39:04', NULL, NULL, '2026-01-24 02:39:04', NULL);
 
 -- --------------------------------------------------------
 
@@ -284,7 +294,10 @@ INSERT INTO `cud` (`id`, `numero_cud`, `provincia`, `observaciones`, `vigencia`,
 (67, '16643788', 'Buenos Aires', 'nn', '2021-04-08', '2024-04-08', '2024-10-24 07:09:58', NULL, NULL, '2024-10-24 07:09:58', NULL),
 (68, 'N arg-01-00016643788-20121309-20150708-NQN-249', 'Buenos Aires', 'NN', '2021-04-08', '2024-04-08', '2024-10-24 07:29:20', NULL, NULL, '2024-10-24 07:29:20', NULL),
 (69, 'N arg-01-00016643788-20121309-20150708-NQN-223', 'Buenos Aires', 'NN', '2019-06-15', '2022-06-15', '2024-10-24 07:37:46', NULL, NULL, '2024-10-24 07:37:46', NULL),
-(70, '8971227121', 'Buenos Aires', 'lala', '2026-01-05', '2026-01-23', '2026-01-17 02:01:36', NULL, NULL, '2026-01-17 02:01:36', NULL);
+(70, '8971227121', 'Buenos Aires', 'lala', '2026-01-05', '2026-01-23', '2026-01-17 02:01:36', NULL, NULL, '2026-01-17 02:01:36', NULL),
+(71, '13213113', 'Misiones', 'dd', '2026-01-08', '2026-01-27', '2026-01-22 21:46:26', NULL, NULL, '2026-01-22 21:46:26', NULL),
+(72, '1231322', 'Buenos Aires', 'qsq', '2026-01-13', '2026-02-04', '2026-01-22 21:51:24', NULL, NULL, '2026-01-22 21:51:24', NULL),
+(73, 'aw3131', 'Buenos Aires', 'dqdq', '2025-12-30', '2026-01-05', '2026-01-22 21:56:20', NULL, NULL, '2026-01-22 21:56:20', NULL);
 
 -- --------------------------------------------------------
 
@@ -441,23 +454,15 @@ INSERT INTO `intervenciones` (`id`, `fecha`, `tipo_intervencion_id`, `legajo_id`
 (1, NULL, NULL, 58, NULL, 1, 8, 'BRUNo gay', '2026-01-05 17:26:26', '2026-01-05 17:26:26'),
 (2, NULL, NULL, 58, NULL, 6, 57, 'asdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjkl', '2026-01-05 17:30:40', '2026-01-05 17:30:40'),
 (3, NULL, NULL, 54, NULL, 1, 50, 'j', '2026-01-05 21:23:25', '2026-01-05 21:23:25'),
-(4, NULL, NULL, 53, NULL, 6, 57, 'ooo', '2026-01-06 18:19:25', '2026-01-08 14:49:59'),
-(5, NULL, NULL, 53, NULL, 9, 55, 'sdsdsd', '2026-01-06 18:21:47', '2026-01-06 18:21:47'),
-(6, NULL, NULL, 53, NULL, 12, 59, 'jj', '2026-01-06 18:31:56', '2026-01-06 18:31:56'),
-(7, NULL, NULL, 53, 16, 6, 50, 'hgggc', '2026-01-08 15:32:03', '2026-01-08 15:32:03'),
-(8, NULL, NULL, 53, 5, 6, 45, 'uifbsubfsae', '2026-01-09 20:35:27', '2026-01-09 20:35:27'),
-(9, NULL, NULL, 53, 16, 12, 50, 'lalalala', '2026-01-10 00:46:03', '2026-01-10 00:46:03'),
-(10, NULL, NULL, 53, 16, 6, 45, 'asasasas', '2026-01-10 01:37:22', '2026-01-10 01:37:22'),
-(11, NULL, NULL, 53, 16, 6, 36, 'aA', '2026-01-10 01:55:45', '2026-01-10 01:55:45'),
 (12, NULL, NULL, 58, 34, 1, 57, 'QDEYAY', '2026-01-10 01:57:32', '2026-01-10 01:57:32'),
 (22, '2026-01-17', NULL, 59, 15, 11, 36, 'jj', '2026-01-10 22:00:30', '2026-01-10 22:00:30'),
 (23, '2023-02-20', NULL, 59, 31, 11, 27, 'asas', '2026-01-10 22:11:34', '2026-01-10 22:11:34'),
 (24, '2025-10-21', 17, 59, 16, 7, 61, 'HOLA', '2026-01-11 18:25:28', '2026-01-11 18:25:28'),
-(25, '2019-02-12', 5, 53, 5, 13, 27, 'asas', '2026-01-13 20:41:06', '2026-01-13 20:41:06'),
 (26, '2025-10-21', 142, 58, 16, 6, 35, 'as', '2026-01-13 20:41:54', '2026-01-13 20:41:54'),
 (27, '2025-10-21', 142, 58, 16, 6, 35, 'as', '2026-01-13 20:41:56', '2026-01-13 20:41:56'),
 (28, '2026-02-12', 134, 58, 34, 13, 36, 'hola', '2026-01-13 20:48:01', '2026-01-13 20:48:01'),
-(29, '2026-01-14', 131, 60, 28, 6, 45, 'gt', '2026-01-16 01:50:05', '2026-01-16 01:50:05');
+(29, '2026-01-14', 131, 60, 28, 6, 45, 'gt', '2026-01-16 01:50:05', '2026-01-16 01:50:05'),
+(30, '2026-02-12', 92, 66, 16, 6, 59, 'sasx', '2026-01-22 21:27:54', '2026-01-22 21:27:54');
 
 -- --------------------------------------------------------
 
@@ -467,6 +472,8 @@ INSERT INTO `intervenciones` (`id`, `fecha`, `tipo_intervencion_id`, `legajo_id`
 
 CREATE TABLE `legajo` (
   `id` int NOT NULL,
+  `organismo_id` bigint UNSIGNED DEFAULT NULL,
+  `fase` varchar(100) DEFAULT NULL,
   `nombre` varchar(700) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `apellido` varchar(30) DEFAULT NULL,
   `dni` varchar(15) NOT NULL,
@@ -495,20 +502,28 @@ CREATE TABLE `legajo` (
 -- Dumping data for table `legajo`
 --
 
-INSERT INTO `legajo` (`id`, `nombre`, `apellido`, `dni`, `id_genero`, `fecha_ingreso`, `motivo_ingreso`, `id_referente_familiar`, `id_encargado`, `id_localidad`, `fecha_nacimiento`, `telefono`, `direccion`, `id_barrio`, `id_cud`, `id_problematica`, `id_sub`, `numero`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
-(53, 'BRAIAN', 'BRANDT', '56883967', NULL, '2024-08-14', 'MALTRATO - FISICO POR PARTE DE ADULTO/S RESPONSABLE', 25, 8, 5, '2018-03-21', NULL, 'CHOPIN Nº170', 2, NULL, 3, 12, '41705624', '2024-10-24 03:27:29', NULL, NULL, NULL, NULL),
-(54, 'JUANA', 'ACOSTA', '48568775', NULL, '2008-03-21', 'Negligencia', 26, 7, 5, '2008-08-31', NULL, 'Belgrano 1061', 43, NULL, 4, 17, '41730324', '2024-10-24 03:33:22', NULL, NULL, NULL, NULL),
-(55, 'TRINIDAD', 'ZANZO GOROSITO', '59165892', NULL, '2024-07-17', 'MALTRATO - FISICO POR PARTE DE ADULTO/S RESPONSABLE', 27, 8, 5, '2022-12-28', NULL, 'MORIDANI 1260', 72, NULL, 3, 12, '41863624', '2024-10-24 03:38:50', NULL, NULL, NULL, NULL),
-(56, 'ALONDRA', 'ACOSTA', '54513179', NULL, '2024-07-23', 'FALTA DE ACCESO A SERVICIOS-EDUCACION', NULL, 6, 5, '2015-03-09', NULL, 'B Cavalli', 1, 68, 8, 35, '414304/24', '2024-10-24 04:30:03', NULL, NULL, NULL, NULL),
-(58, 'JUAN', 'CIAN', '45032239', NULL, '2025-12-23', 'no se', 30, 3, 5, '2025-12-04', NULL, 'Almafuerte 748', 8, NULL, 4, 17, 'SNSN1', '2025-12-29 15:19:11', NULL, NULL, NULL, NULL),
-(59, 'HOLA', 'CAROLA', '12345678', NULL, '2025-12-23', 'tgrtjgrj', NULL, 9, 5, '2014-02-11', NULL, 'Almafuerte 748', 32, NULL, 13, 56, 'SNSN2', '2026-01-04 14:21:53', NULL, NULL, NULL, NULL),
-(60, 'pep', 'lolo', '214114', NULL, '2026-01-24', 'sqs', NULL, 3, 5, '2026-01-01', '313131', 'Almafuerte 749', 17, NULL, 13, 57, 'snsn4', '2026-01-15 22:49:36', NULL, NULL, NULL, NULL),
-(61, 'Dani', 'Abal', '41899221', NULL, '2026-01-15', 'jaja', NULL, 9, 5, '2025-02-06', '33649', 'jujuy 432', 63, 70, 1, 1, 'snsn6', '2026-01-16 23:02:50', NULL, NULL, NULL, NULL),
-(62, 'Enzo', 'Castonjauregui', '315596672', NULL, '2026-01-17', 'sasaas', NULL, 9, 5, '2026-01-15', '03364318066', 'jujuy 432', 63, NULL, 1, 1, 'snsn7', '2026-01-16 23:28:43', NULL, NULL, NULL, NULL),
-(63, 'nana', 'lala', '21121212', NULL, '2026-01-16', 'qwq', NULL, 8, 5, '2026-01-01', '21212121213', 'ALVERAR N° 814', 63, NULL, 15, 62, 'snsn8', '2026-01-16 23:29:46', NULL, NULL, NULL, NULL),
-(64, 'hernan', 'vilchez', '11111111', 1, '2020-06-09', 'asdasd', NULL, 3, 5, '1998-04-29', '03364367123', 'paraguay 1 384', 14, NULL, 13, 56, '123123123', '2026-01-17 17:19:26', NULL, NULL, NULL, NULL),
-(65, 'enzo', 'brandan', '444444', NULL, '2026-01-19', 'asd', NULL, 3, 5, '2026-01-01', NULL, 'paraguay 1 384', 9, NULL, 15, 61, '1231231', '2026-01-20 01:26:52', NULL, NULL, '2026-01-20 01:26:52', NULL),
-(66, 'hernan', 'brandan', '45444545', NULL, '2026-01-19', 'asd', NULL, 3, 5, '2026-01-01', NULL, 'paraguay 1 384', 6, NULL, 15, 61, '124244', '2026-01-20 01:36:26', NULL, NULL, '2026-01-20 01:36:26', NULL);
+INSERT INTO `legajo` (`id`, `organismo_id`, `fase`, `nombre`, `apellido`, `dni`, `id_genero`, `fecha_ingreso`, `motivo_ingreso`, `id_referente_familiar`, `id_encargado`, `id_localidad`, `fecha_nacimiento`, `telefono`, `direccion`, `id_barrio`, `id_cud`, `id_problematica`, `id_sub`, `numero`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
+(54, NULL, NULL, 'JUANA', 'ACOSTA', '48568775', NULL, '2008-03-21', 'Negligencia', 26, 7, 5, '2008-08-31', NULL, 'Belgrano 1061', 43, NULL, 4, 17, '41730324', '2024-10-24 03:33:22', NULL, NULL, NULL, NULL),
+(55, NULL, NULL, 'TRINIDAD', 'ZANZO GOROSITO', '59165892', NULL, '2024-07-17', 'MALTRATO - FISICO POR PARTE DE ADULTO/S RESPONSABLE', 27, 8, 5, '2022-12-28', NULL, 'MORIDANI 1260', 72, NULL, 3, 12, '41863624', '2024-10-24 03:38:50', NULL, NULL, NULL, NULL),
+(56, NULL, NULL, 'ALONDRA', 'ACOSTA', '54513179', NULL, '2024-07-23', 'FALTA DE ACCESO A SERVICIOS-EDUCACION', NULL, 6, 5, '2015-03-09', NULL, 'B Cavalli', 1, 68, 8, 35, '414304/24', '2024-10-24 04:30:03', NULL, NULL, NULL, NULL),
+(58, NULL, NULL, 'JUAN', 'CIAN', '45032239', NULL, '2025-12-23', 'no se', 30, 3, 5, '2025-12-04', NULL, 'Almafuerte 748', 8, NULL, 4, 17, 'SNSN1', '2025-12-29 15:19:11', NULL, NULL, NULL, NULL),
+(59, NULL, NULL, 'HOLA', 'CAROLA', '12345678', NULL, '2025-12-23', 'tgrtjgrj', NULL, 9, 5, '2014-02-11', NULL, 'Almafuerte 748', 32, NULL, 13, 56, 'SNSN2', '2026-01-04 14:21:53', NULL, NULL, NULL, NULL),
+(60, NULL, NULL, 'pep', 'lolo', '214114', NULL, '2026-01-24', 'sqs', NULL, 3, 5, '2026-01-01', '313131', 'Almafuerte 749', 17, NULL, 13, 57, 'snsn4', '2026-01-15 22:49:36', NULL, NULL, NULL, NULL),
+(61, NULL, NULL, 'Dani', 'Abal', '41899221', NULL, '2026-01-15', 'jaja', NULL, 9, 5, '2025-02-06', '33649', 'jujuy 432', 63, 70, 1, 1, 'snsn6', '2026-01-16 23:02:50', NULL, NULL, NULL, NULL),
+(62, NULL, NULL, 'Enzo', 'Castonjauregui', '315596672', NULL, '2026-01-17', 'sasaas', NULL, 9, 5, '2026-01-15', '03364318066', 'jujuy 432', 63, NULL, 1, 1, 'snsn7', '2026-01-16 23:28:43', NULL, NULL, NULL, NULL),
+(63, NULL, NULL, 'nana', 'lala', '21121212', NULL, '2026-01-16', 'qwq', NULL, 8, 5, '2026-01-01', '21212121213', 'ALVERAR N° 814', 63, NULL, 15, 62, 'snsn8', '2026-01-16 23:29:46', NULL, NULL, NULL, NULL),
+(64, NULL, NULL, 'hernan', 'vilchez', '11111111', 1, '2020-06-09', 'asdasd', NULL, 3, 5, '1998-04-29', '03364367123', 'paraguay 1 384', 14, NULL, 13, 56, '123123123', '2026-01-17 17:19:26', NULL, NULL, NULL, NULL),
+(65, NULL, NULL, 'enzo', 'brandan', '444444', NULL, '2026-01-19', 'asd', NULL, 3, 5, '2026-01-01', NULL, 'paraguay 1 384', 9, NULL, 15, 61, '1231231', '2026-01-20 01:26:52', NULL, NULL, '2026-01-20 01:26:52', NULL),
+(66, NULL, NULL, 'hernan', 'brandan', '45444545', NULL, '2026-01-19', 'asd', NULL, 3, 5, '2026-01-01', NULL, 'paraguay 1 384', 6, NULL, 15, 61, '124244', '2026-01-20 01:36:26', NULL, NULL, '2026-01-20 01:36:26', NULL),
+(67, NULL, NULL, 'js', 'c', '45032235', NULL, '2026-01-23', 'dwed', NULL, 4, 5, '2020-05-12', NULL, 'ALVERAR N° 819', 13, 71, 15, NULL, '43311', '2026-01-22 21:46:43', NULL, NULL, '2026-01-22 21:46:43', NULL),
+(68, NULL, NULL, 'b', 'b', '2313113', NULL, '2026-01-01', 'wss', NULL, 7, 5, '2026-01-23', NULL, 'ALVERAR N° 810', 17, NULL, 15, 62, 'ab211', '2026-01-22 21:53:31', NULL, NULL, '2026-01-22 21:53:31', NULL),
+(69, NULL, NULL, 'zz', 'a', '431132', NULL, '2026-01-07', 'qdqdq', NULL, 8, 5, '2026-01-16', NULL, 'Almafuerte', 14, 73, 15, 62, '31241', '2026-01-22 21:56:31', NULL, NULL, '2026-01-22 21:56:31', NULL),
+(70, NULL, NULL, 'aa', 'aa', '708138133', NULL, '2026-01-19', 'dd', 31, 4, 5, '2026-01-24', NULL, 'Almafuerte 748', 10, NULL, 13, 58, '213113', '2026-01-24 00:48:39', NULL, NULL, '2026-01-24 00:48:39', NULL),
+(71, NULL, NULL, 'sada', 'wada', '22121', NULL, '2026-01-16', 'a', NULL, 9, 5, '2026-01-07', NULL, 'daeda', 15, NULL, 12, 55, '12132', '2026-01-24 02:14:09', NULL, NULL, '2026-01-24 02:14:09', NULL),
+(72, NULL, NULL, 'hola', 'chau', '1121', NULL, '2025-12-31', 'huh', NULL, 3, 5, '2026-01-22', NULL, 'dadada', 16, NULL, 13, 57, '12211', '2026-01-24 02:16:16', NULL, NULL, '2026-01-24 02:16:16', NULL),
+(73, NULL, NULL, 'juanpe', 'ron', '1313', 1, '2026-01-16', 'eaca', NULL, 8, 5, '2026-01-21', NULL, 'deda', 12, NULL, 13, 60, 'chua21', '2026-01-24 02:19:55', NULL, NULL, '2026-01-24 02:19:55', NULL),
+(74, 3, NULL, 'koka', 'kola', '123', 2, '2026-01-14', 'aea', NULL, 9, 5, '2026-02-06', NULL, '13dceac', 17, NULL, 13, 59, '32821', '2026-01-24 02:26:03', 1, NULL, '2026-01-24 02:30:39', NULL),
+(75, 3, 'FASE 2', 'ROMINA', 'Villarreal', '78168177813', 2, '2026-01-06', 'A', NULL, 3, 5, '2026-01-22', NULL, 'sxaxa', 11, NULL, 12, 55, '13183871', '2026-01-24 02:39:04', 1, NULL, '2026-01-24 02:41:08', NULL);
 
 -- --------------------------------------------------------
 
@@ -527,6 +542,14 @@ CREATE TABLE `legajo_causa_penal` (
   `descripcion` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+--
+-- Dumping data for table `legajo_causa_penal`
+--
+
+INSERT INTO `legajo_causa_penal` (`id`, `legajo_id`, `causa_penal_id`, `IPP`, `created_at`, `updated_at`, `fecha`, `descripcion`) VALUES
+(1, 66, 52, 123456, '2026-01-22 21:18:32', '2026-01-22 21:18:32', '2026-01-12', 'h'),
+(2, 66, 15, 11311, '2026-01-22 21:20:17', '2026-01-22 21:20:17', '2025-02-13', 'dsw'),
+(3, 55, 6, 7777777, '2026-01-24 00:49:13', '2026-01-24 00:49:13', '2026-01-20', 'dwwd');
 
 -- --------------------------------------------------------
 
@@ -811,6 +834,31 @@ INSERT INTO `nivel` (`id`, `nivel`, `created_at`, `updated_by`, `deleted_by`, `u
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `organismos`
+--
+
+CREATE TABLE `organismos` (
+  `id` bigint UNSIGNED NOT NULL,
+  `descripcion` varchar(255) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `organismos`
+--
+
+INSERT INTO `organismos` (`id`, `descripcion`, `created_at`, `updated_at`) VALUES
+(1, 'juzgado 11', '2026-01-24 01:32:30', '2026-01-24 01:52:14'),
+(3, 'juzgado 3', '2026-01-24 01:33:56', '2026-01-24 01:33:56'),
+(5, 'g', '2026-01-24 01:49:30', '2026-01-24 01:49:30'),
+(6, 'g', '2026-01-24 01:50:37', '2026-01-24 01:50:37'),
+(7, 't', '2026-01-24 01:51:04', '2026-01-24 01:51:04'),
+(8, 'g', '2026-01-24 01:51:35', '2026-01-24 01:51:35');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `password_reset_tokens`
 --
 
@@ -955,7 +1003,8 @@ INSERT INTO `referente_familiar` (`id`, `nombre`, `apellido`, `telefono`, `dni`,
 (27, 'JOHANA MICAELA', 'ZANZO', 3364291017, '20876540', 36, 'CASADO', 1, 'MORIDANI 1260', 'madre', 5, '2024-10-24 06:38:36', NULL, NULL, '2024-10-24 06:38:36', NULL),
 (28, 'JESICA', 'SANCHEZ', 3364016431, '33722418', 36, 'SOLTERO', 1, 'Cavalli', 'madre', 5, '2024-10-24 07:08:00', NULL, NULL, '2024-10-24 07:08:00', NULL),
 (29, 'monica', 'peralta', 3364618815, '28976915', 50, 'CASADO', 1, 'irigoyen 1805', 'madre', 5, '2024-10-24 07:36:56', NULL, NULL, '2024-10-24 07:36:56', NULL),
-(30, 'hola', 'casa', 111121, '213123123', 68, 'SOLTERO', 1, 'ALVERAR N° 814', 'madre', 5, '2025-12-29 18:18:50', NULL, NULL, '2025-12-29 18:18:50', NULL);
+(30, 'hola', 'casa', 111121, '213123123', 68, 'SOLTERO', 1, 'ALVERAR N° 814', 'madre', 5, '2025-12-29 18:18:50', NULL, NULL, '2025-12-29 18:18:50', NULL),
+(31, 'vv', 'vv', 99008877, '24224', 43, 'SOLTERO', 1, 'ALVERAR N° 814', 'padre', 5, '2026-01-24 00:48:19', NULL, NULL, '2026-01-24 00:48:19', NULL);
 
 -- --------------------------------------------------------
 
@@ -1357,7 +1406,8 @@ ALTER TABLE `legajo`
   ADD KEY `fk_barrio` (`id_barrio`),
   ADD KEY `fk_problematica` (`id_problematica`),
   ADD KEY `fk_localidad` (`id_localidad`),
-  ADD KEY `fk_sub_problematica` (`id_sub`);
+  ADD KEY `fk_sub_problematica` (`id_sub`),
+  ADD KEY `fk_legajos_organismo` (`organismo_id`);
 
 --
 -- Indexes for table `legajo_causa_penal`
@@ -1384,6 +1434,12 @@ ALTER TABLE `migrations`
 -- Indexes for table `nivel`
 --
 ALTER TABLE `nivel`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `organismos`
+--
+ALTER TABLE `organismos`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -1461,7 +1517,7 @@ ALTER TABLE `zona_barrio`
 -- AUTO_INCREMENT for table `actas`
 --
 ALTER TABLE `actas`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT for table `barrio`
@@ -1479,7 +1535,7 @@ ALTER TABLE `causa_penal`
 -- AUTO_INCREMENT for table `cud`
 --
 ALTER TABLE `cud`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=71;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=74;
 
 --
 -- AUTO_INCREMENT for table `derivacion`
@@ -1509,19 +1565,19 @@ ALTER TABLE `genero`
 -- AUTO_INCREMENT for table `intervenciones`
 --
 ALTER TABLE `intervenciones`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- AUTO_INCREMENT for table `legajo`
 --
 ALTER TABLE `legajo`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=67;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=76;
 
 --
 -- AUTO_INCREMENT for table `legajo_causa_penal`
 --
 ALTER TABLE `legajo_causa_penal`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `localidad`
@@ -1534,6 +1590,12 @@ ALTER TABLE `localidad`
 --
 ALTER TABLE `migrations`
   MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `organismos`
+--
+ALTER TABLE `organismos`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `personal_access_tokens`
@@ -1557,7 +1619,7 @@ ALTER TABLE `provincia`
 -- AUTO_INCREMENT for table `referente_familiar`
 --
 ALTER TABLE `referente_familiar`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT for table `registros_eliminados`
@@ -1624,6 +1686,7 @@ ALTER TABLE `legajo`
   ADD CONSTRAINT `fk_cud` FOREIGN KEY (`id_cud`) REFERENCES `cud` (`id`),
   ADD CONSTRAINT `fk_encargado` FOREIGN KEY (`id_encargado`) REFERENCES `encargado` (`id`),
   ADD CONSTRAINT `fk_legajo_referente` FOREIGN KEY (`id_referente_familiar`) REFERENCES `referente_familiar` (`id`),
+  ADD CONSTRAINT `fk_legajos_organismo` FOREIGN KEY (`organismo_id`) REFERENCES `organismos` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_localidad` FOREIGN KEY (`id_localidad`) REFERENCES `localidad` (`id`),
   ADD CONSTRAINT `fk_problematica` FOREIGN KEY (`id_problematica`) REFERENCES `problematica` (`id`),
   ADD CONSTRAINT `fk_sub_problematica` FOREIGN KEY (`id_sub`) REFERENCES `sub_problematica` (`id`);
@@ -1634,7 +1697,6 @@ ALTER TABLE `legajo`
 ALTER TABLE `legajo_causa_penal`
   ADD CONSTRAINT `fk_causa_penal` FOREIGN KEY (`causa_penal_id`) REFERENCES `causa_penal` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `fk_legajo` FOREIGN KEY (`legajo_id`) REFERENCES `legajo` (`id`) ON DELETE CASCADE;
-COMMIT;
 
 --
 -- Constraints for table `localidad`

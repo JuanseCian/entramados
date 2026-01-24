@@ -21,8 +21,9 @@
             </div>
 
             <div class="table-responsive text-center">
-                <table class="table table-striped table-bordered">
-                    <thead>
+                
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light text-uppercase small">
                         <tr>
                             <th>N° Legajo</th>
                             <th>Nombre</th>
@@ -43,7 +44,7 @@
                                 <td>{{ $legajo->nombre }}</td>
                                 <td>{{ $legajo->apellido }}</td>
                                 <td>{{ $legajo->dni }}</td>
-                                <td>{{ $legajo->fecha_ingreso }}</td>
+                                <td>{{ \Carbon\Carbon::parse($legajo->fecha_ingreso)->format('d/m/Y') }}</td>
                                 <td>{{ $legajo->motivo_ingreso }}</td>
 
                                 <td>
@@ -58,8 +59,9 @@
 
                                 <td>
                                     <a href="{{ route('legajo.edit', $legajo->id) }}"
-                                       class="btn btn-primary btn-sm">
-                                        <i class="fa-solid fa-pen-to-square"></i>
+                                        class="btn btn-outline-primary btn-sm rounded-circle"
+                                        title="Editar legajo">
+                                        <i class="fa-solid fa-pen"></i>
                                     </a>
 
                                     <form action="{{ route('legajo.destroy', $legajo->id) }}"

@@ -7,6 +7,7 @@
 <div class="container1 ">
     <br>
     <br>
+    
     <div class="custom-align">
 
         <img src="./assets/img/entramados_logo.png" alt="PRODENYA" width="110" height="50" class="img-fluid d-inline-block align-top"> 
@@ -18,5 +19,37 @@
     </div>
      -->
 </div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@if(session('success'))
+<script>
+Swal.fire({
+    toast: true,
+    position: 'top-end',
+    icon: 'success',
+    title: '{{ session('success') }}',
+    showConfirmButton: false,
+    timer: 3000,
+    timerProgressBar: true
+});
+</script>
+@endif
+
+@if(session('error'))
+<script>
+Swal.fire({
+    toast: true,
+    position: 'top-end',
+    icon: 'error',
+    title: '{{ session('error') }}',
+    showConfirmButton: false,
+    timer: 3500,
+    timerProgressBar: true
+});
+</script>
+@endif
+
 
 @endsection

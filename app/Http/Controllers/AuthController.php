@@ -51,7 +51,6 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-
         $request->validate([
             'username' => 'required',
             'password' => 'required',
@@ -62,17 +61,25 @@ class AuthController extends Controller
             $user = Auth::user();
 
             if ($user->nivel_id == 1) {
-                return view('auth.sin_permiso');
-            } elseif ($user->nivel_id == 3) {
-                return redirect()->intended('/home')->with('status', '¡Bienvenido de nuevo!');
-            } elseif ($user->nivel_id == 2) {
-                return redirect()->intended('/home')->with('status', '¡Bienvenido de nuevo!');
-            } elseif ($user->nivel_id == 4) { // Agregando la condición para programador
-                return redirect()->intended('/home')->with('status', '¡Bienvenido de nuevo Programdor!');
+                Auth::logout();
+                return redirect()->route('login')
+                    ->with('error', 'Tu usuario no tiene permisos para acceder 🚫');
             }
-        } else {
-            return redirect()->route('login')->withErrors(['error' => 'Credenciales incorrectas. Por favor, intenta nuevamente.'])->withInput();
+
+            if (in_array($user->nivel_id, [2, 3])) {
+                return redirect()->intended('/home')
+                    ->with('success', '¡Bienvenido de nuevo! 👋');
+            }
+
+            if ($user->nivel_id == 4) {
+                return redirect()->intended('/home')
+                    ->with('success', '¡Bienvenido Programador! 💻🔥');
+            }
         }
+
+        return redirect()->route('login')
+            ->with('error', 'Credenciales incorrectas. Por favor, intenta nuevamente ❌')
+            ->withInput();
     }
 
     public function logout()

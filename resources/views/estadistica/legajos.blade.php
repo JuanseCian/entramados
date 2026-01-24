@@ -144,7 +144,7 @@
 
     {{-- DETALLE POR ZONA / BARRIO --}}
     <div class="card mt-4">
-        <div class="card-header">🗺️ Casos por Zona y Barrio</div>
+        <div class="card-header">📍 Casos por Zona y Barrio</div>
         <div class="card-body p-2">
 
             <div class="accordion" id="accordionZonas">
@@ -155,7 +155,7 @@
                         {{-- ZONA --}}
                         <div class="barrio-row">
                             <div class="barrio-header barrio-btn fw-bold" data-target="#zona{{ \Str::slug($zona) }}">
-                                <span class="barrio-title">📍 {{ $zona }}</span>
+                                <span class="barrio-title"> {{ $zona }}</span>
                                 <span class="barrio-total">
                                     {{ $barriosZona->sum('total') }}
                                 </span>
@@ -169,7 +169,7 @@
                                     <div class="barrio-row ms-3">
 
                                         <div class="barrio-header barrio-btn" data-target="#barrio{{ \Str::slug($zona.$barrio) }}">
-                                            <span class="barrio-title">🏘️ {{ $barrio }}</span>
+                                            <span class="barrio-title"> {{ $barrio }}</span>
                                             <span class="barrio-total">
                                                 {{ $items->sum('total') }}
                                             </span>

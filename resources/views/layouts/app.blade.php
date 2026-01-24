@@ -5,214 +5,355 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Entramados</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link rel="stylesheet"  href="{{ asset('css/app.css') }}">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="icon" href="{{ asset('assets/img/entramados_logo.png') }}" type="image/x-icon">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
-<style>
-
-    #fondo-body {
-            background-image: url("{{ asset('assets/img/fondo_entramados.jpeg') }}");
     
+    <style>
+        #fondo-body {
+            background-image: url("{{ asset('assets/img/fondo_entramados.jpeg') }}");
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .navbar-custom {
+            background-color: #295f74f7 !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logonav {
+            height: 90px; 
+            width: auto; 
+            object-fit: contain; 
+            margin: 0 10px 0 5px;
+        }
+
+        .navbar-custom .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            transition: all 0.2s ease;
+        }
+        
+        .navbar-custom .nav-link:hover {
+            color: #67A2F9 !important;
+            transform: translateY(-1px);
+        }
+
+        #legajoboton:hover {
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        footer {
+            background-color: #295f74f7 !important;
+        }
+
+        .info-float-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #295f74f7;
+            color: #fff;
+            border: none;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+            font-size: 22px;
+            z-index: 1055;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .info-float-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- ESTILOS DEL MODAL --- */
+        .modal-narrow {
+            max-width: 500px; /* Más angosto y elegante */
+        }
+
+        .modal-content {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background-color: #295f74 !important;
+            color: #fff;
+            border-bottom: none;
+        }
+
+        .info-card {
+            background: #fff;
+            border-radius: 10px;
+            border: 1px solid #d1d9e6;
+            padding: 15px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: default;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+            border-color: #295f74;
+        }
+
+        .avatar-circle {
+            width: 42px;
+            height: 42px;
+            background-color: #295f74;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .text-label {
+            font-size: 0.75rem;
+            text-uppercase;
+            letter-spacing: 0.5px;
+            color: #6c757d;
+        }
+
+        .text-value {
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 0.95rem;
+        }
+
+        /* Ajuste específico para el campo largo del proyecto */
+        .project-card {
+            min-height: 220px; /* Altura ajustada a la marca verde */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            background-color: #fdfdfd;
+        }
+
+        .project-text {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #4a5568;
+            text-align: justify;
+        }
+
+        .section-title {
+            letter-spacing: 1px;
+            color: #555;
+        }
+        
+        .modal-footer {
+            background-color: #295f74f7 !important;
+        }
+
+        @media (max-width: 576px) {
+            .modal-narrow {
+                max-width: 95% !important; /* ocupa casi todo el ancho del celu */
+                margin: 0 auto !important;
+            }
+
+            .modal-dialog {
+                margin: 1rem auto !important; /* centrado horizontal */
+            }
+
+            .modal-content {
+                width: 100% !important;
+                border-radius: 15px;
+            }
         }
 
         
-    .navbar {
-        background-color: #204058;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    }
-    .logonav {
-        height: 90px; 
-        width: auto; 
-        display: block;
-        object-fit: contain; 
-        margin-left: 5px;
-        margin-right: 10px;
-    }
-
-    .navbar-brand {
-        padding-top: 0;
-        padding-bottom: 0;
-        display: flex;
-        align-items: center;
-        
-    }
-
-    .navbar-custom {
-        background-color: #295f74f7 !important;
-    }
-
-    /* Esto asegura que los links se vean blancos */
-    .navbar-custom .nav-link {
-        color: rgba(0, 0, 0, 0.8) !important;
-    }
-    
-    .navbar-custom .nav-link:hover {
-        color: #295f74f7 !important;
-    }
-
-    /* Color del icono de hamburguesa en móviles */
-    .navbar-custom .navbar-toggler-icon {
-        filter: invert(1);
-    }
-
-    footer{
-        background-color: #295f74f7 !important;
-    }
-</style>
-    
+    </style>
 </head>
+
 <body class="d-flex flex-column min-vh-100" id="fondo-body">
 
-<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
-<a class="navbar-brand" href="{{ route('home') }}">
-  <img class="logonav"src="{{ asset('./assets/img/entramados_logo.png') }}" alt="ENTRAMADOS">
-  </a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul id="listas" class="navbar-nav mr-auto">
-        <!-- boton de craar legajo -->
-        <li  class="nav-item active">
-            <a class="nav-link btn btn-light" href="{{ route('legajo.create') }}" id="legajoboton"><i class="fa-solid fa-paperclip"></i> Crear Legajo</a>
-        </li>
-        <!-- boton de legajos -->
-        <li class="nav-item">
-            <a id="hoverli" class="nav-link" href="{{ route('legajos.index') }}"><i class="fa-solid fa-folder"></i> Legajos</a>
-        </li>
-        <!-- boton de estadisticas-->
-        <li class="nav-item dropdown">
-            <a id="hoverli"
-            class="nav-link dropdown-toggle"
-            href="#"
-            id="navbarDropdownEstadisticas"
-            role="button"
-            data-toggle="dropdown"
-            aria-haspopup="true"
-            aria-expanded="false">
-
-                <i class="fa-solid fa-chart-column"></i> Estadísticas
-            </a>
-
-            <div class="dropdown-menu custom-dropdown" aria-labelledby="navbarDropdownEstadisticas">
-
-                <a class="nav-link"
-                href="{{ route('estadistica.legajos') }}"
-                style="font-size: 14px;">
-                    📊 Estadísticas de Legajos
-                </a>
-
-                <div class="dropdown-divider"></div>
-
-                <a class="nav-link"
-                href="{{ route('estadistica.intervenciones') }}"
-                style="font-size: 14px;">
-                    📈 Estadísticas de Intervenciones
-                </a>
-
-            </div>
-        </li>
-
-
-        <li class="nav-item dropdown">
-            <a id="hoverli" class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <i class="fa-solid fa-book"></i> Manuales
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <a class="navbar-brand" href="{{ route('home') }}">
+            <img class="logonav" src="{{ asset('./assets/img/entramados_logo.png') }}" alt="ENTRAMADOS">
         </a>
-        <div class="dropdown-menu custom-dropdown"  aria-labelledby="navbarDropdown">
-        <a class="nav-link" href="{{ asset('manuales/manual-usuario.pdf') }}" style="font-size: 14px;"download="Manual_Usuario.pdf">Manual de Usuario <i  style="color: #67A2F9 !important;"class="fa-solid fa-download"></i></a>
-          <div class="dropdown-divider"></div>
-            <!-- Manual de Programador, solo visible si el usuario tiene nivel_id == 4 (Programador) -->
-        @if(Auth::check() && Auth::user()->nivel_id == 4)
-            <a class="nav-link" href="{{ asset('manuales/manual-desarrollador.pdf') }}" style="font-size: 14px;" download="manual-desarrollador.pdf">
-                Manual de Programador <i style="color: #67A2F9 !important;" class="fa-solid fa-download"></i>
-            </a>
-        @endif
-        </div>
-      </li>
-      @if(Auth::user()->nivel_id == 4 || Auth::user()->nivel_id == 2)
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto">
                 <li class="nav-item">
-                    <a id="hoverli" class="nav-link" href="{{ route('usuarios.pendientes') }}"><i class="fa-solid fa-gauge"></i> Panel de Administrador</a>
+                    <a class="nav-link btn btn-light text-dark" href="{{ route('legajo.create') }}" id="legajoboton">
+                        <i class="fa-solid fa-paperclip"></i> Crear Legajo
+                    </a>
                 </li>
-             
-          
-       
-        @endif
-      </ul>
-      <!-- Formulario de búsqueda -->
-      <form id="buscador" class="form-inline my-2 my-lg-0 ml-auto d-none d-lg-flex" action="/search" method="GET">
-        <div class="input-group">
-          <input class="form-control" type="search" placeholder="Buscar legajo" aria-label="Buscar" name="q">
-          <div class="input-group-append">
-          <button id="buscadorboton"class="btn btn-outline-light my-2 my-sm-0" type="submit">Buscar</button>
-                  </div>
-          
-        </div>
-      </form>
-      <ul class="navbar-nav mr-auto">
-        <li class="nav-item active">
-        <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button id="cerrarsesion" type="submit" class="btn btn-outline-light my-2 my-sm-0"><i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar sesión</button>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('legajos.index') }}"><i class="fa-solid fa-folder"></i> Legajos</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownEstadisticas" data-toggle="dropdown">
+                        <i class="fa-solid fa-chart-column"></i> Estadísticas
+                    </a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="{{ route('estadistica.legajos') }}">📊 Estadísticas de Legajos</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="{{ route('estadistica.intervenciones') }}">📈 Estadísticas de Intervenciones</a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownManuales" data-toggle="dropdown">
+                        <i class="fa-solid fa-book"></i> Manuales
+                    </a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="{{ asset('manuales/manual-usuario.pdf') }}" download>Manual de Usuario <i class="fa-solid fa-download text-primary"></i></a>
+                        @if(Auth::check() && Auth::user()->nivel_id == 4)
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="{{ asset('manuales/manual-desarrollador.pdf') }}" download>Manual de Programador <i class="fa-solid fa-download text-primary"></i></a>
+                        @endif
+                    </div>
+                </li>
+                @if(Auth::user()->nivel_id == 4 || Auth::user()->nivel_id == 2)
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('usuarios.pendientes') }}"><i class="fa-solid fa-gauge"></i> Panel Administrador</a>
+                    </li>
+                @endif
+            </ul>
+
+            <form class="form-inline ml-auto d-none d-lg-flex" action="/search" method="GET">
+                <div class="input-group">
+                    <input class="form-control" type="search" placeholder="Buscar legajo" name="q">
+                    <div class="input-group-append">
+                        <button class="btn btn-outline-light" type="submit">Buscar</button>
+                    </div>
+                </div>
             </form>
 
-                  </li>
-      </ul>
-      <!-- Buscador en el menú desplegable -->
-      <form id="buscador-mobile" class="form-inline my-2 my-lg-0 d-lg-none" action="/search" method="GET">
-        <div class="input-group">
-        <input class="form-control" type="search" placeholder="Buscar legajo" aria-label="Buscar" name="q">
-        <div class="input-group-append">
-            <button class="btn btn-outline-light" type="submit">Buscar</button>
-          </div>
+            <ul class="navbar-nav">
+                <li class="nav-item ml-lg-3">
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button class="btn btn-outline-light" type="submit"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</button>
+                    </form>
+                </li>
+            </ul>
         </div>
-      </form>
-    </div>
-  </nav>
+    </nav>
 
-    <div class="container flex-grow-1 my-3">
+    <div class="container flex-grow-1 my-4">
         @yield('content')
     </div>
 
-    <!-- Footer -->
     <footer class="mt-auto text-white py-3">
         <div class="container">
             <div class="row align-items-center">
-                <div class="col-md-3 text-center text-md-start">
+                <div class="col-md-3 text-center text-md-left">
                     <a href="https://www.sannicolasciudad.gob.ar/" target="_blank">
-                    <img src="{{ asset('assets/img/escudo-6bf53e62ccbff61affd77071b53a840f39442aaa4d88138b7128bc4cb3d29389.png') }}" alt="Logo Footer" class="footer-logo">                    </a>
+                        <img src="{{ asset('assets/img/escudo-6bf53e62ccbff61affd77071b53a840f39442aaa4d88138b7128bc4cb3d29389.png') }}" alt="Logo" style="height: 50px;">
+                    </a>
                 </div>
-                <div id="footeritems" class="col-md-9 text-md-right">
-                    <p>
-                        <i class="fas fa-map-marker-alt"></i> Alte. Brown & José Luis Lazarte<br>
-                        San Nicolás de Los Arroyos, Provincia de Buenos Aires<br>
-                        <a href="mailto:prodenya.sn@gmail.com" class="text-white text-decoration-none">
-                            <i class="fas fa-envelope"></i> prodenya.sn@gmail.com
-                        </a>
+                <div class="col-md-9 text-md-right small">
+                    <p class="mb-0">
+                        <i class="fas fa-map-marker-alt"></i> Colon N°000<br>
+                        <i class="fas fa-envelope"></i> entramados.sn@gmail.com
+                        <button class="info-float-btn" data-bs-toggle="modal" data-bs-target="#modalSistema">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </button>
                     </p>
                 </div>
             </div>
         </div>
     </footer>
 
+    <div class="modal fade" id="modalSistema" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-narrow modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fa-solid fa-circle-info"></i> Información del Sistema</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                
+                <div class="modal-body" style="background-color: #f8fafc; padding: 1.5rem;">
+                    
+                    <div class="section-title mb-3 fw-bold text-muted small text-uppercase">Información General</div>
+                    <div class="row g-3 mb-4">
+                        <div class="col-12 mb-2">
+                            <div class="info-card d-flex justify-content-between align-items-center">
+                                <span class="text-label">Versión</span>
+                                <span class="text-value">1.0</span>
+                            </div>
+                        </div>
+                        <div class="col-12 mb-2">
+                            <div class="info-card d-flex justify-content-between align-items-center">
+                                <span class="text-label">Licencia</span>
+                                <span class="text-value">Institucional Restringida</span>
+                            </div>
+                        </div>
+                        <div class="col-12 mb-2">
+                            <div class="info-card d-flex justify-content-between align-items-center">
+                                <span class="text-label">Propósito</span>
+                                <span class="text-value">Gestión de Legajos</span>
+                            </div>
+                        </div>
+                    </div>
 
-      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+                    <div class="section-title mb-3 fw-bold text-muted small text-uppercase">Equipo de Desarrollo</div>
+                    <div class="row g-3 mb-4">
+                        <div class="col-12 mb-2">
+                            <div class="info-card d-flex align-items-center">
+                                <div class="avatar-circle">VH</div>
+                                <div>
+                                    <div class="text-value">Vilchez Hernan</div>
+                                    <div class="small text-muted">Analista en Sistemas</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-card d-flex align-items-center">
+                                <div class="avatar-circle">CS</div>
+                                <div>
+                                    <div class="text-value">Cian Juan Segundo</div>
+                                    <div class="small text-muted">Analista en Sistemas</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-      <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
-      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+                    <div class="section-title mb-2 fw-bold text-muted small text-uppercase">Sobre este proyecto</div>
+                    <div class="info-card project-card mb-4">
+                        <div class="project-text">
+                            <p class="project-text mb-0">
+                            Este Sistema fue desarrollado para la <strong>Municipalidad de San Nicolás</strong>. Su funcionamiento principal esta destinado para la Secretaría de Desarrollo Humano a cargo de la Sec. María Rosa Mendez. Para el <strong>Programa Entramados</strong> bajo la coordinacion del Psi. José Pablo Correa.
+                        </p>
+                        <br>
+                        <p class="project-text mb-0">
+                            Su Objetivo principal es facilitar al equipo técnico del programa, información acerca de jóvenes hasta 21 años de edad, quienes poseen responsabilidades penales.
+                            Además de organizar el trabajo para el equipo técnico con la creacion sencilla de legajos, intervenciones, IPP y proporcionando un sistema de estadísticas y descarga de gráficos.
+                        </p>
+                        </div>
+                    </div>
 
-      <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-      <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-      <!--     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-          <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script> -->
-                  <!-- sweet alert -->
-      <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    </body>
+                    <div class="section-title mb-3 fw-bold text-muted small text-uppercase">Tecnologías</div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge bg-white text-dark border p-2 shadow-sm"><i class="fa-brands fa-php text-primary"></i> Laravel</span>
+                        <span class="badge bg-white text-dark border p-2 shadow-sm"><i class="fa-brands fa-bootstrap text-purple"></i> Bootstrap</span>
+                        <span class="badge bg-white text-dark border p-2 shadow-sm"><i class="fa-solid fa-database text-info"></i> MySQL</span>
+                    </div>
+
+                </div>
+                <div class="modal-footer bg-light border-0">
+                    <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
 </html>

@@ -6,7 +6,8 @@
     <link rel="stylesheet" href="https://unpkg.com/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('css/style-login.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <title>Prodenya - Acceso</title>
+    <link rel="icon" href="{{ asset('assets/img/entramados_logo.png') }}" type="image/x-icon">
+    <title>Entramados - Acceso</title>
     <style>
         /* 1. Mantenemos el fondo pero permitimos que el contenido dicte la altura */
         body { 
@@ -139,7 +140,21 @@
                                 @csrf
                                 <div class="row g-2">
                                     <div class="col-12"><input type="text" name="username" class="form-control" placeholder="Usuario" required></div>
-                                    <div class="col-6"><input type="password" name="password" class="form-control" placeholder="Contraseña" required></div>
+                                    <div class="col-6 position-relative">
+                                        <input type="password" name="password" id="password" class="form-control" placeholder="Contraseña" required>
+
+                                        <div id="passwordAlert" class="alert alert-warning position-absolute d-none"
+                                            style="top: 0; left: 105%; width: 260px; font-size: 0.8rem;">
+                                            <strong>La contraseña debe tener:</strong>
+                                            <ul class="mb-0 ps-3">
+                                                <li id="a-length" class="text-danger">✖ Mínimo 8 caracteres</li>
+                                                <li id="a-lower" class="text-danger">✖ Al menos una letra minúscula</li>
+                                                <li id="a-special" class="text-danger">✖ Al menos un carácter especial</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+
                                     <div class="col-6"><input type="password" name="password_confirmation" class="form-control" placeholder="Confirmar" required></div>
                                     <div class="col-12"><input type="email" name="email" class="form-control" placeholder="Email" required></div>
                                     <div class="col-6"><input type="text" name="nombre" class="form-control" placeholder="Nombre" required></div>
@@ -224,6 +239,96 @@ Swal.fire({
     }
 </script>
 
+
+<script>
+const passwordInput = document.getElementById('password');
+
+if(passwordInput){
+    passwordInput.addEventListener('input', function () {
+        const value = this.value;
+
+        const lengthRule = document.getElementById('rule-length');
+        const lowerRule = document.getElementById('rule-lower');
+        const specialRule = document.getElementById('rule-special');
+
+        // Mínimo 8 caracteres
+        if (value.length >= 8) {
+            lengthRule.classList.replace('text-danger', 'text-success');
+        } else {
+            lengthRule.classList.replace('text-success', 'text-danger');
+        }
+
+        // Al menos una minúscula
+        if (/[a-z]/.test(value)) {
+            lowerRule.classList.replace('text-danger', 'text-success');
+        } else {
+            lowerRule.classList.replace('text-success', 'text-danger');
+        }
+
+        // Al menos un carácter especial
+        if (/[!@#$%^&*()_+{}\[\]:;"'<>,.?~`]/.test(value)) {
+            specialRule.classList.replace('text-danger', 'text-success');
+        } else {
+            specialRule.classList.replace('text-success', 'text-danger');
+        }
+    });
+}
+</script>
+
+<script>
+const passInput = document.getElementById('password');
+const passAlert = document.getElementById('passwordAlert');
+
+if (passInput) {
+
+    function validatePassword() {
+        const value = passInput.value;
+        let errors = 0;
+
+        function markRule(id, condition) {
+            const el = document.getElementById(id);
+            if (condition) {
+                el.classList.remove('text-danger');
+                el.classList.add('text-success');
+                el.innerHTML = el.innerHTML.replace('✖', '✔');
+            } else {
+                el.classList.remove('text-success');
+                el.classList.add('text-danger');
+                el.innerHTML = el.innerHTML.replace('✔', '✖');
+                errors++;
+            }
+        }
+
+        markRule('a-length', value.length >= 8);
+        markRule('a-lower', /[a-z]/.test(value));
+        markRule('a-special', /[!@#$%^&*()_+{}\[\]:;"'<>,.?~`]/.test(value));
+
+        // Mostrar alerta solo si hay errores y el usuario ya escribió algo
+        if (errors > 0 && value !== '') {
+            passAlert.classList.remove('d-none');
+        } else {
+            passAlert.classList.add('d-none');
+        }
+
+        return errors === 0;
+    }
+
+    // Validar mientras escribe (solo para marcar reglas)
+    passInput.addEventListener('input', validatePassword);
+
+    // Validar cuando sale del campo
+    passInput.addEventListener('blur', validatePassword);
+
+    // Validar al enviar
+    document.querySelector('form[action="{{ route('registro.submit') }}"]')
+        .addEventListener('submit', function(e){
+            if (!validatePassword()) {
+                e.preventDefault();
+                passInput.focus();
+            }
+        });
+}
+</script>
 
 </body>
 </html>

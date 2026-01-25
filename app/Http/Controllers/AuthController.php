@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
@@ -15,7 +16,7 @@ class AuthController extends Controller
 
     public function register(Request $request)
     {
-  
+    
         $request->validate([
             'username' => 'required|unique:users',
             'password' => [
@@ -51,10 +52,22 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        $request->validate([
-            'username' => 'required',
-            'password' => 'required',
+        $validator = Validator::make($request->all(), [
+        'username' => 'required',
+        'password' => 'required',
+        ], [
+            'username.required' => 'El campo usuario es obligatorio.',
+            'password.required' => 'El campo contraseña es obligatorio.',
         ]);
+        
+        if ($validator->fails()) {
+            // Unimos todos los errores en un solo texto
+            $messages = implode(' ', $validator->errors()->all());
+
+            return redirect()->route('login')
+                ->with('error', $messages)
+                ->withInput();
+        }
 
         if (Auth::attempt(['username' => $request->username, 'password' => $request->password])) {
             $request->session()->regenerate();
@@ -68,7 +81,7 @@ class AuthController extends Controller
 
             if (in_array($user->nivel_id, [2, 3])) {
                 return redirect()->intended('/home')
-                    ->with('success', '¡Bienvenido de nuevo! 👋');
+                    ->with('success', '¡Bienvenido de nuevo ' . $user->nombre . '! 👋');
             }
 
             if ($user->nivel_id == 4) {

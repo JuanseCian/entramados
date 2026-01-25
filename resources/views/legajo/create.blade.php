@@ -130,11 +130,11 @@
                                     <div class="col-md-6 mb-3">
                                     <label for="id_encargado">Encargado del caso</label>
                                     <select name="id_encargado" id="id_encargado" class="form-control" required>
-            <option value="">Selecciona un encargado</option>
-            @foreach ($encargados as $encargado)
-                <option value="{{ $encargado->id }}">{{ $encargado->nombre }} {{ $encargado->apellido }}</option>
-            @endforeach
-        </select>
+                                        <option value="">Selecciona un encargado</option>
+                                        @foreach ($encargados as $encargado)
+                                            <option value="{{ $encargado->id }}">{{ $encargado->nombre }} {{ $encargado->apellido }}</option>
+                                        @endforeach
+                                    </select>
                         
                                     </div>
                                 </div>
@@ -239,31 +239,31 @@
                         <div class="col-md-12 mb-3">
                             <label for="provincia_cud" class="form-label">Provincia</label>
                             <select id="provincia_cud" class="form-control" name="provincia" required>
-        <option value="">Seleccione su provincia</option>
-        <option value="Buenos Aires">Buenos Aires</option>
-        <option value="Catamarca">Catamarca</option>
-        <option value="Chaco">Chaco</option>
-        <option value="Chubut">Chubut</option>
-        <option value="Córdoba">Córdoba</option>
-        <option value="Corrientes">Corrientes</option>
-        <option value="Entre Ríos">Entre Ríos</option>
-        <option value="Formosa">Formosa</option>
-        <option value="Jujuy">Jujuy</option>
-        <option value="La Pampa">La Pampa</option>
-        <option value="La Rioja">La Rioja</option>
-        <option value="Mendoza">Mendoza</option>
-        <option value="Misiones">Misiones</option>
-        <option value="Neuquén">Neuquén</option>
-        <option value="Río Negro">Río Negro</option>
-        <option value="Salta">Salta</option>
-        <option value="San Juan">San Juan</option>
-        <option value="San Luis">San Luis</option>
-        <option value="Santa Cruz">Santa Cruz</option>
-        <option value="Santa Fe">Santa Fe</option>
-        <option value="Santiago del Estero">Santiago del Estero</option>
-        <option value="Tierra del Fuego">Tierra del Fuego</option>
-        <option value="Tucumán">Tucumán</option>
-    </select>
+                                <option value="">Seleccione su provincia</option>
+                                <option value="Buenos Aires">Buenos Aires</option>
+                                <option value="Catamarca">Catamarca</option>
+                                <option value="Chaco">Chaco</option>
+                                <option value="Chubut">Chubut</option>
+                                <option value="Córdoba">Córdoba</option>
+                                <option value="Corrientes">Corrientes</option>
+                                <option value="Entre Ríos">Entre Ríos</option>
+                                <option value="Formosa">Formosa</option>
+                                <option value="Jujuy">Jujuy</option>
+                                <option value="La Pampa">La Pampa</option>
+                                <option value="La Rioja">La Rioja</option>
+                                <option value="Mendoza">Mendoza</option>
+                                <option value="Misiones">Misiones</option>
+                                <option value="Neuquén">Neuquén</option>
+                                <option value="Río Negro">Río Negro</option>
+                                <option value="Salta">Salta</option>
+                                <option value="San Juan">San Juan</option>
+                                <option value="San Luis">San Luis</option>
+                                <option value="Santa Cruz">Santa Cruz</option>
+                                <option value="Santa Fe">Santa Fe</option>
+                                <option value="Santiago del Estero">Santiago del Estero</option>
+                                <option value="Tierra del Fuego">Tierra del Fuego</option>
+                                <option value="Tucumán">Tucumán</option>
+                            </select>
                         </div>
 
                         <div class="col-md-12 mb-3">
@@ -323,7 +323,7 @@
                             <div class="col-md-6">
                             <label for="nombre" class="form-label">Nombre</label>
                             <input type="text" class="form-control" id="nombre" name="nombre" required>
-                         
+                        
                             </div>
                             <div class="col-md-6 ">
                             <label for="apellido" class="form-label">Apellido</label>
@@ -339,23 +339,23 @@
                                     <option value="padre">Padre</option>
                                     <option value="madre">Madre</option>
                                     <option value="abuelo">Abuelo/a</option>
-                                     <option value="tio">Tío/a</option>
-                                     <option value="hermano">Hermano/a</option>
+                                    <option value="tio">Tío/a</option>
+                                    <option value="hermano">Hermano/a</option>
                                     <option value="tutor">Tutor/a</option>
-                                      <option value="otro">Otro</option>
+                                    <option value="otro">Otro</option>
                                 </select>                         
-                             </div>
+                            </div>
 
                             <div class="col-md-6 ">
-                            <label for="representante" class="form-label">Es representante legal?</label>
-                    <select name="representante" id="representante" class="form-control">
-                        <option value="1">Sí</option>
-                        <option value="0">No</option>
-                    </select>             
-                             </div>
+                                <label for="representante" class="form-label">Es representante legal?</label>
+                                <select name="representante" id="representante" class="form-control">
+                                    <option value="1">Sí</option>
+                                    <option value="0">No</option>
+                                </select>             
+                            </div>
                         </div>
 
-                 <div class="espacioreferente">
+                <div class="espacioreferente">
 
                         <div class="row mb-3">
                             <div class="col-md-6">
@@ -403,12 +403,12 @@
             
                             </div>
                             <div class="col-md-6">
-                            <label for="id_localidad">Localidad</label>
-                            <select name="id_localidad" id="id_localidad" class="form-control">
-                    @foreach ($localidades as $localidad)
-                             <option value="{{ $localidad->id }}" {{ $localidad->id_localidad == $localidad->id ? 'selected' : '' }}>{{ $localidad->nombre }}</option>
-                    @endforeach
-                           </select>
+                                    <label for="id_localidad">Localidad</label>
+                                    <select name="id_localidad" id="id_localidad" class="form-control">
+                                    @foreach ($localidades as $localidad)
+                                            <option value="{{ $localidad->id }}" {{ $localidad->id_localidad == $localidad->id ? 'selected' : '' }}>{{ $localidad->nombre }}</option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
             </div>

@@ -14,10 +14,12 @@
         <p class="separador">|</p>
         <p class="text-large">ENTRAMADOS</p>
     </div>
- <!--    <div class="button-center">
+
+    
+    <!--    <div class="button-center">
         <a href="{{ route('legajo.create') }}" class="btn custom-button ">Crear Legajo</a>
     </div>
-     -->
+    -->
 </div>
 
 

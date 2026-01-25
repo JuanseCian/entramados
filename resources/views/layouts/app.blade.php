@@ -65,9 +65,17 @@
             transition: all 0.2s ease-in-out;
         }
 
+
         .info-float-btn:hover {
             transform: scale(1.1);
         }
+
+        .info-float-btn.hide-btn {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.5);
+        }
+        
 
         /* --- ESTILOS DEL MODAL --- */
         .modal-narrow {
@@ -222,7 +230,7 @@
                 @endif
             </ul>
 
-            <form class="form-inline ml-auto d-none d-lg-flex" action="/search" method="GET">
+            <form class="form-inline ml-auto d-flex d-lg-flex" action="/search" method="GET" id="buscador">
                 <div class="input-group">
                     <input class="form-control" type="search" placeholder="Buscar legajo" name="q">
                     <div class="input-group-append">
@@ -333,7 +341,31 @@
                             Además de organizar el trabajo para el equipo técnico con la creacion sencilla de legajos, intervenciones, IPP y proporcionando un sistema de estadísticas y descarga de gráficos.
                         </p>
                         </div>
-                    </div>
+                    </div>  
+
+                    <div class="section-title mb-2 fw-bold text-muted small text-uppercase">Licenciamiento</div>
+                        <div class="info-card project-card mb-4">
+                            <div class="project-text">
+                                <p class="project-text mb-1">
+                                Este sistema se encuentra bajo una licencia de uso institucional restringido. 
+                                Está destinado exclusivamente a organismos y áreas autorizadas, y no puede ser 
+                                distribuido, modificado ni reutilizado fuera del ámbito para el cual fue desarrollado 
+                                sin consentimiento expreso de la institución responsable.
+                                <br>
+                                <br>
+                                Su utilización está limitada a fines administrativos, sociales y de gestión interna, 
+                                garantizando la protección de la información, los procesos y la identidad institucional. 
+                                Cualquier uso indebido, cesión a terceros o adaptación no autorizada podrá dar lugar 
+                                a responsabilidades legales conforme a la normativa vigente en materia de propiedad 
+                                intelectual y derechos de autor.
+                                </p>
+                                <a href="https://www.argentina.gob.ar/justicia/derechodeautor" 
+                                target="_blank" 
+                                class="project-text text-primary text-decoration-underline">
+                                🔗 Ver más sobre este tipo de licenciamiento
+                                </a>
+                            </div>
+                        </div>
 
                     <div class="section-title mb-3 fw-bold text-muted small text-uppercase">Tecnologías</div>
                     <div class="d-flex flex-wrap gap-2">
@@ -355,5 +387,23 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const modal = document.getElementById('modalSistema');
+            const infoBtn = document.querySelector('.info-float-btn');
+
+            if (modal && infoBtn) {
+                modal.addEventListener('show.bs.modal', function () {
+                    infoBtn.classList.add('hide-btn');
+                });
+
+                modal.addEventListener('hidden.bs.modal', function () {
+                    infoBtn.classList.remove('hide-btn');
+                });
+            }
+        });
+    </script>
+
 </body>
 </html>

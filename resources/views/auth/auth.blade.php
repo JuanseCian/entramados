@@ -11,12 +11,14 @@
         /* 1. Mantenemos el fondo pero permitimos que el contenido dicte la altura */
         body { 
             background-image: url('{{ asset('assets/img/fondo_entramados.jpeg') }}'); 
-            background-attachment: fixed; /* Para que el fondo no se mueva al hacer scroll */
+            background-repeat: no-repeat;
             background-size: cover;
-            min-height: 100vh; 
-            display: flex; 
-            flex-direction: column; 
-            margin: 0;
+            background-attachment: fixed;
+            background-position: center;
+
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
 
         /* 2. Reducimos el margen superior e inferior para acercar el footer */
@@ -68,13 +70,13 @@
 
         /* 3. ¡CAMBIO CLAVE!: Quitamos el flex: 1 para que la sección no empuje el footer al fondo */
         section {
-            flex: 0 1 auto; /* Cambiado de 1 a 0 para que no crezca artificialmente */
+            flex: 1 auto; /* Cambiado de 1 a 0 para que no crezca artificialmente */
             padding-bottom: 0 !important; /* Eliminamos padding inferior */
         }
 
         footer {
             flex-shrink: 0;
-            margin-top: 8.5px;/* El footer ahora se pegará al final de la sección */
+            margin-top: auto;
         }
     </style>
 </head>

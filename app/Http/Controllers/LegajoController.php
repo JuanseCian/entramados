@@ -169,6 +169,7 @@ class LegajoController extends Controller
     public function edit($id)
     {
         $legajo = Legajo::findOrFail($id);
+        $legajo = Legajo::with('referenteFamiliar')->findOrFail($id);
         $referenteFamiliar = $legajo->referenteFamiliar;
         $barrios = Barrio::where('id_localidad', $legajo->id_localidad)->get();
         $localidades = Localidad::all();

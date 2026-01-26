@@ -17,6 +17,9 @@
         @endif
         <form action="{{ route('referente_familiar.store') }}" method="POST">
             @csrf
+
+            <input type="hidden" name="legajo_id" value="{{ $legajo_id }}">
+            
             <div class="row">
                 <!-- Campo para seleccionar la provincia -->
                 <div class="col-md-3 mb-3">

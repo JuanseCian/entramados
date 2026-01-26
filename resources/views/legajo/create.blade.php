@@ -294,140 +294,140 @@
 
 <!-- Modal para Agregar Referente Familiar -->
  
-<div class="modal fade" id="modalReferente" tabindex="-1" aria-labelledby="modalReferenteLabel" aria-hidden="true">
-    <div class="modal-dialog" style="max-width: 650px; margin-right: 20%;"> <!-- Ajuste de margen -->
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="modalReferenteLabel">Formulario de Referente Familiar</h5>
-                <button type="button" class="modalclose" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal fade" id="modalReferente" tabindex="-1" aria-labelledby="modalReferenteLabel" aria-hidden="true">
+        <div class="modal-dialog" style="max-width: 650px; margin-right: 20%;"> <!-- Ajuste de margen -->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalReferenteLabel">Formulario de Referente Familiar</h5>
+                    <button type="button" class="modalclose" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                <div class="modal-body">
+                @if ($errors->any())
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
                 </div>
-            <div class="modal-body">
-            @if ($errors->any())
-            <div class="alert alert-danger">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-        <form id="formReferente" action="{{ route('referente_familiar.store') }}" method="POST">
-            @csrf
-                    <!-- Sección Información de contacto -->
-                    <div class="sectioncud">
-                        <h6 class="titulosectioncud">Información de contacto</h6>
-                    </div>
-                    <div class="bordecud">
-                        <br>
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                            <label for="nombre" class="form-label">Nombre</label>
-                            <input type="text" class="form-control" id="nombre" name="nombre" required>
-                        
-                            </div>
-                            <div class="col-md-6 ">
-                            <label for="apellido" class="form-label">Apellido</label>
-                            <input type="text" class="form-control" id="apellido" name="apellido" required>
-                        
-                            </div>
+            @endif
+            <form id="formReferente" action="{{ route('referente_familiar.store') }}" method="POST">
+                @csrf
+                        <!-- Sección Información de contacto -->
+                        <div class="sectioncud">
+                            <h6 class="titulosectioncud">Información de contacto</h6>
                         </div>
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                            <label for="relacion" class="form-label">Relación</label>
-                            <select class="form-control" id="relacion" name="relacion">
-                                    <option value="" disabled selected>Seleccione una opción</option>
-                                    <option value="padre">Padre</option>
-                                    <option value="madre">Madre</option>
-                                    <option value="abuelo">Abuelo/a</option>
-                                    <option value="tio">Tío/a</option>
-                                    <option value="hermano">Hermano/a</option>
-                                    <option value="tutor">Tutor/a</option>
-                                    <option value="otro">Otro</option>
-                                </select>                         
+                        <div class="bordecud">
+                            <br>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                <label for="nombre" class="form-label">Nombre</label>
+                                <input type="text" class="form-control" id="nombre" name="nombre" required>
+                            
+                                </div>
+                                <div class="col-md-6 ">
+                                <label for="apellido" class="form-label">Apellido</label>
+                                <input type="text" class="form-control" id="apellido" name="apellido" required>
+                            
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                <label for="relacion" class="form-label">Relación</label>
+                                <select class="form-control" id="relacion" name="relacion">
+                                        <option value="" disabled selected>Seleccione una opción</option>
+                                        <option value="padre">Padre</option>
+                                        <option value="madre">Madre</option>
+                                        <option value="abuelo">Abuelo/a</option>
+                                        <option value="tio">Tío/a</option>
+                                        <option value="hermano">Hermano/a</option>
+                                        <option value="tutor">Tutor/a</option>
+                                        <option value="otro">Otro</option>
+                                    </select>                         
+                                </div>
+
+                                <div class="col-md-6 ">
+                                    <label for="representante" class="form-label">Es representante legal?</label>
+                                    <select name="representante" id="representante" class="form-control">
+                                        <option value="1">Sí</option>
+                                        <option value="0">No</option>
+                                    </select>             
+                                </div>
                             </div>
 
-                            <div class="col-md-6 ">
-                                <label for="representante" class="form-label">Es representante legal?</label>
-                                <select name="representante" id="representante" class="form-control">
-                                    <option value="1">Sí</option>
-                                    <option value="0">No</option>
-                                </select>             
+                    <div class="espacioreferente">
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                <label for="telefono" class="form-label">Teléfono</label>
+                                <input type="number" class="form-control" id="telefono" name="telefono" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                <label for="dni" class="form-label">DNI</label>
+                                <input type="number" class="form-control" id="dni" name="dni" required>
+                                
+                                </div>
                             </div>
-                        </div>
-
-                <div class="espacioreferente">
-
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                            <label for="telefono" class="form-label">Teléfono</label>
-                            <input type="number" class="form-control" id="telefono" name="telefono" required>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                <label for="edad" class="form-label">Edad</label>
+                                <input type="number" class="form-control" id="edad" name="edad">
+                                </div>
+                                <div class="col-md-6">
+                                <label for="estado_civil" class="form-label">Estado civil</label>
+                                    <select class="form-control" id="estado_civil" name="estado_civil">
+                                        <option value="">Seleccione una opción</option>
+                                        <option value="SOLTERO">Soltero/a</option>
+                                        <option value="CASADO">Casado/a</option>
+                                    </select>
+                                </div>
                             </div>
                             
-                            <div class="col-md-6">
-                            <label for="dni" class="form-label">DNI</label>
-                            <input type="number" class="form-control" id="dni" name="dni" required>
-                            
-                            </div>
-                        </div>
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                            <label for="edad" class="form-label">Edad</label>
-                            <input type="number" class="form-control" id="edad" name="edad">
-                            </div>
-                            <div class="col-md-6">
-                            <label for="estado_civil" class="form-label">Estado civil</label>
-                                <select class="form-control" id="estado_civil" name="estado_civil">
-                                    <option value="">Seleccione una opción</option>
-                                    <option value="SOLTERO">Soltero/a</option>
-                                    <option value="CASADO">Casado/a</option>
-                                </select>
-                            </div>
-                        </div>
+                                <div class="col-md-6">
                         
-                            <div class="col-md-6">
-                       
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Sección Información domiciliaria -->
-                    <div class="sectioncud mt-4">
-                        <h6 class="titulosectioncud">Información domiciliaria</h6>
-                    </div>
-                    <div class="bordecud">
+                        <!-- Sección Información domiciliaria -->
+                        <div class="sectioncud mt-4">
+                            <h6 class="titulosectioncud">Información domiciliaria</h6>
+                        </div>
+                        <div class="bordecud">
+                            <br>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                <label for="direccion" class="form-label">Dirección</label>
+                                <input type="text" class="form-control" id="direccion" name="direccion" required>
+                
+                                </div>
+                                <div class="col-md-6">
+                                        <label for="id_localidad">Localidad</label>
+                                        <select name="id_localidad" id="id_localidad" class="form-control">
+                                        @foreach ($localidades as $localidad)
+                                                <option value="{{ $localidad->id }}" {{ $localidad->id_localidad == $localidad->id ? 'selected' : '' }}>{{ $localidad->nombre }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="container">
                         <br>
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                            <label for="direccion" class="form-label">Dirección</label>
-                            <input type="text" class="form-control" id="direccion" name="direccion" required>
-            
+                        <div class="row">
+                            <!-- <div class="col-md-6 mb-3">
+                                <button type="button" class="btn btn-secondary w-100" data-bs-dismiss="modal">Cancelar</button>
+                            </div> -->
+                            <div class="col-md-12 mb-3">
+                                <button type="submit"  id="botoncudaceptar" class="btn btn-primary w-100" data-bs-dismiss="modal">Agregar</button>
                             </div>
-                            <div class="col-md-6">
-                                    <label for="id_localidad">Localidad</label>
-                                    <select name="id_localidad" id="id_localidad" class="form-control">
-                                    @foreach ($localidades as $localidad)
-                                            <option value="{{ $localidad->id }}" {{ $localidad->id_localidad == $localidad->id ? 'selected' : '' }}>{{ $localidad->nombre }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-            </div>
-            <div class="modal-footer">
-                <div class="container">
-                    <br>
-                    <div class="row">
-                        <!-- <div class="col-md-6 mb-3">
-                            <button type="button" class="btn btn-secondary w-100" data-bs-dismiss="modal">Cancelar</button>
-                        </div> -->
-                        <div class="col-md-12 mb-3">
-                            <button type="submit"  id="botoncudaceptar" class="btn btn-primary w-100" data-bs-dismiss="modal">Agregar</button>
-                        </div>
-                        </form>
+                            </form>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 </div>
 </div>
 

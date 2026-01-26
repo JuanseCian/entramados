@@ -265,7 +265,7 @@
                 <div class="col-md-9 text-md-right small">
                     <p class="mb-0">
                         <i class="fas fa-map-marker-alt"></i> Colon N°000<br>
-                        <i class="fas fa-envelope"></i> entramados.sn@gmail.com
+                        <i class="fas fa-envelope"></i> entramados.sannicolas@gmail.com
                         <button class="info-float-btn" data-bs-toggle="modal" data-bs-target="#modalSistema">
                             <i class="fa-solid fa-circle-info"></i>
                         </button>

@@ -14,10 +14,11 @@ class ReferenteFamiliarController extends Controller
 
 public function create()
 {
-    $provincias = Provincia::all(); 
-    $localidades = Localidad::all(); 
+    $provincias = Provincia::all();
+    $localidades = Localidad::all();
+    $legajo_id = $request->legajo_id;
 
-    return view('referente_familiar.create', compact('provincias', 'localidades'));
+    return view('referente_familiar.create', compact('provincias', 'localidades', 'legajo_id'));
 }
 
     public function store(Request $request)
@@ -34,22 +35,38 @@ public function create()
             'direccion' => 'required|string|max:20',
             'relacion' => 'nullable|string|max:20',
             'id_localidad' => 'required|integer',
+            'legajo_id' => 'nullable|integer'
         ]);
 
-        $referente = ReferenteFamiliar::create($request->all());
+        $referente = ReferenteFamiliar::create($request->only([
+            'nombre','apellido','telefono','dni','edad','estado_civil',
+            'direccion','relacion','id_localidad','representante'
+        ]));
 
-        return response()->json(['success' => true, 'id' => $referente->id]);
+        if ($request->legajo_id) {
+            $legajo = \App\Models\Legajo::find($request->legajo_id);
+            if ($legajo) {
+                $legajo->id_referente_familiar = $referente->id;
+                $legajo->save();
+            }
+        }
+
+        return response()->json([
+            'success' => true,
+            'id' => $referente->id
+        ]);
+
 
     }
 
-public function edit($id)
-{
-    $referente = ReferenteFamiliar::findOrFail($id);
-    $provincias = Provincia::all();
-    $localidades = Localidad::where('provincia_id', $referente->id_provincia)->get();
+    public function edit($id)
+    {
+        $referente = ReferenteFamiliar::findOrFail($id);
+        $provincias = Provincia::all();
+        $localidades = Localidad::where('provincia_id', $referente->id_provincia)->get();
 
-    return view('referente_familiar.edit', compact('referente', 'provincias', 'localidades'));
-}
+        return view('referente_familiar.edit', compact('referente', 'provincias', 'localidades'));
+    }
 
     public function update(Request $request, $id)
     {

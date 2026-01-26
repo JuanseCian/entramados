@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+
+
 @section('content')
 @if(isset($q))
     <div class="alert alert-info">
@@ -49,11 +51,40 @@
 
                                 <td>
                                     @if($legajo->causasPenales->isNotEmpty())
-                                        {{ $legajo->causasPenales->pluck('nombre')->join(', ') }}
+                                        @php
+                                            $causas = $legajo->causasPenales->pluck('nombre');
+                                            $primera = $causas->first();
+                                            $resto = $causas->slice(1);
+                                        @endphp
+
+                                        <div class="causas-container position-relative">
+                                            <span class="causa-principal">{{ $primera }}</span>
+
+                                            @if($resto->isNotEmpty())
+                                                <button class="btn btn-sm btn-link p-0 ms-1 toggle-causas"
+                                                        type="button"
+                                                        data-bs-toggle="collapse"
+                                                        data-bs-target="#causas-{{ $legajo->id }}">
+                                                    <i class="fa-solid fa-chevron-down"></i>
+                                                </button>
+
+                                                <div class="collapse causas-glass mt-2" id="causas-{{ $legajo->id }}">
+                                                    <div class="glass-box">
+                                                        <ul class="mb-0 ps-3">
+                                                            @foreach($resto as $causa)
+                                                                <li class="causa-item">{{ $causa }}</li>
+                                                            @endforeach
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            @endif
+                                        </div>
                                     @else
                                         —
                                     @endif
                                 </td>
+
+
 
                                 <td>{{ $legajo->problematica->nombre ?? '—' }}</td>
 

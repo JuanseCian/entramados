@@ -27,6 +27,7 @@ class Legajo extends Model
         'id_encargado',
         'id_localidad',
         'fecha_nacimiento',
+        'telefono',
         'direccion',
         'id_genero',
         'organismo_id',

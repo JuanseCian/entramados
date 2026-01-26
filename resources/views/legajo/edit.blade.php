@@ -470,20 +470,20 @@
                             <br>
                             <div class="row mb-3">
                                 <div class="col-md-6">
-                                <label for="nombre" class="form-label">Nombre</label>
-                                <input type="text" class="form-control" id="nombre" name="nombre" required>
+                                <label for="nombre_ref" class="form-label">Nombre</label>
+                                <input type="text" class="form-control" id="nombre_ref" name="nombre_ref" required>
                             
                                 </div>
                                 <div class="col-md-6 ">
-                                <label for="apellido" class="form-label">Apellido</label>
-                                <input type="text" class="form-control" id="apellido" name="apellido" required>
+                                <label for="apellido_ref" class="form-label">Apellido</label>
+                                <input type="text" class="form-control" id="apellido_ref" name="apellido_ref" required>
                             
                                 </div>
                             </div>
                             <div class="row mb-3">
                                 <div class="col-md-6">
-                                <label for="relacion" class="form-label">Relación</label>
-                                <select class="form-control" id="relacion" name="relacion">
+                                <label for="relacion_ref" class="form-label">Relación</label>
+                                <select class="form-control" id="relacion_ref" name="relacion_ref">
                                         <option value="" disabled selected>Seleccione una opción</option>
                                         <option value="padre">Padre</option>
                                         <option value="madre">Madre</option>
@@ -508,24 +508,24 @@
 
                             <div class="row mb-3">
                                 <div class="col-md-6">
-                                <label for="telefono" class="form-label">Teléfono</label>
-                                <input type="number" class="form-control" id="telefono" name="telefono" required>
+                                <label for="telefono_ref" class="form-label">Teléfono</label>
+                                <input type="number" class="form-control" id="telefono_ref" name="telefono_ref" required>
                                 </div>
                                 
                                 <div class="col-md-6">
-                                <label for="dni" class="form-label">DNI</label>
-                                <input type="number" class="form-control" id="dni" name="dni" required>
+                                <label for="dni_ref" class="form-label">DNI</label>
+                                <input type="number" class="form-control" id="dni_ref" name="dni_ref" required>
                                 
                                 </div>
                             </div>
                             <div class="row mb-3">
                                 <div class="col-md-6">
-                                <label for="edad" class="form-label">Edad</label>
-                                <input type="number" class="form-control" id="edad" name="edad">
+                                <label for="edad_ref" class="form-label">Edad</label>
+                                <input type="number" class="form-control" id="edad_ref" name="edad_ref">
                                 </div>
                                 <div class="col-md-6">
-                                <label for="estado_civil" class="form-label">Estado civil</label>
-                                    <select class="form-control" id="estado_civil" name="estado_civil">
+                                <label for="estado_civil_ref" class="form-label">Estado civil</label>
+                                    <select class="form-control" id="estado_civil_ref" name="estado_civil_ref">
                                         <option value="">Seleccione una opción</option>
                                         <option value="SOLTERO">Soltero/a</option>
                                         <option value="CASADO">Casado/a</option>
@@ -547,13 +547,13 @@
                             <br>
                             <div class="row mb-3">
                                 <div class="col-md-6">
-                                <label for="direccion" class="form-label">Dirección</label>
-                                <input type="text" class="form-control" id="direccion" name="direccion" required>
+                                <label for="direccion_ref" class="form-label">Dirección</label>
+                                <input type="text" class="form-control" id="direccion_ref" name="direccion_ref" required>
                 
                                 </div>
                                 <div class="col-md-6">
-                                        <label for="id_localidad">Localidad</label>
-                                        <select name="id_localidad" id="id_localidad" class="form-control">
+                                        <label for="id_localidad_ref">Localidad</label>
+                                        <select name="id_localidad_ref" id="id_localidad_ref" class="form-control">
                                         @foreach ($localidades as $localidad)
                                                 <option value="{{ $localidad->id }}" {{ $localidad->id_localidad == $localidad->id ? 'selected' : '' }}>{{ $localidad->nombre }}</option>
                                         @endforeach

@@ -101,6 +101,7 @@ class LegajoController extends Controller
             'organismo_id' => 'required|integer',
             'fase' => 'required|string',
             'fecha_nacimiento' => 'required|date',
+            'telefono' => 'required|string|max:20',
             'direccion' => 'required|string|max:70',
             'id_barrio' => 'nullable|integer',
             'id_problematica' => 'required|integer',
@@ -140,6 +141,7 @@ class LegajoController extends Controller
 
         $section->addTextBreak();
         $section->addText("Dirección: {$legajo->direccion}");
+        $section->addText("Telefono: {$legajo->telefono}");
         $section->addText('Localidad: ' . optional($legajo->localidad)->nombre);
         $section->addText('Barrio: ' . optional($legajo->barrio)->nombre);
 
@@ -204,6 +206,7 @@ class LegajoController extends Controller
             'id_encargado' => 'required|integer',
             'id_localidad' => 'required|integer',
             'fecha_nacimiento' => 'required|date',
+            'telefono' => 'required|string|max:20',
             'direccion' => 'required|string|max:70',
             'id_barrio' => 'nullable|integer',
             'id_problematica' => 'required|integer',

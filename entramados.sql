@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.0
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost:3306
--- Generation Time: Jan 23, 2026 at 11:54 PM
--- Server version: 8.0.30
--- PHP Version: 8.1.10
+-- Servidor: localhost:3306
+-- Tiempo de generación: 26-01-2026 a las 16:54:46
+-- Versión del servidor: 8.0.30
+-- Versión de PHP: 8.1.10
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,13 +18,13 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `entramados`
+-- Base de datos: `entramados`
 --
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `actas`
+-- Estructura de tabla para la tabla `actas`
 --
 
 CREATE TABLE `actas` (
@@ -40,7 +40,7 @@ CREATE TABLE `actas` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `actas`
+-- Volcado de datos para la tabla `actas`
 --
 
 INSERT INTO `actas` (`id`, `nombre`, `id_legajo`, `ruta`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
@@ -63,12 +63,13 @@ INSERT INTO `actas` (`id`, `nombre`, `id_legajo`, `ruta`, `created_at`, `updated
 (17, 'legajo_72.docx', 72, 'archivos/legajo_72/legajo_72.docx', '2026-01-24 02:16:17', NULL, NULL, '2026-01-24 02:16:17', NULL),
 (18, 'legajo_73.docx', 73, 'archivos/legajo_73/legajo_73.docx', '2026-01-24 02:19:55', NULL, NULL, '2026-01-24 02:19:55', NULL),
 (19, 'legajo_74.docx', 74, 'archivos/legajo_74/legajo_74.docx', '2026-01-24 02:26:03', NULL, NULL, '2026-01-24 02:26:03', NULL),
-(20, 'legajo_75.docx', 75, 'archivos/legajo_75/legajo_75.docx', '2026-01-24 02:39:04', NULL, NULL, '2026-01-24 02:39:04', NULL);
+(20, 'legajo_75.docx', 75, 'archivos/legajo_75/legajo_75.docx', '2026-01-24 02:39:04', NULL, NULL, '2026-01-24 02:39:04', NULL),
+(21, 'legajo_76.docx', 76, 'archivos/legajo_76/legajo_76.docx', '2026-01-26 19:41:36', NULL, NULL, '2026-01-26 19:41:36', NULL);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `barrio`
+-- Estructura de tabla para la tabla `barrio`
 --
 
 CREATE TABLE `barrio` (
@@ -84,7 +85,7 @@ CREATE TABLE `barrio` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `barrio`
+-- Volcado de datos para la tabla `barrio`
 --
 
 INSERT INTO `barrio` (`id`, `nombre`, `id_localidad`, `zona_barrio_id`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
@@ -180,7 +181,7 @@ INSERT INTO `barrio` (`id`, `nombre`, `id_localidad`, `zona_barrio_id`, `created
 -- --------------------------------------------------------
 
 --
--- Table structure for table `causa_penal`
+-- Estructura de tabla para la tabla `causa_penal`
 --
 
 CREATE TABLE `causa_penal` (
@@ -192,7 +193,7 @@ CREATE TABLE `causa_penal` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `causa_penal`
+-- Volcado de datos para la tabla `causa_penal`
 --
 
 INSERT INTO `causa_penal` (`id`, `nombre`, `articulo`, `created_at`, `updated_at`) VALUES
@@ -254,7 +255,7 @@ INSERT INTO `causa_penal` (`id`, `nombre`, `articulo`, `created_at`, `updated_at
 -- --------------------------------------------------------
 
 --
--- Table structure for table `cud`
+-- Estructura de tabla para la tabla `cud`
 --
 
 CREATE TABLE `cud` (
@@ -272,7 +273,7 @@ CREATE TABLE `cud` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `cud`
+-- Volcado de datos para la tabla `cud`
 --
 
 INSERT INTO `cud` (`id`, `numero_cud`, `provincia`, `observaciones`, `vigencia`, `vencimiento`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
@@ -302,7 +303,7 @@ INSERT INTO `cud` (`id`, `numero_cud`, `provincia`, `observaciones`, `vigencia`,
 -- --------------------------------------------------------
 
 --
--- Table structure for table `derivacion`
+-- Estructura de tabla para la tabla `derivacion`
 --
 
 CREATE TABLE `derivacion` (
@@ -313,7 +314,7 @@ CREATE TABLE `derivacion` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `derivacion`
+-- Volcado de datos para la tabla `derivacion`
 --
 
 INSERT INTO `derivacion` (`id`, `descripcion`, `created_at`, `updated_at`) VALUES
@@ -358,7 +359,7 @@ INSERT INTO `derivacion` (`id`, `descripcion`, `created_at`, `updated_at`) VALUE
 -- --------------------------------------------------------
 
 --
--- Table structure for table `encargado`
+-- Estructura de tabla para la tabla `encargado`
 --
 
 CREATE TABLE `encargado` (
@@ -377,7 +378,7 @@ CREATE TABLE `encargado` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `encargado`
+-- Volcado de datos para la tabla `encargado`
 --
 
 INSERT INTO `encargado` (`id`, `nombre`, `apellido`, `dni`, `telefono`, `direccion`, `id_localidad`, `created_at`, `updated_at`, `deleted_at`, `updated_by`, `deleted_by`) VALUES
@@ -393,7 +394,7 @@ INSERT INTO `encargado` (`id`, `nombre`, `apellido`, `dni`, `telefono`, `direcci
 -- --------------------------------------------------------
 
 --
--- Table structure for table `failed_jobs`
+-- Estructura de tabla para la tabla `failed_jobs`
 --
 
 CREATE TABLE `failed_jobs` (
@@ -409,7 +410,7 @@ CREATE TABLE `failed_jobs` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `genero`
+-- Estructura de tabla para la tabla `genero`
 --
 
 CREATE TABLE `genero` (
@@ -420,7 +421,7 @@ CREATE TABLE `genero` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `genero`
+-- Volcado de datos para la tabla `genero`
 --
 
 INSERT INTO `genero` (`id`, `descripcion`, `created_at`, `updated_at`) VALUES
@@ -430,7 +431,7 @@ INSERT INTO `genero` (`id`, `descripcion`, `created_at`, `updated_at`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `intervenciones`
+-- Estructura de tabla para la tabla `intervenciones`
 --
 
 CREATE TABLE `intervenciones` (
@@ -446,28 +447,10 @@ CREATE TABLE `intervenciones` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
---
--- Dumping data for table `intervenciones`
---
-
-INSERT INTO `intervenciones` (`id`, `fecha`, `tipo_intervencion_id`, `legajo_id`, `derivacion_id`, `problematica_id`, `sub_problematica_id`, `descripcion`, `created_at`, `updated_at`) VALUES
-(1, NULL, NULL, 58, NULL, 1, 8, 'BRUNo gay', '2026-01-05 17:26:26', '2026-01-05 17:26:26'),
-(2, NULL, NULL, 58, NULL, 6, 57, 'asdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjklpasdfghjkl', '2026-01-05 17:30:40', '2026-01-05 17:30:40'),
-(3, NULL, NULL, 54, NULL, 1, 50, 'j', '2026-01-05 21:23:25', '2026-01-05 21:23:25'),
-(12, NULL, NULL, 58, 34, 1, 57, 'QDEYAY', '2026-01-10 01:57:32', '2026-01-10 01:57:32'),
-(22, '2026-01-17', NULL, 59, 15, 11, 36, 'jj', '2026-01-10 22:00:30', '2026-01-10 22:00:30'),
-(23, '2023-02-20', NULL, 59, 31, 11, 27, 'asas', '2026-01-10 22:11:34', '2026-01-10 22:11:34'),
-(24, '2025-10-21', 17, 59, 16, 7, 61, 'HOLA', '2026-01-11 18:25:28', '2026-01-11 18:25:28'),
-(26, '2025-10-21', 142, 58, 16, 6, 35, 'as', '2026-01-13 20:41:54', '2026-01-13 20:41:54'),
-(27, '2025-10-21', 142, 58, 16, 6, 35, 'as', '2026-01-13 20:41:56', '2026-01-13 20:41:56'),
-(28, '2026-02-12', 134, 58, 34, 13, 36, 'hola', '2026-01-13 20:48:01', '2026-01-13 20:48:01'),
-(29, '2026-01-14', 131, 60, 28, 6, 45, 'gt', '2026-01-16 01:50:05', '2026-01-16 01:50:05'),
-(30, '2026-02-12', 92, 66, 16, 6, 59, 'sasx', '2026-01-22 21:27:54', '2026-01-22 21:27:54');
-
 -- --------------------------------------------------------
 
 --
--- Table structure for table `legajo`
+-- Estructura de tabla para la tabla `legajo`
 --
 
 CREATE TABLE `legajo` (
@@ -499,36 +482,16 @@ CREATE TABLE `legajo` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `legajo`
+-- Volcado de datos para la tabla `legajo`
 --
 
 INSERT INTO `legajo` (`id`, `organismo_id`, `fase`, `nombre`, `apellido`, `dni`, `id_genero`, `fecha_ingreso`, `motivo_ingreso`, `id_referente_familiar`, `id_encargado`, `id_localidad`, `fecha_nacimiento`, `telefono`, `direccion`, `id_barrio`, `id_cud`, `id_problematica`, `id_sub`, `numero`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
-(54, NULL, NULL, 'JUANA', 'ACOSTA', '48568775', NULL, '2008-03-21', 'Negligencia', 26, 7, 5, '2008-08-31', NULL, 'Belgrano 1061', 43, NULL, 4, 17, '41730324', '2024-10-24 03:33:22', NULL, NULL, NULL, NULL),
-(55, NULL, NULL, 'TRINIDAD', 'ZANZO GOROSITO', '59165892', NULL, '2024-07-17', 'MALTRATO - FISICO POR PARTE DE ADULTO/S RESPONSABLE', 27, 8, 5, '2022-12-28', NULL, 'MORIDANI 1260', 72, NULL, 3, 12, '41863624', '2024-10-24 03:38:50', NULL, NULL, NULL, NULL),
-(56, NULL, NULL, 'ALONDRA', 'ACOSTA', '54513179', NULL, '2024-07-23', 'FALTA DE ACCESO A SERVICIOS-EDUCACION', NULL, 6, 5, '2015-03-09', NULL, 'B Cavalli', 1, 68, 8, 35, '414304/24', '2024-10-24 04:30:03', NULL, NULL, NULL, NULL),
-(58, NULL, NULL, 'JUAN', 'CIAN', '45032239', NULL, '2025-12-23', 'no se', 30, 3, 5, '2025-12-04', NULL, 'Almafuerte 748', 8, NULL, 4, 17, 'SNSN1', '2025-12-29 15:19:11', NULL, NULL, NULL, NULL),
-(59, NULL, NULL, 'HOLA', 'CAROLA', '12345678', NULL, '2025-12-23', 'tgrtjgrj', NULL, 9, 5, '2014-02-11', NULL, 'Almafuerte 748', 32, NULL, 13, 56, 'SNSN2', '2026-01-04 14:21:53', NULL, NULL, NULL, NULL),
-(60, NULL, NULL, 'pep', 'lolo', '214114', NULL, '2026-01-24', 'sqs', NULL, 3, 5, '2026-01-01', '313131', 'Almafuerte 749', 17, NULL, 13, 57, 'snsn4', '2026-01-15 22:49:36', NULL, NULL, NULL, NULL),
-(61, NULL, NULL, 'Dani', 'Abal', '41899221', NULL, '2026-01-15', 'jaja', NULL, 9, 5, '2025-02-06', '33649', 'jujuy 432', 63, 70, 1, 1, 'snsn6', '2026-01-16 23:02:50', NULL, NULL, NULL, NULL),
-(62, NULL, NULL, 'Enzo', 'Castonjauregui', '315596672', NULL, '2026-01-17', 'sasaas', NULL, 9, 5, '2026-01-15', '03364318066', 'jujuy 432', 63, NULL, 1, 1, 'snsn7', '2026-01-16 23:28:43', NULL, NULL, NULL, NULL),
-(63, NULL, NULL, 'nana', 'lala', '21121212', NULL, '2026-01-16', 'qwq', NULL, 8, 5, '2026-01-01', '21212121213', 'ALVERAR N° 814', 63, NULL, 15, 62, 'snsn8', '2026-01-16 23:29:46', NULL, NULL, NULL, NULL),
-(64, NULL, NULL, 'hernan', 'vilchez', '11111111', 1, '2020-06-09', 'asdasd', NULL, 3, 5, '1998-04-29', '03364367123', 'paraguay 1 384', 14, NULL, 13, 56, '123123123', '2026-01-17 17:19:26', NULL, NULL, NULL, NULL),
-(65, NULL, NULL, 'enzo', 'brandan', '444444', NULL, '2026-01-19', 'asd', NULL, 3, 5, '2026-01-01', NULL, 'paraguay 1 384', 9, NULL, 15, 61, '1231231', '2026-01-20 01:26:52', NULL, NULL, '2026-01-20 01:26:52', NULL),
-(66, NULL, NULL, 'hernan', 'brandan', '45444545', NULL, '2026-01-19', 'asd', NULL, 3, 5, '2026-01-01', NULL, 'paraguay 1 384', 6, NULL, 15, 61, '124244', '2026-01-20 01:36:26', NULL, NULL, '2026-01-20 01:36:26', NULL),
-(67, NULL, NULL, 'js', 'c', '45032235', NULL, '2026-01-23', 'dwed', NULL, 4, 5, '2020-05-12', NULL, 'ALVERAR N° 819', 13, 71, 15, NULL, '43311', '2026-01-22 21:46:43', NULL, NULL, '2026-01-22 21:46:43', NULL),
-(68, NULL, NULL, 'b', 'b', '2313113', NULL, '2026-01-01', 'wss', NULL, 7, 5, '2026-01-23', NULL, 'ALVERAR N° 810', 17, NULL, 15, 62, 'ab211', '2026-01-22 21:53:31', NULL, NULL, '2026-01-22 21:53:31', NULL),
-(69, NULL, NULL, 'zz', 'a', '431132', NULL, '2026-01-07', 'qdqdq', NULL, 8, 5, '2026-01-16', NULL, 'Almafuerte', 14, 73, 15, 62, '31241', '2026-01-22 21:56:31', NULL, NULL, '2026-01-22 21:56:31', NULL),
-(70, NULL, NULL, 'aa', 'aa', '708138133', NULL, '2026-01-19', 'dd', 31, 4, 5, '2026-01-24', NULL, 'Almafuerte 748', 10, NULL, 13, 58, '213113', '2026-01-24 00:48:39', NULL, NULL, '2026-01-24 00:48:39', NULL),
-(71, NULL, NULL, 'sada', 'wada', '22121', NULL, '2026-01-16', 'a', NULL, 9, 5, '2026-01-07', NULL, 'daeda', 15, NULL, 12, 55, '12132', '2026-01-24 02:14:09', NULL, NULL, '2026-01-24 02:14:09', NULL),
-(72, NULL, NULL, 'hola', 'chau', '1121', NULL, '2025-12-31', 'huh', NULL, 3, 5, '2026-01-22', NULL, 'dadada', 16, NULL, 13, 57, '12211', '2026-01-24 02:16:16', NULL, NULL, '2026-01-24 02:16:16', NULL),
-(73, NULL, NULL, 'juanpe', 'ron', '1313', 1, '2026-01-16', 'eaca', NULL, 8, 5, '2026-01-21', NULL, 'deda', 12, NULL, 13, 60, 'chua21', '2026-01-24 02:19:55', NULL, NULL, '2026-01-24 02:19:55', NULL),
-(74, 3, NULL, 'koka', 'kola', '123', 2, '2026-01-14', 'aea', NULL, 9, 5, '2026-02-06', NULL, '13dceac', 17, NULL, 13, 59, '32821', '2026-01-24 02:26:03', 1, NULL, '2026-01-24 02:30:39', NULL),
-(75, 3, 'FASE 2', 'ROMINA', 'Villarreal', '78168177813', 2, '2026-01-06', 'A', NULL, 3, 5, '2026-01-22', NULL, 'sxaxa', 11, NULL, 12, 55, '13183871', '2026-01-24 02:39:04', 1, NULL, '2026-01-24 02:41:08', NULL);
+(76, 1, '2', 'enzo', 'brandan', '2224454', 1, '2026-01-26', 'asd', NULL, 3, 2, '2026-01-01', '03364367123', 'paraguay 1 384', NULL, NULL, 13, 56, '23156', '2026-01-26 19:41:32', NULL, NULL, '2026-01-26 19:41:32', NULL);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `legajo_causa_penal`
+-- Estructura de tabla para la tabla `legajo_causa_penal`
 --
 
 CREATE TABLE `legajo_causa_penal` (
@@ -542,19 +505,10 @@ CREATE TABLE `legajo_causa_penal` (
   `descripcion` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
---
--- Dumping data for table `legajo_causa_penal`
---
-
-INSERT INTO `legajo_causa_penal` (`id`, `legajo_id`, `causa_penal_id`, `IPP`, `created_at`, `updated_at`, `fecha`, `descripcion`) VALUES
-(1, 66, 52, 123456, '2026-01-22 21:18:32', '2026-01-22 21:18:32', '2026-01-12', 'h'),
-(2, 66, 15, 11311, '2026-01-22 21:20:17', '2026-01-22 21:20:17', '2025-02-13', 'dsw'),
-(3, 55, 6, 7777777, '2026-01-24 00:49:13', '2026-01-24 00:49:13', '2026-01-20', 'dwwd');
-
 -- --------------------------------------------------------
 
 --
--- Table structure for table `localidad`
+-- Estructura de tabla para la tabla `localidad`
 --
 
 CREATE TABLE `localidad` (
@@ -570,7 +524,7 @@ CREATE TABLE `localidad` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `localidad`
+-- Volcado de datos para la tabla `localidad`
 --
 
 INSERT INTO `localidad` (`id`, `nombre`, `codigo_postal`, `id_provincia`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
@@ -785,7 +739,7 @@ INSERT INTO `localidad` (`id`, `nombre`, `codigo_postal`, `id_provincia`, `creat
 -- --------------------------------------------------------
 
 --
--- Table structure for table `migrations`
+-- Estructura de tabla para la tabla `migrations`
 --
 
 CREATE TABLE `migrations` (
@@ -795,7 +749,7 @@ CREATE TABLE `migrations` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `migrations`
+-- Volcado de datos para la tabla `migrations`
 --
 
 INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
@@ -808,7 +762,7 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `nivel`
+-- Estructura de tabla para la tabla `nivel`
 --
 
 CREATE TABLE `nivel` (
@@ -822,7 +776,7 @@ CREATE TABLE `nivel` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `nivel`
+-- Volcado de datos para la tabla `nivel`
 --
 
 INSERT INTO `nivel` (`id`, `nivel`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
@@ -834,7 +788,7 @@ INSERT INTO `nivel` (`id`, `nivel`, `created_at`, `updated_by`, `deleted_by`, `u
 -- --------------------------------------------------------
 
 --
--- Table structure for table `organismos`
+-- Estructura de tabla para la tabla `organismos`
 --
 
 CREATE TABLE `organismos` (
@@ -845,7 +799,7 @@ CREATE TABLE `organismos` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `organismos`
+-- Volcado de datos para la tabla `organismos`
 --
 
 INSERT INTO `organismos` (`id`, `descripcion`, `created_at`, `updated_at`) VALUES
@@ -859,7 +813,7 @@ INSERT INTO `organismos` (`id`, `descripcion`, `created_at`, `updated_at`) VALUE
 -- --------------------------------------------------------
 
 --
--- Table structure for table `password_reset_tokens`
+-- Estructura de tabla para la tabla `password_reset_tokens`
 --
 
 CREATE TABLE `password_reset_tokens` (
@@ -871,7 +825,7 @@ CREATE TABLE `password_reset_tokens` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `personal_access_tokens`
+-- Estructura de tabla para la tabla `personal_access_tokens`
 --
 
 CREATE TABLE `personal_access_tokens` (
@@ -890,7 +844,7 @@ CREATE TABLE `personal_access_tokens` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `problematica`
+-- Estructura de tabla para la tabla `problematica`
 --
 
 CREATE TABLE `problematica` (
@@ -904,7 +858,7 @@ CREATE TABLE `problematica` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `problematica`
+-- Volcado de datos para la tabla `problematica`
 --
 
 INSERT INTO `problematica` (`id`, `nombre`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
@@ -926,7 +880,7 @@ INSERT INTO `problematica` (`id`, `nombre`, `created_at`, `updated_by`, `deleted
 -- --------------------------------------------------------
 
 --
--- Table structure for table `provincia`
+-- Estructura de tabla para la tabla `provincia`
 --
 
 CREATE TABLE `provincia` (
@@ -940,7 +894,7 @@ CREATE TABLE `provincia` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `provincia`
+-- Volcado de datos para la tabla `provincia`
 --
 
 INSERT INTO `provincia` (`id`, `nombre`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
@@ -971,14 +925,14 @@ INSERT INTO `provincia` (`id`, `nombre`, `created_at`, `updated_by`, `deleted_by
 -- --------------------------------------------------------
 
 --
--- Table structure for table `referente_familiar`
+-- Estructura de tabla para la tabla `referente_familiar`
 --
 
 CREATE TABLE `referente_familiar` (
   `id` int NOT NULL,
   `nombre` varchar(20) NOT NULL,
   `apellido` varchar(20) NOT NULL,
-  `telefono` bigint NOT NULL,
+  `telefono` varchar(20) NOT NULL,
   `dni` varchar(15) NOT NULL,
   `edad` int DEFAULT NULL,
   `estado_civil` varchar(20) DEFAULT NULL,
@@ -993,23 +947,10 @@ CREATE TABLE `referente_familiar` (
   `deleted_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
---
--- Dumping data for table `referente_familiar`
---
-
-INSERT INTO `referente_familiar` (`id`, `nombre`, `apellido`, `telefono`, `dni`, `edad`, `estado_civil`, `representante`, `direccion`, `relacion`, `id_localidad`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
-(25, 'MARICE', 'BALBUENA', 3364016433, '26048428', 50, 'SOLTERO', 1, 'Belgrano 1061', 'madre', 5, '2024-10-24 06:27:06', NULL, NULL, '2024-10-24 06:27:06', NULL),
-(26, 'Maria Celeste', 'Coceres', 3364518111, '30293579', 36, 'SOLTERO', 1, 'Belgrano 1061', 'madre', 5, '2024-10-24 06:33:08', NULL, NULL, '2024-10-24 06:33:08', NULL),
-(27, 'JOHANA MICAELA', 'ZANZO', 3364291017, '20876540', 36, 'CASADO', 1, 'MORIDANI 1260', 'madre', 5, '2024-10-24 06:38:36', NULL, NULL, '2024-10-24 06:38:36', NULL),
-(28, 'JESICA', 'SANCHEZ', 3364016431, '33722418', 36, 'SOLTERO', 1, 'Cavalli', 'madre', 5, '2024-10-24 07:08:00', NULL, NULL, '2024-10-24 07:08:00', NULL),
-(29, 'monica', 'peralta', 3364618815, '28976915', 50, 'CASADO', 1, 'irigoyen 1805', 'madre', 5, '2024-10-24 07:36:56', NULL, NULL, '2024-10-24 07:36:56', NULL),
-(30, 'hola', 'casa', 111121, '213123123', 68, 'SOLTERO', 1, 'ALVERAR N° 814', 'madre', 5, '2025-12-29 18:18:50', NULL, NULL, '2025-12-29 18:18:50', NULL),
-(31, 'vv', 'vv', 99008877, '24224', 43, 'SOLTERO', 1, 'ALVERAR N° 814', 'padre', 5, '2026-01-24 00:48:19', NULL, NULL, '2026-01-24 00:48:19', NULL);
-
 -- --------------------------------------------------------
 
 --
--- Table structure for table `registros_eliminados`
+-- Estructura de tabla para la tabla `registros_eliminados`
 --
 
 CREATE TABLE `registros_eliminados` (
@@ -1026,7 +967,7 @@ CREATE TABLE `registros_eliminados` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `sub_problematica`
+-- Estructura de tabla para la tabla `sub_problematica`
 --
 
 CREATE TABLE `sub_problematica` (
@@ -1041,7 +982,7 @@ CREATE TABLE `sub_problematica` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `sub_problematica`
+-- Volcado de datos para la tabla `sub_problematica`
 --
 
 INSERT INTO `sub_problematica` (`id`, `nombre`, `id_problematica`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
@@ -1112,7 +1053,7 @@ INSERT INTO `sub_problematica` (`id`, `nombre`, `id_problematica`, `created_at`,
 -- --------------------------------------------------------
 
 --
--- Table structure for table `tipo_intervencion`
+-- Estructura de tabla para la tabla `tipo_intervencion`
 --
 
 CREATE TABLE `tipo_intervencion` (
@@ -1123,7 +1064,7 @@ CREATE TABLE `tipo_intervencion` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `tipo_intervencion`
+-- Volcado de datos para la tabla `tipo_intervencion`
 --
 
 INSERT INTO `tipo_intervencion` (`id`, `nombre`, `created_at`, `updated_at`) VALUES
@@ -1274,7 +1215,7 @@ INSERT INTO `tipo_intervencion` (`id`, `nombre`, `created_at`, `updated_at`) VAL
 -- --------------------------------------------------------
 
 --
--- Table structure for table `users`
+-- Estructura de tabla para la tabla `users`
 --
 
 CREATE TABLE `users` (
@@ -1294,7 +1235,7 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `users`
+-- Volcado de datos para la tabla `users`
 --
 
 INSERT INTO `users` (`id`, `username`, `password`, `nivel_id`, `aprobado`, `email`, `nombre`, `apellido`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
@@ -1307,7 +1248,7 @@ INSERT INTO `users` (`id`, `username`, `password`, `nivel_id`, `aprobado`, `emai
 -- --------------------------------------------------------
 
 --
--- Table structure for table `zona_barrio`
+-- Estructura de tabla para la tabla `zona_barrio`
 --
 
 CREATE TABLE `zona_barrio` (
@@ -1316,7 +1257,7 @@ CREATE TABLE `zona_barrio` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `zona_barrio`
+-- Volcado de datos para la tabla `zona_barrio`
 --
 
 INSERT INTO `zona_barrio` (`id`, `nombre`) VALUES
@@ -1326,17 +1267,17 @@ INSERT INTO `zona_barrio` (`id`, `nombre`) VALUES
 (2, 'SUR');
 
 --
--- Indexes for dumped tables
+-- Índices para tablas volcadas
 --
 
 --
--- Indexes for table `actas`
+-- Indices de la tabla `actas`
 --
 ALTER TABLE `actas`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `barrio`
+-- Indices de la tabla `barrio`
 --
 ALTER TABLE `barrio`
   ADD PRIMARY KEY (`id`),
@@ -1344,26 +1285,26 @@ ALTER TABLE `barrio`
   ADD KEY `fk_barrio_zona` (`zona_barrio_id`);
 
 --
--- Indexes for table `causa_penal`
+-- Indices de la tabla `causa_penal`
 --
 ALTER TABLE `causa_penal`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `cud`
+-- Indices de la tabla `cud`
 --
 ALTER TABLE `cud`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `numero_cud` (`numero_cud`);
 
 --
--- Indexes for table `derivacion`
+-- Indices de la tabla `derivacion`
 --
 ALTER TABLE `derivacion`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `encargado`
+-- Indices de la tabla `encargado`
 --
 ALTER TABLE `encargado`
   ADD PRIMARY KEY (`id`),
@@ -1371,20 +1312,20 @@ ALTER TABLE `encargado`
   ADD KEY `fk_encargado_localidad` (`id_localidad`);
 
 --
--- Indexes for table `failed_jobs`
+-- Indices de la tabla `failed_jobs`
 --
 ALTER TABLE `failed_jobs`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`);
 
 --
--- Indexes for table `genero`
+-- Indices de la tabla `genero`
 --
 ALTER TABLE `genero`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `intervenciones`
+-- Indices de la tabla `intervenciones`
 --
 ALTER TABLE `intervenciones`
   ADD PRIMARY KEY (`id`),
@@ -1395,7 +1336,7 @@ ALTER TABLE `intervenciones`
   ADD KEY `fk_intervencion_tipo` (`tipo_intervencion_id`);
 
 --
--- Indexes for table `legajo`
+-- Indices de la tabla `legajo`
 --
 ALTER TABLE `legajo`
   ADD PRIMARY KEY (`id`),
@@ -1410,7 +1351,7 @@ ALTER TABLE `legajo`
   ADD KEY `fk_legajos_organismo` (`organismo_id`);
 
 --
--- Indexes for table `legajo_causa_penal`
+-- Indices de la tabla `legajo_causa_penal`
 --
 ALTER TABLE `legajo_causa_penal`
   ADD PRIMARY KEY (`id`),
@@ -1418,38 +1359,38 @@ ALTER TABLE `legajo_causa_penal`
   ADD KEY `fk_causa_penal` (`causa_penal_id`);
 
 --
--- Indexes for table `localidad`
+-- Indices de la tabla `localidad`
 --
 ALTER TABLE `localidad`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_localidad_provincia` (`id_provincia`);
 
 --
--- Indexes for table `migrations`
+-- Indices de la tabla `migrations`
 --
 ALTER TABLE `migrations`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `nivel`
+-- Indices de la tabla `nivel`
 --
 ALTER TABLE `nivel`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `organismos`
+-- Indices de la tabla `organismos`
 --
 ALTER TABLE `organismos`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `password_reset_tokens`
+-- Indices de la tabla `password_reset_tokens`
 --
 ALTER TABLE `password_reset_tokens`
   ADD PRIMARY KEY (`email`);
 
 --
--- Indexes for table `personal_access_tokens`
+-- Indices de la tabla `personal_access_tokens`
 --
 ALTER TABLE `personal_access_tokens`
   ADD PRIMARY KEY (`id`),
@@ -1457,19 +1398,19 @@ ALTER TABLE `personal_access_tokens`
   ADD KEY `personal_access_tokens_tokenable_type_tokenable_id_index` (`tokenable_type`,`tokenable_id`);
 
 --
--- Indexes for table `problematica`
+-- Indices de la tabla `problematica`
 --
 ALTER TABLE `problematica`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `provincia`
+-- Indices de la tabla `provincia`
 --
 ALTER TABLE `provincia`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `referente_familiar`
+-- Indices de la tabla `referente_familiar`
 --
 ALTER TABLE `referente_familiar`
   ADD PRIMARY KEY (`id`),
@@ -1477,199 +1418,199 @@ ALTER TABLE `referente_familiar`
   ADD KEY `fk_referente_localidad` (`id_localidad`);
 
 --
--- Indexes for table `registros_eliminados`
+-- Indices de la tabla `registros_eliminados`
 --
 ALTER TABLE `registros_eliminados`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `sub_problematica`
+-- Indices de la tabla `sub_problematica`
 --
 ALTER TABLE `sub_problematica`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_sub_problematica_problematica` (`id_problematica`);
 
 --
--- Indexes for table `tipo_intervencion`
+-- Indices de la tabla `tipo_intervencion`
 --
 ALTER TABLE `tipo_intervencion`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `users`
+-- Indices de la tabla `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_users` (`nivel_id`);
 
 --
--- Indexes for table `zona_barrio`
+-- Indices de la tabla `zona_barrio`
 --
 ALTER TABLE `zona_barrio`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `nombre` (`nombre`);
 
 --
--- AUTO_INCREMENT for dumped tables
+-- AUTO_INCREMENT de las tablas volcadas
 --
 
 --
--- AUTO_INCREMENT for table `actas`
+-- AUTO_INCREMENT de la tabla `actas`
 --
 ALTER TABLE `actas`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
--- AUTO_INCREMENT for table `barrio`
+-- AUTO_INCREMENT de la tabla `barrio`
 --
 ALTER TABLE `barrio`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=162;
 
 --
--- AUTO_INCREMENT for table `causa_penal`
+-- AUTO_INCREMENT de la tabla `causa_penal`
 --
 ALTER TABLE `causa_penal`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=55;
 
 --
--- AUTO_INCREMENT for table `cud`
+-- AUTO_INCREMENT de la tabla `cud`
 --
 ALTER TABLE `cud`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=74;
 
 --
--- AUTO_INCREMENT for table `derivacion`
+-- AUTO_INCREMENT de la tabla `derivacion`
 --
 ALTER TABLE `derivacion`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=54;
 
 --
--- AUTO_INCREMENT for table `encargado`
+-- AUTO_INCREMENT de la tabla `encargado`
 --
 ALTER TABLE `encargado`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
--- AUTO_INCREMENT for table `failed_jobs`
+-- AUTO_INCREMENT de la tabla `failed_jobs`
 --
 ALTER TABLE `failed_jobs`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `genero`
+-- AUTO_INCREMENT de la tabla `genero`
 --
 ALTER TABLE `genero`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT for table `intervenciones`
+-- AUTO_INCREMENT de la tabla `intervenciones`
 --
 ALTER TABLE `intervenciones`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
--- AUTO_INCREMENT for table `legajo`
+-- AUTO_INCREMENT de la tabla `legajo`
 --
 ALTER TABLE `legajo`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=76;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=77;
 
 --
--- AUTO_INCREMENT for table `legajo_causa_penal`
+-- AUTO_INCREMENT de la tabla `legajo_causa_penal`
 --
 ALTER TABLE `legajo_causa_penal`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT for table `localidad`
+-- AUTO_INCREMENT de la tabla `localidad`
 --
 ALTER TABLE `localidad`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=471;
 
 --
--- AUTO_INCREMENT for table `migrations`
+-- AUTO_INCREMENT de la tabla `migrations`
 --
 ALTER TABLE `migrations`
   MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
--- AUTO_INCREMENT for table `organismos`
+-- AUTO_INCREMENT de la tabla `organismos`
 --
 ALTER TABLE `organismos`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
--- AUTO_INCREMENT for table `personal_access_tokens`
+-- AUTO_INCREMENT de la tabla `personal_access_tokens`
 --
 ALTER TABLE `personal_access_tokens`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `problematica`
+-- AUTO_INCREMENT de la tabla `problematica`
 --
 ALTER TABLE `problematica`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
--- AUTO_INCREMENT for table `provincia`
+-- AUTO_INCREMENT de la tabla `provincia`
 --
 ALTER TABLE `provincia`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
--- AUTO_INCREMENT for table `referente_familiar`
+-- AUTO_INCREMENT de la tabla `referente_familiar`
 --
 ALTER TABLE `referente_familiar`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
--- AUTO_INCREMENT for table `registros_eliminados`
+-- AUTO_INCREMENT de la tabla `registros_eliminados`
 --
 ALTER TABLE `registros_eliminados`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT for table `sub_problematica`
+-- AUTO_INCREMENT de la tabla `sub_problematica`
 --
 ALTER TABLE `sub_problematica`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=65;
 
 --
--- AUTO_INCREMENT for table `tipo_intervencion`
+-- AUTO_INCREMENT de la tabla `tipo_intervencion`
 --
 ALTER TABLE `tipo_intervencion`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=144;
 
 --
--- AUTO_INCREMENT for table `users`
+-- AUTO_INCREMENT de la tabla `users`
 --
 ALTER TABLE `users`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
--- AUTO_INCREMENT for table `zona_barrio`
+-- AUTO_INCREMENT de la tabla `zona_barrio`
 --
 ALTER TABLE `zona_barrio`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- Constraints for dumped tables
+-- Restricciones para tablas volcadas
 --
 
 --
--- Constraints for table `barrio`
+-- Filtros para la tabla `barrio`
 --
 ALTER TABLE `barrio`
   ADD CONSTRAINT `fk_barrio_localidad` FOREIGN KEY (`id_localidad`) REFERENCES `localidad` (`id`),
   ADD CONSTRAINT `fk_barrio_zona` FOREIGN KEY (`zona_barrio_id`) REFERENCES `zona_barrio` (`id`);
 
 --
--- Constraints for table `encargado`
+-- Filtros para la tabla `encargado`
 --
 ALTER TABLE `encargado`
   ADD CONSTRAINT `fk_encargado_localidad` FOREIGN KEY (`id_localidad`) REFERENCES `localidad` (`id`);
 
 --
--- Constraints for table `intervenciones`
+-- Filtros para la tabla `intervenciones`
 --
 ALTER TABLE `intervenciones`
   ADD CONSTRAINT `fk_intervencion_derivacion` FOREIGN KEY (`derivacion_id`) REFERENCES `derivacion` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
@@ -1679,7 +1620,7 @@ ALTER TABLE `intervenciones`
   ADD CONSTRAINT `fk_intervenciones_legajo` FOREIGN KEY (`legajo_id`) REFERENCES `legajo` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `legajo`
+-- Filtros para la tabla `legajo`
 --
 ALTER TABLE `legajo`
   ADD CONSTRAINT `fk_barrioo` FOREIGN KEY (`id_barrio`) REFERENCES `barrio` (`id`),
@@ -1692,32 +1633,32 @@ ALTER TABLE `legajo`
   ADD CONSTRAINT `fk_sub_problematica` FOREIGN KEY (`id_sub`) REFERENCES `sub_problematica` (`id`);
 
 --
--- Constraints for table `legajo_causa_penal`
+-- Filtros para la tabla `legajo_causa_penal`
 --
 ALTER TABLE `legajo_causa_penal`
   ADD CONSTRAINT `fk_causa_penal` FOREIGN KEY (`causa_penal_id`) REFERENCES `causa_penal` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `fk_legajo` FOREIGN KEY (`legajo_id`) REFERENCES `legajo` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `localidad`
+-- Filtros para la tabla `localidad`
 --
 ALTER TABLE `localidad`
   ADD CONSTRAINT `fk_localidad_provinciaa` FOREIGN KEY (`id_provincia`) REFERENCES `provincia` (`id`);
 
 --
--- Constraints for table `referente_familiar`
+-- Filtros para la tabla `referente_familiar`
 --
 ALTER TABLE `referente_familiar`
   ADD CONSTRAINT `fk_referente_localidad` FOREIGN KEY (`id_localidad`) REFERENCES `localidad` (`id`);
 
 --
--- Constraints for table `sub_problematica`
+-- Filtros para la tabla `sub_problematica`
 --
 ALTER TABLE `sub_problematica`
   ADD CONSTRAINT `fk_sub_problematica_problematica` FOREIGN KEY (`id_problematica`) REFERENCES `problematica` (`id`);
 
 --
--- Constraints for table `users`
+-- Filtros para la tabla `users`
 --
 ALTER TABLE `users`
   ADD CONSTRAINT `fk_users` FOREIGN KEY (`nivel_id`) REFERENCES `nivel` (`id`);

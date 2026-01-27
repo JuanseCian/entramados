@@ -4,95 +4,97 @@
 <div class="container">
     <h3 class="mb-4">📊 Estadísticas de Legajos</h3>
 
-    {{-- FILTROS --}}
-    <div class="card mb-4">
-        <div class="card-body">
-            <form method="GET" action="{{ route('estadistica.legajos') }}" class="row g-3">
-
-                <div class="col-md-3">
-                    <label>Problemática</label>
-                    <select name="id_problematica" class="form-control">
-                        <option value="">Todas</option>
-                        @foreach($problematicas as $p)
-                            <option value="{{ $p->id }}" {{ request('id_problematica') == $p->id ? 'selected' : '' }}>
-                                {{ $p->nombre }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div class="col-md-3">
-                    <label>Sub-problemática</label>
-                    <select name="id_sub_problematica" class="form-control">
-                        <option value="">Todas</option>
-                        @foreach($subProblematicas as $sp)
-                            <option value="{{ $sp->id }}" {{ request('id_sub_problematica') == $sp->id ? 'selected' : '' }}>
-                                {{ $sp->nombre }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div class="col-md-3">
-                    <label>Barrio</label>
-                    <select name="barrio_id" class="form-control">
-                        <option value="">Todos</option>
-                        @foreach($barrios as $b)
-                            <option value="{{ $b->id }}" {{ request('barrio_id') == $b->id ? 'selected' : '' }}>
-                                {{ $b->nombre }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div class="col-md-3">
-                    <label>Género</label>
-                    <select name="genero_id" class="form-control">
-                        <option value="">Todos</option>
-                        @foreach($generos as $g)
-                            <option value="{{ $g->id }}" {{ request('genero_id') == $g->id ? 'selected' : '' }}>
-                                {{ $g->descripcion }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-
-
-                <div class="col-md-2">
-                    <label>Edad</label>
-                    <input type="number" name="edad" class="form-control" value="{{ request('edad') }}">
-                </div>
-
-                <div class="col-md-2">
-                    <label>Año</label>
-                    <select name="anio" class="form-control">
-                        <option value="">Todos</option>
-                        @for($i = date('Y'); $i >= 2010; $i--)
-                            <option value="{{ $i }}" {{ request('anio') == $i ? 'selected' : '' }}>
-                                {{ $i }}
-                            </option>
-                        @endfor
-                    </select>
-                </div>
-
-                <div class="col-md-2 d-flex align-items-end">
-                    <button class="btn btn-primary w-100">Filtrar</button>
-                </div>
-
-                <div class="col-md-3 d-flex align-items-end">
-                    <button type="button" id="btnExportarTodo" class="btn btn-success w-100">
-                         Descargar Excel & Gráfico
-                    </button>
-                </div>
-
-
-            </form>
-        </div>
+     <div class="alert alert-info">
+        <strong>Legajos completos cargados:</strong> {{ $legajosCompletos }}
     </div>
+
+    {{-- FILTROS --}}
+        <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFiltros" aria-expanded="false" aria-controls="collapseFiltros">
+                    <i class="bi bi-funnel"></i> Filtros
+                </button>
+
+                <button type="button" id="btnExportarTodo" class="btn btn-success btn-sm">
+                    Descargar Excel & Gráfico
+                </button>
+            </div>
+
+            <div class="collapse {{ request()->anyFilled(['causa_penal_id', 'barrio_id', 'genero_id', 'edad', 'anio']) ? 'show' : '' }}" id="collapseFiltros">
+                <div class="card card-body">
+                    <form method="GET" action="{{ route('estadistica.legajos') }}" class="row g-3">
+
+                        <div class="col-md-4">
+                            <label>Causa Penal</label>
+                            <select name="causa_penal_id" class="form-control">
+                                <option value="">Todas</option>
+                                @foreach($causasPenales as $c)
+                                    <option value="{{ $c->id }}" {{ request('causa_penal_id') == $c->id ? 'selected' : '' }}>
+                                        {{ $c->nombre }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>Barrio</label>
+                            <select name="barrio_id" class="form-control">
+                                <option value="">Todos</option>
+                                @foreach($barrios as $b)
+                                    <option value="{{ $b->id }}" {{ request('barrio_id') == $b->id ? 'selected' : '' }}>
+                                        {{ $b->nombre }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>Género</label>
+                            <select name="genero_id" class="form-control">
+                                <option value="">Todos</option>
+                                @foreach($generos as $g)
+                                    <option value="{{ $g->id }}" {{ request('genero_id') == $g->id ? 'selected' : '' }}>
+                                        {{ $g->descripcion }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <label>Edad</label>
+                            <input type="number" name="edad" class="form-control" value="{{ request('edad') }}">
+                        </div>
+
+                        <div class="col-md-2">
+                            <label>Año</label>
+                            <select name="anio" class="form-control">
+                                <option value="">Todos</option>
+                                @for($i = date('Y'); $i >= 2010; $i--)
+                                    <option value="{{ $i }}" {{ request('anio') == $i ? 'selected' : '' }}>
+                                        {{ $i }}
+                                    </option>
+                                @endfor
+                            </select>
+                        </div>
+
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+                        </div>
+                        
+                        <div class="col-md-1 d-flex align-items-end">
+                            <a href="{{ route('estadistica.legajos') }}" class="btn btn-secondary w-100" title="Limpiar filtros">
+                                <i class="bi bi-x-circle"></i>
+                            </a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
 
     {{-- GRAFICO + SELECTOR --}}
     <div class="card">
-        <div class="card-header">Legajos por Problemática / Sub-problemática</div>
+        <div class="card-header">Legajos por Causas Penales</div>
         <div class="card-body">
             <div class="row">
 
@@ -181,16 +183,14 @@
                                             <table class="table barrio-table mb-0">
                                                 <thead>
                                                     <tr>
-                                                        <td><strong>Problemática</strong></td>
-                                                        <td><strong>Sub-problemática</strong></td>
+                                                        <td><strong>Causa Penal</strong></td>
                                                         <td><strong>Total</strong></td>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
                                                     @foreach($items as $d)
                                                         <tr>
-                                                            <td>{{ $d->problematica }}</td>
-                                                            <td>{{ $d->sub_problematica }}</td>
+                                                            <td>{{ $d->causa_penal   }}</td>
                                                             <td class="text-center fw-bold">{{ $d->total }}</td>
                                                         </tr>
                                                     @endforeach

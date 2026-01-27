@@ -8,6 +8,7 @@ use App\Models\Genero;
 use App\Models\Intervencion;
 use App\Models\Barrio;
 use App\Models\ZonaBarrio; 
+use App\Models\CausaPenal;
 use App\Models\Problematica;
 use App\Models\SubProblematica;
 use DB;
@@ -17,121 +18,101 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class EstadisticaController extends Controller
 {
+    
     public function legajos(Request $request)
-    {
-        $problematicas = Problematica::all();
-        $subProblematicas = SubProblematica::all();
-        $barrios = Barrio::all();
-        $generos = Genero::all();
+{
+    $problematicas = Problematica::all();
+    $subProblematicas = SubProblematica::all();
+    $barrios = Barrio::all();
+    $generos = Genero::all();
+    $causasPenales = CausaPenal::all();
 
-        $query = Legajo::query()
-            ->join('problematica', 'legajo.id_problematica', '=', 'problematica.id')
-            ->join('sub_problematica', 'legajo.id_sub', '=', 'sub_problematica.id')
-            ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id')
-            ->leftJoin('genero', 'legajo.id_genero', '=', 'genero.id');
+    // 1. Iniciamos la consulta base con los JOINs necesarios para filtrar
+    // Usamos LEFT JOIN en causas si queremos que aparezcan legajos sin causa penal
+    $query = Legajo::query()
+        ->leftJoin('legajo_causa_penal', 'legajo.id', '=', 'legajo_causa_penal.legajo_id')
+        ->leftJoin('causa_penal', 'legajo_causa_penal.causa_penal_id', '=', 'causa_penal.id')
+        ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id')
+        ->join('zona_barrio', 'barrio.zona_barrio_id', '=', 'zona_barrio.id')
+        ->leftJoin('genero', 'legajo.id_genero', '=', 'genero.id');
 
-        // Filtros
-        if ($request->filled('id_problematica')) {
-            $query->where('legajo.id_problematica', $request->id_problematica);
-        }
-
-        if ($request->filled('id_sub_problematica')) {
-            $query->where('legajo.id_sub', $request->id_sub_problematica);
-        }
-
-        if ($request->filled('barrio_id')) {
-            $query->where('legajo.id_barrio', $request->barrio_id);
-        }
-
-        if ($request->filled('edad')) {
-            $query->whereRaw("TIMESTAMPDIFF(YEAR, fecha_nacimiento, CURDATE()) = ?", [$request->edad]);
-        }
-
-        if ($request->filled('anio')) {
-            $query->whereYear('legajo.created_at', $request->anio);
-        }
-
-        if ($request->filled('genero_id')) {
-            $query->where('legajo.id_genero', $request->genero_id);
-        }
-
-        // 📊 Estadística principal
-        $stats = $query
-            ->select(
-                DB::raw("CONCAT(problematica.nombre,' / ',sub_problematica.nombre) as label"),
-                DB::raw('COUNT(*) as total')
-            )
-            ->groupBy('problematica.nombre', 'sub_problematica.nombre')
-            ->get();
-
-
-        // 🗺️ Por zona > barrio > problemática
-        $statsPorZona = Legajo::query()
-            ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id')
-            ->join('zona_barrio', 'barrio.zona_barrio_id', '=', 'zona_barrio.id')
-            ->join('problematica', 'legajo.id_problematica', '=', 'problematica.id')
-            ->join('sub_problematica', 'legajo.id_sub', '=', 'sub_problematica.id')
-            ->select(
-                'zona_barrio.nombre as zona',
-                'barrio.nombre as barrio',
-                'problematica.nombre as problematica',
-                'sub_problematica.nombre as sub_problematica',
-                DB::raw('COUNT(*) as total')
-            )
-            ->groupBy(
-                'zona_barrio.nombre',
-                'barrio.nombre',
-                'problematica.nombre',
-                'sub_problematica.nombre'
-            )
-            ->orderBy('zona_barrio.nombre')
-            ->orderBy('barrio.nombre')
-            ->get();
-
-        // 🏘️ Por barrio
-        $statsPorBarrio = Legajo::query()
-            ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id')
-            ->select('barrio.nombre as barrio', DB::raw('COUNT(*) as total'))
-            ->groupBy('barrio.nombre')
-            ->orderBy('barrio.nombre')
-            ->get();
-
-        $detallePorBarrio = Legajo::query()
-            ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id')
-            ->join('problematica', 'legajo.id_problematica', '=', 'problematica.id')
-            ->join('sub_problematica', 'legajo.id_sub', '=', 'sub_problematica.id')
-            ->select(
-                'barrio.nombre as barrio',
-                'problematica.nombre as problematica',
-                'sub_problematica.nombre as sub_problematica',
-                DB::raw('COUNT(*) as total')
-            )
-            ->groupBy('barrio.nombre', 'problematica.nombre', 'sub_problematica.nombre')
-            ->orderBy('barrio.nombre')
-            ->get();
-
-        // 👤 Por género
-        $statsPorGenero = Legajo::query()
-            ->join('genero', 'legajo.id_genero', '=', 'genero.id')
-            ->select(
-                'genero.descripcion as genero',
-                DB::raw('COUNT(*) as total')
-            )
-            ->groupBy('genero.descripcion')
-            ->get();
-
-        return view('estadistica.legajos', compact(
-            'stats',
-            'statsPorZona',
-            'statsPorBarrio',
-            'detallePorBarrio',
-            'statsPorGenero',
-            'problematicas',
-            'subProblematicas',
-            'barrios',
-            'generos'
-        ));
+    // 2. Aplicamos los filtros a la variable $query
+    if ($request->filled('causa_penal_id')) {
+        $query->where('legajo_causa_penal.causa_penal_id', $request->causa_penal_id);
     }
+
+    if ($request->filled('barrio_id')) {
+        $query->where('barrio.id', $request->barrio_id);
+    }
+
+    if ($request->filled('zona_id')) {
+        $query->where('zona_barrio.id', $request->zona_id);
+    }
+
+    if ($request->filled('anio')) {
+        $query->whereYear('legajo.created_at', $request->anio);
+    }
+
+    if ($request->filled('genero_id')) {
+        $query->where('genero.id', $request->genero_id);
+    }
+
+    // 3. Usamos (clone $query) para obtener cada estadística manteniendo los filtros
+    
+    // 📊 Estadística principal
+    $stats = (clone $query)
+        ->select(
+            'causa_penal.nombre as label',
+            DB::raw('COUNT(DISTINCT legajo.id) as total')
+        )
+        ->groupBy('causa_penal.nombre')
+        ->get();
+
+    // 🗺️ Por zona > barrio
+    $statsPorZona = (clone $query)
+        ->select(
+            'zona_barrio.nombre as zona',
+            'barrio.nombre as barrio',
+            'causa_penal.nombre as causa_penal',
+            DB::raw('COUNT(DISTINCT legajo.id) as total')
+        )
+        ->groupBy('zona_barrio.nombre', 'barrio.nombre', 'causa_penal.nombre')
+        ->orderBy('zona_barrio.nombre')
+        ->get();
+
+    // 🏘️ Por barrio
+    $statsPorBarrio = (clone $query)
+        ->select('barrio.nombre as barrio', DB::raw('COUNT(DISTINCT legajo.id) as total'))
+        ->groupBy('barrio.nombre')
+        ->get();
+
+    // 👤 Por género
+    $statsPorGenero = (clone $query)
+        ->select(
+            'genero.descripcion as genero',
+            DB::raw('COUNT(DISTINCT legajo.id) as total')
+        )
+        ->groupBy('genero.descripcion')
+        ->get();
+
+    $legajosCompletos = (clone $query)
+        ->whereNotNull('legajo.id_problematica')
+        ->whereNotNull('legajo.id_sub')
+        ->count();
+
+    return view('estadistica.legajos', compact(
+        'stats',
+        'legajosCompletos',
+        'statsPorZona',
+        'statsPorBarrio',
+        'statsPorGenero',
+        'problematicas',
+        'subProblematicas',
+        'barrios',
+        'causasPenales',
+        'generos'
+    ));
+}
 
     
     public function exportLegajos(Request $request)

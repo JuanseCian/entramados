@@ -450,7 +450,7 @@
 
             <form id="formReferente" action="{{ route('referente_familiar.store') }}" method="POST">
                 @csrf
-
+                <input type="hidden" name="legajo_id" value="{{ $legajo->id }}">
                 <!-- INPUT OCULTO -->
                 <input type="hidden"
                        id="id_referente_familiar"

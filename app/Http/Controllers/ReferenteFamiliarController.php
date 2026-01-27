@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ReferenteFamiliar;
 use App\Models\Provincia; 
+use App\Models\Legajo; 
 use App\Models\Localidad;
 
 use Illuminate\Http\Request;
@@ -21,7 +22,7 @@ public function create()
     return view('referente_familiar.create', compact('provincias', 'localidades', 'legajo_id'));
 }
 
-    public function store(Request $request)
+   public function store(Request $request)
 {
     // Normalización
     $request->merge([
@@ -41,10 +42,11 @@ public function create()
         'direccion_ref'     => 'required|string|max:20',
         'relacion_ref'      => 'nullable|string|max:20',
         'id_localidad_ref'  => 'required|exists:localidad,id',
+        'legajo_id'         => 'required|exists:legajo,id',
     ]);
 
-    // Guardado (mapeo explícito)
-    ReferenteFamiliar::create([
+    // 🔹 Crear referente
+    $referente = ReferenteFamiliar::create([
         'nombre'        => $validated['nombre_ref'],
         'apellido'      => $validated['apellido_ref'],
         'telefono'      => $validated['telefono_ref'],
@@ -57,7 +59,14 @@ public function create()
         'id_localidad'  => $validated['id_localidad_ref'],
     ]);
 
-    return redirect()->back()->with('success', 'Referente familiar agregado correctamente');
+    // 🔹 Asignar referente al legajo
+    Legajo::where('id', $validated['legajo_id'])
+        ->update([
+            'id_referente_familiar' => $referente->id
+        ]);
+
+    return redirect()->back()
+        ->with('success', 'Referente familiar agregado y asignado al legajo correctamente');
 }
 
     public function edit($id)

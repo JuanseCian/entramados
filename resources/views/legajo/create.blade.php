@@ -104,9 +104,6 @@
                 <button id="botoncud" type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#modalCUD">Agregar CUD</button>
 
                 </div>
-                <div class="col-md-6 mb-3">
-        <button id="botonreferente" type="button" class="btn btn-light w-100" data-bs-toggle="modal" data-bs-target="#modalReferenteFamiliar">Agregar Referente familiar</button>
-    </div>
 
             </div>
            
@@ -290,142 +287,6 @@
         </div>
     </div>
 </div>
-  <!-- Modal Referente Familiar -->
-<div class="modal fade" id="modalReferenteFamiliar" tabindex="-1" aria-labelledby="modalReferenteLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-        <div class="modal-content">
-
-            <div class="modal-header">
-                <h5 class="modal-title" id="modalReferenteLabel">Agregar Referente Familiar</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-            </div>
-
-            <form id="formReferente" action="{{ route('referente_familiar.store') }}" method="POST">
-                @csrf
-
-                <!-- INPUT OCULTO -->
-                <input type="hidden"
-                       id="id_referente_familiar"
-                       name="id_referente_familiar"
-                       value="{{ old('id_referente_familiar') }}">
-
-                <!-- CUERPO SCROLLEABLE -->
-                <div class="modal-body" style="max-height: 75vh; overflow-y: auto;">
-
-                    <!-- Sección Información de contacto -->
-                    <div class="sectioncud">
-                        <h6 class="titulosectioncud">Información de contacto</h6>
-                    </div>
-
-                    <div class="bordecud">
-                        <br>
-
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                                <label class="form-label">Nombre</label>
-                                <input type="text" class="form-control" name="nombre_ref" required>
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label">Apellido</label>
-                                <input type="text" class="form-control" name="apellido_ref" required>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                                <label class="form-label">Relación</label>
-                                <select class="form-control" name="relacion_ref">
-                                    <option value="">Seleccione una opción</option>
-                                    <option value="padre">Padre</option>
-                                    <option value="madre">Madre</option>
-                                    <option value="abuelo">Abuelo/a</option>
-                                    <option value="tio">Tío/a</option>
-                                    <option value="hermano">Hermano/a</option>
-                                    <option value="tutor">Tutor/a</option>
-                                    <option value="otro">Otro</option>
-                                </select>
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label">¿Es representante legal?</label>
-                                <select name="representante_ref" class="form-control">
-                                    <option value="1">Sí</option>
-                                    <option value="0">No</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                                <label class="form-label">Teléfono</label>
-                                <input type="tel" class="form-control" name="telefono_ref" required>
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label">DNI</label>
-                                <input type="number" class="form-control" name="dni_ref" required>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                                <label class="form-label">Edad</label>
-                                <input type="number" class="form-control" name="edad_ref">
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label">Estado civil</label>
-                                <select class="form-control" name="estado_civil_ref">
-                                    <option value="">Seleccione una opción</option>
-                                    <option value="SOLTERO">Soltero/a</option>
-                                    <option value="CASADO">Casado/a</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Sección Información domiciliaria -->
-                    <div class="sectioncud mt-4">
-                        <h6 class="titulosectioncud">Información domiciliaria</h6>
-                    </div>
-
-                    <div class="bordecud">
-                        <br>
-
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                                <label class="form-label">Dirección</label>
-                                <input type="text" class="form-control" name="direccion_ref" required>
-                            </div>
-
-                            <div class="col-md-6">
-                                <label>Localidad</label>
-                                <select name="id_localidad_ref" class="form-control" required>
-                                    @foreach ($localidades as $localidad)
-                                        <option value="{{ $localidad->id }}">{{ $localidad->nombre }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                        Cancelar
-                    </button>
-                    <button type="submit" class="btn btn-primary">
-                        Guardar referente
-                    </button>
-                </div>
-
-            </form>
-
-        </div>
-    </div>
-</div>
 <div class="js">
     <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -487,36 +348,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 .catch(() => {
                     selectSub.innerHTML = '<option value="">Error al cargar</option>';
                 });
-        });
-    }
-
-    /* ===============================
-       FORM REFERENTE (MODAL)
-    =============================== */
-    const formReferente = document.getElementById('formReferente');
-    const modalReferente = document.getElementById('modalReferenteFamiliar');
-
-    if (formReferente && modalReferente) {
-        formReferente.addEventListener('submit', function (e) {
-            e.preventDefault();
-
-            fetch("{{ route('referente_familiar.store') }}", {
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                },
-                body: new FormData(this)
-            })
-            .then(res => {
-                if (!res.ok) throw new Error();
-                document.getElementById('id_referente_familiar').value = '1'; // marcador
-                Swal.fire("Referente agregado", "Se agregó correctamente", "success");
-                bootstrap.Modal.getInstance(modalReferente).hide();
-                formReferente.reset();
-            })
-            .catch(() => {
-                Swal.fire("Error", "Error al enviar referente", "error");
-            });
         });
     }
 

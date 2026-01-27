@@ -13,7 +13,7 @@ class ReferenteFamiliarController extends Controller
 {
 
 public function create()
-{   
+{
     $provincias = Provincia::all();
     $localidades = Localidad::all();
     $legajo_id = $request->legajo_id;
@@ -21,79 +21,44 @@ public function create()
     return view('referente_familiar.create', compact('provincias', 'localidades', 'legajo_id'));
 }
 
-public function store(Request $request)
+    public function store(Request $request)
 {
-    // Normalizar teléfono (solo números y +)
+    // Normalización
     $request->merge([
-        'telefono_ref' => preg_replace('/[^0-9+]/', '', $request->telefono_ref)
+        'telefono_ref' => preg_replace('/[^0-9+]/', '', $request->telefono_ref),
+        'dni_ref'      => preg_replace('/[^0-9]/', '', $request->dni_ref),
     ]);
 
     // Validación
-    $validator = Validator::make($request->all(), [
+    $validated = $request->validate([
         'nombre_ref'        => 'required|string|max:20',
         'apellido_ref'      => 'required|string|max:20',
         'telefono_ref'      => 'required|string|max:20',
-        'dni_ref'           => 'required|string|max:10',
+        'dni_ref'           => 'required|string|max:15',
         'edad_ref'          => 'nullable|integer',
         'estado_civil_ref'  => 'nullable|string|max:20',
-        'representante'     => 'required|in:0,1',
+        'representante_ref' => 'required|boolean',
         'direccion_ref'     => 'required|string|max:20',
         'relacion_ref'      => 'nullable|string|max:20',
-        'id_localidad_ref'  => 'required|exists:localidades,id',
-        'legajo_id'         => 'nullable|integer',
+        'id_localidad_ref'  => 'required|exists:localidad,id',
     ]);
 
-    if ($validator->fails()) {
-        return response()->json([
-            'success' => false,
-            'errors'  => $validator->errors(),
-        ], 422);
-    }
+    // Guardado (mapeo explícito)
+    ReferenteFamiliar::create([
+        'nombre'        => $validated['nombre_ref'],
+        'apellido'      => $validated['apellido_ref'],
+        'telefono'      => $validated['telefono_ref'],
+        'dni'           => $validated['dni_ref'],
+        'edad'          => $validated['edad_ref'] ?? null,
+        'estado_civil'  => $validated['estado_civil_ref'] ?? null,
+        'representante' => $validated['representante_ref'],
+        'direccion'     => $validated['direccion_ref'],
+        'relacion'      => $validated['relacion_ref'] ?? null,
+        'id_localidad'  => $validated['id_localidad_ref'],
+    ]);
 
-    DB::beginTransaction();
-
-    try {
-        // Crear referente familiar
-        $referente = ReferenteFamiliar::create([
-            'nombre'        => $request->nombre_ref,
-            'apellido'      => $request->apellido_ref,
-            'telefonoref'   => $request->telefono_ref,
-            'dni'           => $request->dni_ref,
-            'edad'          => $request->edad_ref,
-            'estado_civil'  => $request->estado_civil_ref,
-            'direccion'     => $request->direccion_ref,
-            'relacion'      => $request->relacion_ref,
-            'id_localidad'  => $request->id_localidad_ref,
-            'representante' => $request->representante,
-        ]);
-
-        // Asociar al legajo si corresponde
-        if ($request->legajo_id) {
-            $legajo = Legajo::find($request->legajo_id);
-            if ($legajo) {
-                $legajo->id_referente_familiar = $referente->id;
-                $legajo->save();
-            }
-        }
-
-        DB::commit();
-
-        return response()->json([
-            'success' => true,
-            'id'      => $referente->id,
-        ]);
-
-    } catch (\Exception $e) {
-        DB::rollBack();
-
-        return response()->json([
-            'success' => false,
-            'message' => 'Error al guardar el referente familiar',
-        ], 500);
-    }
+    return redirect()->back()->with('success', 'Referente familiar agregado correctamente');
 }
-
-
 
     public function edit($id)
     {
@@ -110,16 +75,16 @@ public function store(Request $request)
 
 
         $request->validate([
-            'nombre_ref' => 'required|string|max:20',
-            'apellido_ref' => 'required|string|max:20',
-            'telefono_ref' => 'required|string|max:20',
-            'dni_ref' => 'required|integer',
-            'edad_ref' => 'nullable|integer',
-            'estado_civil_ref' => 'nullable|string|max:20',
+            'nombre' => 'required|string|max:20',
+            'apellido' => 'required|string|max:20',
+            'telefono' => 'required|integer',
+            'dni' => 'required|integer',
+            'edad' => 'nullable|integer',
+            'estado_civil' => 'nullable|string|max:20',
             'representante' => 'required|boolean',
-            'direccion_ref' => 'required|string|max:20',
-            'relacion_ref' => 'nullable|string|max:20',
-            'id_localidad_ref' => 'required|integer',
+            'direccion' => 'required|string|max:20',
+            'relacion' => 'nullable|string|max:20',
+            'id_localidad' => 'required|integer',
         ]);
 
         $referenteFamiliar->update($request->all());

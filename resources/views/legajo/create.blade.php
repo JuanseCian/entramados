@@ -25,7 +25,7 @@
                 </ul>
             </div>
         @endif
-        <form action="{{ route('legajo.store') }}" method="POST" id="form-legajo" novalidate> 
+    <form action="{{ route('legajo.store') }}" method="POST" id="form-legajo" novalidate> 
         @csrf
         <div class="row g-3">
         <div class="col-md-3 mb-3">
@@ -105,7 +105,7 @@
 
                 </div>
                 <div class="col-md-6 mb-3">
-        <button id="botonreferente" type="button" class="btn btn-light w-100" data-bs-toggle="modal" data-bs-target="#modalReferente">Agregar Referente familiar</button>
+        <button id="botonreferente" type="button" class="btn btn-light w-100" data-bs-toggle="modal" data-bs-target="#modalReferenteFamiliar">Agregar Referente familiar</button>
     </div>
 
             </div>
@@ -290,625 +290,293 @@
         </div>
     </div>
 </div>
-  
+  <!-- Modal Referente Familiar -->
+<div class="modal fade" id="modalReferenteFamiliar" tabindex="-1" aria-labelledby="modalReferenteLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
 
-<!-- Modal para Agregar Referente Familiar -->
- 
-    <div class="modal fade" id="modalReferente" tabindex="-1" aria-labelledby="modalReferenteLabel" aria-hidden="true">
-        <div class="modal-dialog" style="max-width: 650px; margin-right: 20%;"> <!-- Ajuste de margen -->
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="modalReferenteLabel">Formulario de Referente Familiar</h5>
-                    <button type="button" class="modalclose" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-                    </div>
-                <div class="modal-body">
-                @if ($errors->any())
-                <div class="alert alert-danger">
-                    <ul>
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalReferenteLabel">Agregar Referente Familiar</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+
             <form id="formReferente" action="{{ route('referente_familiar.store') }}" method="POST">
                 @csrf
-                        <!-- Sección Información de contacto -->
-                        <div class="sectioncud">
-                            <h6 class="titulosectioncud">Información de contacto</h6>
-                        </div>
-                        <div class="bordecud">
-                            <br>
-                            <div class="row mb-3">
-                                <div class="col-md-6">
-                                <label for="nombre_ref" class="form-label">Nombre</label>
-                                <input type="text" class="form-control" id="nombre_ref" name="nombre_ref" required>
-                            
-                                </div>
-                                <div class="col-md-6 ">
-                                <label for="apellido_ref" class="form-label">Apellido</label>
-                                <input type="text" class="form-control" id="apellido_ref" name="apellido_ref" required>
-                            
-                                </div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-6">
-                                <label for="relacion_ref" class="form-label">Relación</label>
-                                <select class="form-control" id="relacion_ref" name="relacion_ref">
-                                        <option value="" disabled selected>Seleccione una opción</option>
-                                        <option value="padre">Padre</option>
-                                        <option value="madre">Madre</option>
-                                        <option value="abuelo">Abuelo/a</option>
-                                        <option value="tio">Tío/a</option>
-                                        <option value="hermano">Hermano/a</option>
-                                        <option value="tutor">Tutor/a</option>
-                                        <option value="otro">Otro</option>
-                                    </select>                         
-                                </div>
 
-                                <div class="col-md-6 ">
-                                    <label for="representante" class="form-label">Es representante legal?</label>
-                                    <select name="representante" id="representante" class="form-control">
-                                        <option value="1">Sí</option>
-                                        <option value="0">No</option>
-                                    </select>             
-                                </div>
-                            </div>
+                <!-- INPUT OCULTO -->
+                <input type="hidden"
+                       id="id_referente_familiar"
+                       name="id_referente_familiar"
+                       value="{{ old('id_referente_familiar') }}">
 
-                    <div class="espacioreferente">
+                <!-- CUERPO SCROLLEABLE -->
+                <div class="modal-body" style="max-height: 75vh; overflow-y: auto;">
 
-                            <div class="row mb-3">
-                                <div class="col-md-6">
-                                <label for="telefono_ref" class="form-label">Teléfono</label>
-                                <input type="tel" class="form-control" id="telefono_ref" name="telefono_ref" required>
-                                </div>
-                                
-                                <div class="col-md-6">
-                                <label for="dni_ref" class="form-label">DNI</label>
-                                <input type="number" class="form-control" id="dni_ref" name="dni_ref" required>
-                                
-                                </div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-6">
-                                <label for="edad_ref" class="form-label">Edad</label>
-                                <input type="number" class="form-control" id="edad_ref" name="edad_ref">
-                                </div>
-                                <div class="col-md-6">
-                                <label for="estado_civil_ref" class="form-label">Estado civil</label>
-                                    <select class="form-control" id="estado_civil_ref" name="estado_civil_ref">
-                                        <option value="">Seleccione una opción</option>
-                                        <option value="SOLTERO">Soltero/a</option>
-                                        <option value="CASADO">Casado/a</option>
-                                    </select>
-                                </div>
-                            </div>
-                            
-                                <div class="col-md-6">
-                        
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Sección Información domiciliaria -->
-                        <div class="sectioncud mt-4">
-                            <h6 class="titulosectioncud">Información domiciliaria</h6>
-                        </div>
-                        <div class="bordecud">
-                            <br>
-                            <div class="row mb-3">
-                                <div class="col-md-6">
-                                <label for="direccion_ref" class="form-label">Dirección</label>
-                                <input type="text" class="form-control" id="direccion_ref" name="direccion_ref" required>
-                
-                                </div>
-                                <div class="col-md-6">
-                                        <label for="id_localidad_ref">Localidad</label>
-                                        <select name="id_localidad_ref" id="id_localidad_ref" class="form-control">
-                                        @foreach ($localidades as $localidad)
-                                                <option value="{{ $localidad->id }}" {{ $localidad->id_localidad == $localidad->id ? 'selected' : '' }}>{{ $localidad->nombre }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                </div>
-                <div class="modal-footer">
-                    <div class="container">
-                        <br>
-                        <div class="row">
-        
-                            <div class="col-md-12 mb-3">
-                                <button type="submit"  id="botoncudaceptar" class="btn btn-primary w-100" >Agregar</button>
-                            </div>
-                            </form>
+                    <!-- Sección Información de contacto -->
+                    <div class="sectioncud">
+                        <h6 class="titulosectioncud">Información de contacto</h6>
                     </div>
+
+                    <div class="bordecud">
+                        <br>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre</label>
+                                <input type="text" class="form-control" name="nombre_ref" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Apellido</label>
+                                <input type="text" class="form-control" name="apellido_ref" required>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Relación</label>
+                                <select class="form-control" name="relacion_ref">
+                                    <option value="">Seleccione una opción</option>
+                                    <option value="padre">Padre</option>
+                                    <option value="madre">Madre</option>
+                                    <option value="abuelo">Abuelo/a</option>
+                                    <option value="tio">Tío/a</option>
+                                    <option value="hermano">Hermano/a</option>
+                                    <option value="tutor">Tutor/a</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">¿Es representante legal?</label>
+                                <select name="representante_ref" class="form-control">
+                                    <option value="1">Sí</option>
+                                    <option value="0">No</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Teléfono</label>
+                                <input type="tel" class="form-control" name="telefono_ref" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">DNI</label>
+                                <input type="number" class="form-control" name="dni_ref" required>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Edad</label>
+                                <input type="number" class="form-control" name="edad_ref">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Estado civil</label>
+                                <select class="form-control" name="estado_civil_ref">
+                                    <option value="">Seleccione una opción</option>
+                                    <option value="SOLTERO">Soltero/a</option>
+                                    <option value="CASADO">Casado/a</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección Información domiciliaria -->
+                    <div class="sectioncud mt-4">
+                        <h6 class="titulosectioncud">Información domiciliaria</h6>
+                    </div>
+
+                    <div class="bordecud">
+                        <br>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Dirección</label>
+                                <input type="text" class="form-control" name="direccion_ref" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Localidad</label>
+                                <select name="id_localidad_ref" class="form-control" required>
+                                    @foreach ($localidades as $localidad)
+                                        <option value="{{ $localidad->id }}">{{ $localidad->nombre }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
-            </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar referente
+                    </button>
+                </div>
+
+            </form>
+
         </div>
     </div>
 </div>
-</div>
-
 <div class="js">
-
-
     <script>
-    document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
 
-        // --- LÓGICA DE LOCALIDAD -> BARRIO ---
-        const selectLocalidad = document.getElementById('id_localidad');
-        const selectBarrio = document.getElementById('id_barrio');
+    /* ===============================
+       LOCALIDAD → BARRIOS
+    =============================== */
+    const selectLocalidad = document.getElementById('id_localidad');
+    const selectBarrio = document.getElementById('id_barrio');
 
-        if (selectLocalidad) {
-            selectLocalidad.addEventListener('change', function() {
-                const localidadId = this.value;
-                
-                // Limpiar barrios actuales
-                selectBarrio.innerHTML = '<option value="">Cargando...</option>';
+    if (selectLocalidad && selectBarrio) {
+        selectLocalidad.addEventListener('change', function () {
+            const localidadId = this.value;
+            selectBarrio.innerHTML = '<option value="">Cargando...</option>';
 
-                if (!localidadId) {
+            if (!localidadId) {
+                selectBarrio.innerHTML = '<option value="">Seleccione un barrio</option>';
+                return;
+            }
+
+            fetch(`/get-barrios/${localidadId}`)
+                .then(res => res.ok ? res.json() : [])
+                .then(data => {
                     selectBarrio.innerHTML = '<option value="">Seleccione un barrio</option>';
-                    return;
-                }
-
-                fetch(`/get-barrios/${localidadId}`)
-                    .then(response => response.json())
-                    .then(data => {
-                        selectBarrio.innerHTML = '<option value="">Seleccione un barrio</option>';
-                        data.forEach(barrio => {
-                            const option = document.createElement('option');
-                            option.value = barrio.id;
-                            option.textContent = barrio.nombre;
-                            selectBarrio.appendChild(option);
-                        });
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        selectBarrio.innerHTML = '<option value="">Error al cargar</option>';
+                    data.forEach(b => {
+                        selectBarrio.innerHTML += `<option value="${b.id}">${b.nombre}</option>`;
                     });
-            });
-        }
-
-        // --- LÓGICA DE PROBLEMÁTICA -> SUB-PROBLEMÁTICA ---
-        const selectProblematica = document.getElementById('id_problematica');
-        const selectSub = document.getElementById('id_sub');
-
-        if (selectProblematica) {
-            selectProblematica.addEventListener('change', function() {
-                const problematicaId = this.value;
-
-                selectSub.innerHTML = '<option value="">Cargando...</option>';
-
-                if (!problematicaId) {
-                    selectSub.innerHTML = '<option value="">Selecciona una sub problemática (opcional)</option>';
-                    return;
-                }
-
-                fetch(`/get-sub-problematicas/${problematicaId}`)
-                    .then(response => response.json())
-                    .then(data => {
-                        selectSub.innerHTML = '<option value="">Selecciona una sub problemática (opcional)</option>';
-                        data.forEach(sub => {
-                            const option = document.createElement('option');
-                            option.value = sub.id;
-                            option.textContent = sub.nombre;
-                            selectSub.appendChild(option);
-                        });
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        selectSub.innerHTML = '<option value="">Error al cargar</option>';
-                    });
-            });
-        }
-    });
-    </script>
-
-    <script>
-        document.getElementById('id_localidad').addEventListener('change', function() {
-        var localidadId = this.value;
-
-        fetch(`/get-barrios?localidad_id=${localidadId}`)
-            .then(response => response.json())
-            .then(data => {
-                var barrioSelect = document.getElementById('id_barrio');
-                barrioSelect.innerHTML = '';
-
-                data.forEach(function(barrio) {
-                    var option = document.createElement('option');
-                    option.value = barrio.id;
-                    option.textContent = barrio.nombre;
-                    barrioSelect.appendChild(option);
+                })
+                .catch(() => {
+                    selectBarrio.innerHTML = '<option value="">Error al cargar</option>';
                 });
+        });
+    }
+
+    /* ===============================
+       PROBLEMÁTICA → SUB
+    =============================== */
+    const selectProblematica = document.getElementById('id_problematica');
+    const selectSub = document.getElementById('id_sub');
+
+    if (selectProblematica && selectSub) {
+        selectProblematica.addEventListener('change', function () {
+            const id = this.value;
+            selectSub.innerHTML = '<option value="">Cargando...</option>';
+
+            if (!id) {
+                selectSub.innerHTML = '<option value="">Selecciona una sub problemática</option>';
+                return;
+            }
+
+            fetch(`/get-sub-problematicas/${id}`)
+                .then(res => res.ok ? res.json() : [])
+                .then(data => {
+                    selectSub.innerHTML = '<option value="">Selecciona una sub problemática</option>';
+                    data.forEach(s => {
+                        selectSub.innerHTML += `<option value="${s.id}">${s.nombre}</option>`;
+                    });
+                })
+                .catch(() => {
+                    selectSub.innerHTML = '<option value="">Error al cargar</option>';
+                });
+        });
+    }
+
+    /* ===============================
+       FORM REFERENTE (MODAL)
+    =============================== */
+    const formReferente = document.getElementById('formReferente');
+    const modalReferente = document.getElementById('modalReferenteFamiliar');
+
+    if (formReferente && modalReferente) {
+        formReferente.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            fetch("{{ route('referente_familiar.store') }}", {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: new FormData(this)
             })
-            .catch(error => console.error('Error:', error));
-    });
-
-    </script>
-    <script>
-        document.getElementById('id_provincia').addEventListener('change', function () {
-            var provinciaId = this.value;
-            var localidadSelect = document.getElementById('id_localidad');
-
-            localidadSelect.innerHTML = '<option value="">Seleccione una localidad</option>';
-
-            if (provinciaId) {
-                fetch(`/get-localidades/${provinciaId}`)
-                    .then(response => response.json())
-                    .then(data => {
-                        data.forEach(function (localidad) {
-                            var option = document.createElement('option');
-                            option.value = localidad.id;
-                            option.text = localidad.nombre;
-                            localidadSelect.appendChild(option);
-                        });
-                    })
-                    .catch(error => console.error('Error al cargar las localidades:', error));
-            }
+            .then(res => {
+                if (!res.ok) throw new Error();
+                document.getElementById('id_referente_familiar').value = '1'; // marcador
+                Swal.fire("Referente agregado", "Se agregó correctamente", "success");
+                bootstrap.Modal.getInstance(modalReferente).hide();
+                formReferente.reset();
+            })
+            .catch(() => {
+                Swal.fire("Error", "Error al enviar referente", "error");
+            });
         });
-    </script>
+    }
 
-    <script>
-        document.getElementById('id_problematica').addEventListener('change', function () {
-            var problematicaId = this.value;
-            var subProblematicaSelect = document.getElementById('id_sub');
+    /* ===============================
+       FORM CUD
+    =============================== */
+    const formCUD = document.getElementById('formCUD');
 
-            subProblematicaSelect.innerHTML = '<option value="">Selecciona una sub problemática (opcional)</option>';
+    if (formCUD) {
+        formCUD.addEventListener('submit', function (e) {
+            e.preventDefault();
 
-            if (problematicaId) {
-                fetch(`/get-sub-problematicas/${problematicaId}`)
-                    .then(response => response.json())
-                    .then(data => {
-                        data.forEach(function (subProblematica) {
-                            var option = document.createElement('option');
-                            option.value = subProblematica.id;
-                            option.text = subProblematica.nombre;
-                            subProblematicaSelect.appendChild(option);
-                        });
-                    })
-                    .catch(error => console.error('Error al cargar las sub problemáticas:', error));
-            }
-        });
-    </script>
-    <script>
-
-    const formCUD=document.getElementById('formCUD')
-    formCUD.addEventListener('submit', function(e) {
-        e.preventDefault(); 
-
-        let formData = new FormData(this);
-
-        fetch("{{ route('cud.store') }}", {
-            method: 'POST',
-            headers: {
-                'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                'Accept': 'application/json',
-            },
-            body: formData
-        })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Error en la respuesta de la red');
-            }
-            return response.json();
-        })
-        .then(data => {
-            if (data.success) {
-                let id = data.id;
-                document.getElementById('id_cud').value = id;
-                Swal.fire({
-                title: "CUD creado",
-                text: "El cud fué creado con éxito",
-                icon: "success",
-                confirmButtonColor: "#67A2F9"
-                });
-
-                
-            } else {
-                Swal.fire({
-                title: "Error de CUD",
-                text: "ocurrió un error al crear CUD",
-                icon: "error",
-                confirmButtonColor: "#67A2F9"
-
-                });
-            }
-        })
-        .catch(error => {
-            Swal.fire({
-                title: "Error de CUD",
-                text: "ocurrió un error al crear CUD",
-                icon: "error",
-                confirmButtonColor: "#67A2F9"
-
-                });
-        }).finally(()=>{
-            formCUD.reset()
-        });
-    });
-
-        </script>
-    <script>
-        const formReferente = document.getElementById('formReferente')
-
-        formReferente.addEventListener('submit', function(e) {
-        e.preventDefault(); 
-
-        let formData = new FormData(this);
-
-        fetch("{{ route('referente_familiar.store') }}", {
-            method: 'POST',
-            headers: {
-                'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                'Accept': 'application/json',
-            },
-            body: formData
-        })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Error en la respuesta de la red');
-            }
-            return response.json();
-        })
-        .then(data => {
-            if (data.success) {
-                let id = data.id;
-                document.getElementById('id_referente_familiar').value = id;
-                Swal.fire({
-                title: "Referente agregado",
-                text: "El referente familiar se agregó con éxito",
-                icon: "success",
-                confirmButtonColor: "#67A2F9"
-                });
-
-            } else {
-                Swal.fire({
-                title: "Error Referente Familiar",
-                text: "ocurrió un error al agregar referente",
-                icon: "error",
-                confirmButtonColor: "#67A2F9"
-
-                });
-            }
-        })
-        .catch(error => {
-            Swal.fire({
-                title: "Error Envío de Referente",
-                text: "ocurrió un error al enviar referente",
-                icon: "error",
-                confirmButtonColor: "#67A2F9"
-
-                });
-        }).finally(()=>{
-            formReferente.reset()
-        });
-        });
-
-    </script>
-
-    <!--Validador de formulario JS-->
-    <script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
-    <script >
-        
-        
-        const numero = document.getElementById("numero")
-        const nombre = document.getElementById("nombre")
-        const apellido = document.getElementById("apellido")
-        const dni = document.getElementById("dni")
-        const telefono = document.getElementById("telefono")
-        const direccion = document.getElementById("direccion")
-        const idProblematica = document.getElementById("id_problematica")
-        const IdReferenteFamiliar = document.getElementById("id_referente_familiar")
-        const fechaNacimiento = document.getElementById("fecha_nacimiento")
-        const fechaIngreso = document.getElementById("fecha")
-        
-        const formLegajo = document.getElementById("form-legajo")
-        
-        const validator = new window.JustValidate(formLegajo)
-
-            validator.addField(numero,[
-                {
-                    rule: 'required',
-                    errorMessage: "El numero es requerido",
-                    errorLabelCssClass: ['invalid'],
-                    errorMessage: "El numero es requerido"
-                },{
-                    rule: 'minLength',
-                    value: 5,
-                    errorMessage: "El numero no debe menor a 5"
+            fetch("{{ route('cud.store') }}", {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
                 },
-                {
-                    rule: 'maxLength',
-                    value: 50,
-                    errorMessage: "El numero es muy grande"
+                body: new FormData(this)
+            })
+            .then(res => {
+                if (!res.ok) throw new Error();
+                Swal.fire("CUD creado", "Se creó correctamente", "success");
+                formCUD.reset();
+            })
+            .catch(() => {
+                Swal.fire("Error", "Error al enviar CUD", "error");
+            });
+        });
+    }
+
+    /* ===============================
+       FORM LEGAJO
+    =============================== */
+    const formLegajo = document.getElementById('form-legajo');
+
+    if (formLegajo) {
+        formLegajo.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            fetch("{{ route('legajo.store') }}", {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
                 },
-                
-            ]).addField(nombre,[
-                {
-                    rule: 'required',
-                    errorMessage: "El nombre es requerido"
-                },{
-                    rule: 'maxLength',
-                    value: 50,
-                    errorMessage: "El nombre no debe tener más de 50 caracteres"
-                }
-            ]).addField(apellido,[
-                {
-                    rule: 'required',
-                    errorMessage: "El apellido es requerido"
-                },{
-                    rule: 'maxLength',
-                    value: 50,
-                    errorMessage: "El apellido no debe tener más de 50 caracteres"
-                }
-            ])/*.addField(dni,[
-                {
-                    rule: 'required',
-                    errorMessage: "El DNI es requerido"
-                },{
-                    rule: 'maxLength',
-                    value: 50,
-                    errorMessage: "El DNI no debe tener más de 50 caracteres"
-                }
-            ])*/.addField(telefono,[
-                {
-                    rule: 'required',
-                    errorMessage: "El teléfono es requerido"
-                },{
-                    rule: 'minNumber',
-                    value: 0,
-                    errorMessage: "El numero no debe menor a 1"
-                }
-            ]).addField(direccion,[
-                {
-                    rule: 'required',
-                    errorMessage: "La dirección es requerida"
-                },{
-                    rule: 'maxLength',
-                    value: 100,
-                    errorMessage: "La dirección es muy larga"
-                }
-            ]).addField(idProblematica,[
-                {
-                    rule: 'required',
-                    errorMessage: "La problemática es requerida"
-                },{
-                    rule: 'maxLength',
-                    value: 50,
-                    errorMessage: "La problemática no debe tener más de 50 caracteres"
-                }
-            ]).addField(fechaNacimiento,[
-                {
-                    rule: 'required',
-                    errorMessage: "La fecha de nacimiento es requerida"
-                }
-            ]).addField(fechaIngreso,[
-                {
-                    rule: 'required',
-                    errorMessage: "La fecha de ingreso al sistema es requerida"
-                }
-            ]).onSuccess(( event ) => {
-                        event.currentTarget.submit();
-                    });
-
-
-    </script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-    <script>
-
-
-    $(document).ready(function() {
-        $('input[name="dni"]').on('input', function() {
-            let dni = $(this).val();
-
-            if (dni.length > 0 && dni.length <= 50) {
-                $.ajax({
-                    url: '{{ route("validate.dni") }}',
-                    method: 'POST',
-                    data: {
-                        _token: '{{ csrf_token() }}',
-                        dni: dni
-                    },
-                    success: function(response) {
-                        if (!response) {
-                            $('#dni-error').text('El DNI ya está registrado.');
-                        } else {
-                            $('#dni-error').text('');
-                        }
-                    }
-                });
-            } else {
-                $('#dni-error').text('El DNI no debe tener más de 50 caracteres.');
-            }
+                body: new FormData(this)
+            })
+            .then(res => {
+                if (!res.ok) throw new Error();
+                Swal.fire("Legajo creado", "Se creó correctamente", "success");
+                formLegajo.reset();
+            })
+            .catch(() => {
+                Swal.fire("Error", "Error al enviar legajo", "error");
+            });
         });
-    });
+    }
 
-    $(document).ready(function() {
-        $('#numero').on('input', function() {
-            let numero = $(this).val();
-
-            if (numero.length > 0) {
-                $.ajax({
-                    url: '{{ route("validate.numero") }}',
-                    method: 'POST',
-                    data: {
-                        _token: '{{ csrf_token() }}',
-                        numero: numero
-                    },
-                    success: function(response) {
-                        if (!response.valid) {
-                            $('#numero-error').text('El número de legajo ya está registrado.');
-                        } else {
-                            $('#numero-error').text('');
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        console.error('Error en la validación del número de legajo:', error);
-                    }
-                });
-            } else {
-                $('#numero-error').text('');
-            }
-        });
-    });
-    </script>
-    <script>
-        const formLegajo = document.getElementById('form-legajo')
-
-        formLegajo.addEventListener('submit', function(e) {
-        e.preventDefault(); 
-
-        let formData = new FormData(this);
-
-        fetch("{{ route('legajo.store') }}", {
-            method: 'POST',
-            headers: {
-                'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                'Accept': 'application/json',
-            },
-            body: formData
-        })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Error en la respuesta de la red');
-            }
-            return response.json();
-        })
-        .then(data => {
-            if (data.success) {
-                let id = data.id;
-                document.getElementById('id_referente_familiar').value = id;
-                Swal.fire({
-                title: "Legajo agregado",
-                text: "El legajo se creó con éxito",
-                icon: "success",
-                confirmButtonColor: "#67A2F9"
-                });
-
-                
-            } else {
-                Swal.fire({
-                title: "Error legajo Familiar",
-                text: "ocurrió un error al crear legajo",
-                icon: "error",
-                confirmButtonColor: "#67A2F9"
-
-                });
-            }
-        })
-        .catch(error => {
-            Swal.fire({
-                title: "Error Envío de Referente",
-                text: "ocurrió un error al enviar referente",
-                icon: "error",
-                confirmButtonColor: "#67A2F9"
-
-                });
-        }).finally(()=>{
-            formLegajo.reset()
-        });
-        });
-    </script>
+});
+</script>
 </div>
+
+
 @endsection

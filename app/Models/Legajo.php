@@ -80,10 +80,15 @@ public function causasPenales()
         return $this->belongsTo(Barrio::class, 'id_barrio');
     }
 
-    public function referenteFamiliar()
-    {
-        return $this->belongsTo(ReferenteFamiliar::class, 'id_referente_familiar');
-    }
+    public function referentesFamiliares()
+{
+    return $this->belongsToMany(
+        ReferenteFamiliar::class,
+        'legajo_referente',
+        'legajo_id',
+        'referente_familiar_id'
+    )->withTimestamps();
+}
     
     public function intervenciones()
     {

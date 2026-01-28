@@ -133,24 +133,26 @@
 
 
 
-                                @if($legajo->referenteFamiliar)
-                                    <div class="alert alert-info">
-                                        Referente:
-                                        <strong>
-                                            {{ $legajo->referenteFamiliar->apellido }},
-                                            {{ $legajo->referenteFamiliar->nombre }}
-                                        </strong>
-
-                                        <a href="{{ route('ref.edit', $legajo->referenteFamiliar->id) }}"
-                                        class="btn btn-sm btn-outline-primary ms-2">
-                                            Editar
-                                        </a>
-                                    </div>
-                                @else
-                                    <div class="alert alert-warning">
-                                        Este legajo no tiene referente familiar cargado.
-                                    </div>
-                                @endif
+                               @if($legajo->referentesFamiliares->count())
+    <div class="alert alert-info">
+        <strong>Referentes familiares:</strong>
+        <ul class="mb-0">
+            @foreach($legajo->referentesFamiliares as $ref)
+                <li>
+                    {{ $ref->apellido }}, {{ $ref->nombre }}
+                    <a href="{{ route('ref.edit', $ref->id) }}"
+                       class="btn btn-sm btn-outline-primary ms-2">
+                        Editar
+                    </a>
+                </li>
+            @endforeach
+        </ul>
+    </div>
+@else
+    <div class="alert alert-warning">
+        Este legajo no tiene referentes familiares cargados.
+    </div>
+@endif
                                 
                                 <input type="hidden" name="id_referente_familiar"
                                     value="{{ $legajo->id_referente_familiar }}">

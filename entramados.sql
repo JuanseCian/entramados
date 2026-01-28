@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost:3306
--- Tiempo de generación: 27-01-2026 a las 22:19:53
+-- Tiempo de generación: 28-01-2026 a las 15:04:48
 -- Versión del servidor: 8.0.30
 -- Versión de PHP: 8.1.10
 
@@ -521,6 +521,14 @@ CREATE TABLE `legajo_referente` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+--
+-- Volcado de datos para la tabla `legajo_referente`
+--
+
+INSERT INTO `legajo_referente` (`id`, `legajo_id`, `referente_familiar_id`, `created_at`, `updated_at`) VALUES
+(1, 77, 45, '2026-01-28 18:02:02', '2026-01-28 18:02:02'),
+(2, 77, 51, '2026-01-28 18:02:50', '2026-01-28 18:02:50');
+
 -- --------------------------------------------------------
 
 --
@@ -968,7 +976,9 @@ CREATE TABLE `referente_familiar` (
 --
 
 INSERT INTO `referente_familiar` (`id`, `nombre`, `apellido`, `telefono`, `dni`, `edad`, `estado_civil`, `representante`, `direccion`, `relacion`, `id_localidad`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
-(42, 'cacho', 'leicas', '03364367123', '33444555', 27, 'SOLTERO', 1, 'paraguay 1 384', 'padre', 5, '2026-01-28 00:46:01', NULL, NULL, '2026-01-28 00:46:01', NULL);
+(42, 'cacho', 'leicas', '03364367123', '33444555', 27, 'SOLTERO', 1, 'paraguay 1 384', 'padre', 5, '2026-01-28 00:46:01', NULL, NULL, '2026-01-28 00:46:01', NULL),
+(45, 'cacho', 'leicas', '03364367123', '22333444', 25, 'SOLTERO', 1, 'paraguay 1 384', 'padre', 5, '2026-01-28 18:02:02', NULL, NULL, '2026-01-28 18:02:02', NULL),
+(51, 'lauri', 'caminos', '03364367123', '55333111', 26, 'CASADO', 1, 'paraguay 1 384', 'padre', 5, '2026-01-28 18:02:50', NULL, NULL, '2026-01-28 18:02:50', NULL);
 
 -- --------------------------------------------------------
 
@@ -1555,7 +1565,7 @@ ALTER TABLE `legajo_causa_penal`
 -- AUTO_INCREMENT de la tabla `legajo_referente`
 --
 ALTER TABLE `legajo_referente`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `localidad`
@@ -1597,7 +1607,7 @@ ALTER TABLE `provincia`
 -- AUTO_INCREMENT de la tabla `referente_familiar`
 --
 ALTER TABLE `referente_familiar`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=44;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
 
 --
 -- AUTO_INCREMENT de la tabla `registros_eliminados`

@@ -22,15 +22,13 @@ public function create()
     return view('referente_familiar.create', compact('provincias', 'localidades', 'legajo_id'));
 }
 
-   public function store(Request $request)
+  public function store(Request $request)
 {
-    // Normalización
     $request->merge([
         'telefono_ref' => preg_replace('/[^0-9+]/', '', $request->telefono_ref),
         'dni_ref'      => preg_replace('/[^0-9]/', '', $request->dni_ref),
     ]);
 
-    // Validación
     $validated = $request->validate([
         'nombre_ref'        => 'required|string|max:20',
         'apellido_ref'      => 'required|string|max:20',
@@ -45,7 +43,7 @@ public function create()
         'legajo_id'         => 'required|exists:legajo,id',
     ]);
 
-    // 🔹 Crear referente
+    // Crear referente
     $referente = ReferenteFamiliar::create([
         'nombre'        => $validated['nombre_ref'],
         'apellido'      => $validated['apellido_ref'],
@@ -59,14 +57,11 @@ public function create()
         'id_localidad'  => $validated['id_localidad_ref'],
     ]);
 
-    // 🔹 Asignar referente al legajo
-    Legajo::where('id', $validated['legajo_id'])
-        ->update([
-            'id_referente_familiar' => $referente->id
-        ]);
+    // Asociar al legajo
+    $legajo = Legajo::findOrFail($validated['legajo_id']);
+    $legajo->referentesFamiliares()->attach($referente->id);
 
-    return redirect()->back()
-        ->with('success', 'Referente familiar agregado y asignado al legajo correctamente');
+    return back()->with('success', 'Referente familiar agregado correctamente');
 }
 
     public function edit($id)

@@ -169,25 +169,34 @@ class LegajoController extends Controller
     }
 
     public function edit($id)
-    {
-        $legajo = Legajo::findOrFail($id);
-        $legajo = Legajo::with('referenteFamiliar')->findOrFail($id);
-        $referenteFamiliar = $legajo->referenteFamiliar;
-        $barrios = Barrio::where('id_localidad', $legajo->id_localidad)->get();
-        $localidades = Localidad::all();
-        $cuds = Cud::all();
-        $encargados = Encargado::all();
-        $problematicas = Problematica::all();
-        $subProblematicas = SubProblematica::all();
-        $generos = Genero::all();
-        $organismos = Organismo::all(); 
-        $legajo = Legajo::with(['intervenciones', 'causasPenales'])->findOrFail($id); 
+{
+    $legajo = Legajo::with([
+        'referentesFamiliares',
+        'intervenciones',
+        'causasPenales'
+    ])->findOrFail($id);
 
-        return view('legajo.edit', compact(
-            'legajo', 'localidades', 'barrios', 'cuds',
-            'encargados', 'problematicas', 'subProblematicas', 'referenteFamiliar', 'generos', 'organismos'
-        ));
-    }
+    $barrios = Barrio::where('id_localidad', $legajo->id_localidad)->get();
+    $localidades = Localidad::all();
+    $cuds = Cud::all();
+    $encargados = Encargado::all();
+    $problematicas = Problematica::all();
+    $subProblematicas = SubProblematica::all();
+    $generos = Genero::all();
+    $organismos = Organismo::all();
+
+    return view('legajo.edit', compact(
+        'legajo',
+        'localidades',
+        'barrios',
+        'cuds',
+        'encargados',
+        'problematicas',
+        'subProblematicas',
+        'generos',
+        'organismos'
+    ));
+}
 
     public function update(Request $request, $id)
     {

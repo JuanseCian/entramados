@@ -52,4 +52,13 @@ class ReferenteFamiliar extends Model
     {
         return $this->belongsTo(Localidad::class, 'id_localidad');
     }
+     public function legajos()
+    {
+        return $this->belongsToMany(
+            Legajo::class,
+            'legajo_referente',
+            'referente_familiar_id',
+            'legajo_id'
+        )->withTimestamps();
+    }
 }

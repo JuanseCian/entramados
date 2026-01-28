@@ -383,27 +383,33 @@ document.addEventListener('DOMContentLoaded', function () {
     =============================== */
     const formLegajo = document.getElementById('form-legajo');
 
-    if (formLegajo) {
-        formLegajo.addEventListener('submit', function (e) {
-            e.preventDefault();
+if (formLegajo) {
+    formLegajo.addEventListener('submit', function (e) {
+        e.preventDefault();
 
-            fetch("{{ route('legajo.store') }}", {
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                },
-                body: new FormData(this)
-            })
-            .then(res => {
-                if (!res.ok) throw new Error();
-                Swal.fire("Legajo creado", "Se creó correctamente", "success");
-                formLegajo.reset();
-            })
-            .catch(() => {
-                Swal.fire("Error", "Error al enviar legajo", "error");
-            });
+        fetch("{{ route('legajo.store') }}", {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            },
+            body: new FormData(this)
+        })
+        .then(res => {
+            if (res.redirected) {
+                Swal.fire("Legajo creado", "Se creó correctamente", "success")
+                .then(() => {
+                        window.location.href = "{{ route('legajo.index') }}";
+                    });
+            }
+
+            if (!res.ok) throw new Error();
+        })
+        .catch(() => {
+            Swal.fire("Error", "Error al enviar legajo", "error");
         });
-    }
+    });
+}
+
 
 });
 </script>

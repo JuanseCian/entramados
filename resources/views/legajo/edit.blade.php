@@ -589,32 +589,34 @@ formReferente.addEventListener('submit', function(e) {
         method: 'POST',
         headers: {
             'X-CSRF-TOKEN': '{{ csrf_token() }}',
-            'Accept': 'application/json',
+            'Accept': 'application/json'
         },
         body: formData
     })
-    .then(response => response.json())
+    .then(res => {
+        if (!res.ok) throw new Error();
+        return res.json(); // ahora sí esperamos JSON
+    })
     .then(data => {
-        if (data.success) {
-            document.getElementById('id_referente_familiar').value = data.id;
-
-            Swal.fire({
-                title: "Referente agregado",
-                text: "El referente familiar se agregó con éxito",
-                icon: "success",
-                confirmButtonColor: "#67A2F9"
-            });
-
-        } else {
-            Swal.fire({
-                title: "Error Referente Familiar",
-                text: "Ocurrió un error al agregar referente",
-                icon: "error",
-                confirmButtonColor: "#67A2F9"
-            });
-        }
+        Swal.fire({
+            title: "Referente agregado",
+            text: "El referente familiar se agregó con éxito",
+            icon: "success",
+            confirmButtonColor: "#67A2F9"
+        }).then(() => {
+            location.reload(); // 🔄 recarga para que se vea en la lista
+        });
+    })
+    .catch(() => {
+        Swal.fire({
+            title: "Error Referente Familiar",
+            text: "Ocurrió un error al agregar referente",
+            icon: "error",
+            confirmButtonColor: "#67A2F9"
+        });
     });
 });
+
 </script>
 
 @endsection

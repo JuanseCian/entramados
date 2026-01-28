@@ -22,47 +22,51 @@ public function create()
     return view('referente_familiar.create', compact('provincias', 'localidades', 'legajo_id'));
 }
 
-  public function store(Request $request)
-{
-    $request->merge([
-        'telefono_ref' => preg_replace('/[^0-9+]/', '', $request->telefono_ref),
-        'dni_ref'      => preg_replace('/[^0-9]/', '', $request->dni_ref),
-    ]);
+    public function store(Request $request)
+    {
+        $request->merge([
+            'telefono_ref' => preg_replace('/[^0-9+]/', '', $request->telefono_ref),
+            'dni_ref'      => preg_replace('/[^0-9]/', '', $request->dni_ref),
+        ]);
 
-    $validated = $request->validate([
-        'nombre_ref'        => 'required|string|max:20',
-        'apellido_ref'      => 'required|string|max:20',
-        'telefono_ref'      => 'required|string|max:20',
-        'dni_ref'           => 'required|string|max:15',
-        'edad_ref'          => 'nullable|integer',
-        'estado_civil_ref'  => 'nullable|string|max:20',
-        'representante_ref' => 'required|boolean',
-        'direccion_ref'     => 'required|string|max:20',
-        'relacion_ref'      => 'nullable|string|max:20',
-        'id_localidad_ref'  => 'required|exists:localidad,id',
-        'legajo_id'         => 'required|exists:legajo,id',
-    ]);
+        $validated = $request->validate([
+            'nombre_ref'        => 'required|string|max:20',
+            'apellido_ref'      => 'required|string|max:20',
+            'telefono_ref'      => 'required|string|max:20',
+            'dni_ref'           => 'required|string|max:15',
+            'edad_ref'          => 'nullable|integer',
+            'estado_civil_ref'  => 'nullable|string|max:20',
+            'representante_ref' => 'required|boolean',
+            'direccion_ref'     => 'required|string|max:20',
+            'relacion_ref'      => 'nullable|string|max:20',
+            'id_localidad_ref'  => 'required|exists:localidad,id',
+            'legajo_id'         => 'required|exists:legajo,id',
+        ]);
 
-    // Crear referente
-    $referente = ReferenteFamiliar::create([
-        'nombre'        => $validated['nombre_ref'],
-        'apellido'      => $validated['apellido_ref'],
-        'telefono'      => $validated['telefono_ref'],
-        'dni'           => $validated['dni_ref'],
-        'edad'          => $validated['edad_ref'] ?? null,
-        'estado_civil'  => $validated['estado_civil_ref'] ?? null,
-        'representante' => $validated['representante_ref'],
-        'direccion'     => $validated['direccion_ref'],
-        'relacion'      => $validated['relacion_ref'] ?? null,
-        'id_localidad'  => $validated['id_localidad_ref'],
-    ]);
+        // Crear referente
+        $referente = ReferenteFamiliar::create([
+            'nombre'        => $validated['nombre_ref'],
+            'apellido'      => $validated['apellido_ref'],
+            'telefono'      => $validated['telefono_ref'],
+            'dni'           => $validated['dni_ref'],
+            'edad'          => $validated['edad_ref'] ?? null,
+            'estado_civil'  => $validated['estado_civil_ref'] ?? null,
+            'representante' => $validated['representante_ref'],
+            'direccion'     => $validated['direccion_ref'],
+            'relacion'      => $validated['relacion_ref'] ?? null,
+            'id_localidad'  => $validated['id_localidad_ref'],
+        ]);
 
-    // Asociar al legajo
-    $legajo = Legajo::findOrFail($validated['legajo_id']);
-    $legajo->referentesFamiliares()->attach($referente->id);
+        // Asociar al legajo
+        $legajo = Legajo::findOrFail($validated['legajo_id']);
+        $legajo->referentesFamiliares()->attach($referente->id);
 
-    return back()->with('success', 'Referente familiar agregado correctamente');
-}
+        return response()->json([
+            'success' => true,
+            'message' => 'Referente familiar agregado correctamente',
+            'referente_id' => $referente->id
+        ]);
+    }
 
     public function edit($id)
     {

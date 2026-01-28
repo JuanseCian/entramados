@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost:3306
--- Tiempo de generación: 28-01-2026 a las 15:04:48
+-- Tiempo de generación: 28-01-2026 a las 15:06:32
 -- Versión del servidor: 8.0.30
 -- Versión de PHP: 8.1.10
 
@@ -482,14 +482,6 @@ CREATE TABLE `legajo` (
   `deleted_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
---
--- Volcado de datos para la tabla `legajo`
---
-
-INSERT INTO `legajo` (`id`, `organismo_id`, `fase`, `nombre`, `apellido`, `dni`, `id_genero`, `fecha_ingreso`, `motivo_ingreso`, `id_referente_familiar`, `id_encargado`, `id_localidad`, `fecha_nacimiento`, `telefono`, `direccion`, `id_barrio`, `id_cud`, `id_problematica`, `id_sub`, `numero`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
-(76, 1, '2', 'enzo', 'brandan', '2224454', 1, '2026-01-26', 'asd', NULL, 3, 2, '2026-01-01', '03364367123', 'paraguay 1 384', NULL, NULL, 13, 56, '23156', '2026-01-26 19:41:32', NULL, NULL, '2026-01-26 19:41:32', NULL),
-(77, 1, '2', 'hernan', 'vilchez', '2225551', 1, '2026-01-27', 'asd', 42, 3, 5, '2026-01-01', '03364367123', 'paraguay 1 384', 1, NULL, 12, 55, '22222', '2026-01-27 20:52:20', NULL, NULL, '2026-01-28 00:46:01', NULL);
-
 -- --------------------------------------------------------
 
 --
@@ -520,14 +512,6 @@ CREATE TABLE `legajo_referente` (
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Volcado de datos para la tabla `legajo_referente`
---
-
-INSERT INTO `legajo_referente` (`id`, `legajo_id`, `referente_familiar_id`, `created_at`, `updated_at`) VALUES
-(1, 77, 45, '2026-01-28 18:02:02', '2026-01-28 18:02:02'),
-(2, 77, 51, '2026-01-28 18:02:50', '2026-01-28 18:02:50');
 
 -- --------------------------------------------------------
 

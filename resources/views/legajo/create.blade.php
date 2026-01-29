@@ -100,12 +100,7 @@
                 </div>
           <br>
           <br>
-          <div class="col-md-6 mb-3">
-                <button id="botoncud" type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#modalCUD">Agregar CUD</button>
-
-                </div>
-
-            </div>
+          
            
             </div>
  <!-- FIN DE PRIMERA SECCION -->
@@ -177,8 +172,7 @@
                                     <textarea  id="motivo"  name= "motivo_ingreso"class="form-control"></textarea>
                                 </div>
 
-<!-- Campo oculto para el ID del CUD -->
-<input type="hidden" id="id_cud" name="id_cud" value="{{ old('id_cud') }}">
+
 
 <!-- Campo oculto para el ID del Referente Familiar -->
 <input type="hidden" id="id_referente_familiar" name="id_referente_familiar" value="{{ old('id_referente_familiar') }}">
@@ -200,93 +194,7 @@
 <br>
 
 <!-- Modal para Agregar CUD -->
-<div class="modal fade" id="modalCUD" tabindex="-1" aria-labelledby="modalCUDLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Agregar CUD</h5> 
-                <button type="button" class="modalclose" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>            </div>
-            <div class="modal-body">
-            <form id="formCUD" action="{{ route('cud.store') }}" method="POST">
-            @csrf
 
-                    <div class="sectioncud">
-                        <h2 class="titulosectioncud">Información de CUD</h2>
-                    </div>
-                    <div class="bordecud">
-                        <br>
-                        <div class="col-md-12 mb-3">
-                            <label for="numero_cud" class="form-label">Número de CUD</label>
-                            <input type="text" class="form-control" id="numero_cud" name="numero_cud" required>
-                        </div>
-
-                        <div class="container">
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label for="vigencia">Fecha de vigencia</label>
-                                    <input type="date" class="form-control" name="vigencia" id="vigencia" required>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="vencimiento">Fecha de vencimiento</label>
-                                    <input type="date" class="form-control" id="vencimiento" name="vencimiento" required>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-12 mb-3">
-                            <label for="provincia_cud" class="form-label">Provincia</label>
-                            <select id="provincia_cud" class="form-control" name="provincia" required>
-                                <option value="">Seleccione su provincia</option>
-                                <option value="Buenos Aires">Buenos Aires</option>
-                                <option value="Catamarca">Catamarca</option>
-                                <option value="Chaco">Chaco</option>
-                                <option value="Chubut">Chubut</option>
-                                <option value="Córdoba">Córdoba</option>
-                                <option value="Corrientes">Corrientes</option>
-                                <option value="Entre Ríos">Entre Ríos</option>
-                                <option value="Formosa">Formosa</option>
-                                <option value="Jujuy">Jujuy</option>
-                                <option value="La Pampa">La Pampa</option>
-                                <option value="La Rioja">La Rioja</option>
-                                <option value="Mendoza">Mendoza</option>
-                                <option value="Misiones">Misiones</option>
-                                <option value="Neuquén">Neuquén</option>
-                                <option value="Río Negro">Río Negro</option>
-                                <option value="Salta">Salta</option>
-                                <option value="San Juan">San Juan</option>
-                                <option value="San Luis">San Luis</option>
-                                <option value="Santa Cruz">Santa Cruz</option>
-                                <option value="Santa Fe">Santa Fe</option>
-                                <option value="Santiago del Estero">Santiago del Estero</option>
-                                <option value="Tierra del Fuego">Tierra del Fuego</option>
-                                <option value="Tucumán">Tucumán</option>
-                            </select>
-                        </div>
-
-                        <div class="col-md-12 mb-3">
-                            <label for="observaciones" class="form-label">Observaciones</label>
-                            <textarea class="form-control" id="observaciones" name="observaciones" rows="3"></textarea>
-                        </div>
-                    </div>
-            
-                    <div class="modal-footer">
-                        <div class="container">
-                            <br>
-                            <div class="row">
-                                <!-- <div class="col-md-6 mb-3">
-                                    <button type="button" class="btn btn-secondary w-100" data-bs-dismiss="modal">Cancelar</button>
-                                </div> -->
-                                <div class="col-md-12 mb-3">
-                                    <button type="submit" class="btn btn-primary w-100" data-bs-dismiss="modal">Agregar</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
 <div class="js">
     <script>
 document.addEventListener('DOMContentLoaded', function () {

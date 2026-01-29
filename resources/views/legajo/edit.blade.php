@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+
 <div class="container mt-4">
     <div class="custom-header">
         <h2 id="titulolegajo">Editar legajo</h2>
@@ -116,74 +117,124 @@
                                value="{{ old('direccion', $legajo->direccion) }}" required>
                     </div>
 
-                    <!-- BLOQUE ACCIONES -->
-                    <div class="row mt-4">
-                        <div class="col-md-8">
-                            <div class="d-grid gap-3">
 
-                                <input type="hidden" name="id_cud" value="{{ $legajo->id_cud }}">
-                                @if ($legajo->cud)
-                                <div class="numeroCUD">
-                                    <p>Numero CUD: {{$legajo->cud->numero_cud}}</p>
-                                    <button type="button" class="btn btn-light w-100"
-                                            onclick="window.open('{{ route('cud.edit', $legajo->cud->id) }}','_blank')">
-                                        Editar CUD
+
+                    <!-- BLOQUE ACCIONES DE CUD Y REFERENTE FAMILIAR -->
+                
+                    <div class="col-md-6 mb-3">
+
+                        <button id="botoncud" type="button"
+                                class="btn btn-primary w-100 mb-2"
+                                data-bs-toggle="modal" data-bs-target="#modalCUD">
+                            Agregar CUD
+                        </button>
+
+                        <div class="accordion" id="accordionCUD">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingCUD">
+                                    <button class="accordion-button collapsed btn-soft"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#collapseCUD"
+                                            aria-expanded="false"
+                                            aria-controls="collapseCUD">
+                                        CUD del Legajo
                                     </button>
+
+                                </h2>
+
+                                <div id="collapseCUD"
+                                    class="accordion-collapse collapse"
+                                    aria-labelledby="headingCUD"
+                                    data-bs-parent="#accordionCUD">
+
+                                    <div class="accordion-body" style="background:#e6f7e9;">
+                                        @if ($legajo->cud)
+                                            <strong class="text-success">Número CUD:</strong>
+                                            {{ $legajo->cud->numero_cud }}
+
+                                            <div class="mt-2">
+                                                <a href="{{ route('cud.edit', $legajo->cud->id) }}"
+                                                target="_blank"
+                                                class="btn btn-sm btn-outline-primary">
+                                                    Editar CUD
+                                                </a>
+                                            </div>
+                                        @else
+                                            <div class="text-muted text-center mt-3">
+                                                No hay CUD cargado
+                                            </div>
+                                        @endif
+                                    </div>
+
                                 </div>
-                                    
-                                @else
-                                    <button class="btn btn-light w-100" disabled>CUD no asignado</button>
-                                @endif
-
-
-
-                               @if($legajo->referentesFamiliares->count())
-    <div class="alert alert-info">
-        <strong>Referentes familiares:</strong>
-        <ul class="mb-0">
-            @foreach($legajo->referentesFamiliares as $ref)
-                <li>
-                    {{ $ref->apellido }}, {{ $ref->nombre }}
-                    <a href="{{ route('ref.edit', $ref->id) }}"
-                       class="btn btn-sm btn-outline-primary ms-2">
-                        Editar
-                    </a>
-                </li>
-            @endforeach
-        </ul>
-    </div>
-@else
-    <div class="alert alert-warning">
-        Este legajo no tiene referentes familiares cargados.
-    </div>
-@endif
-                                
-                                <input type="hidden" name="id_referente_familiar"
-                                    value="{{ $legajo->id_referente_familiar }}">
-                                @if($legajo->referenteFamiliar)
-                                    <button type="button" class="btn btn-light w-100"
-                                            onclick="window.open('{{ route('ref.edit', $legajo->referenteFamiliar->id) }}','_blank')">
-                                        Editar referente familiar
-                                    </button>
-                                @else
-                                    <button id="botonreferente" type="button" class="btn btn-light w-100"
-                                        data-bs-toggle="modal" data-bs-target="#modalReferenteFamiliar">
-                                        {{ $legajo->referenteFamiliar ? 'Editar Referente Familiar' : 'Agregar Referente Familiar' }}
-                                    </button>
-                                @endif
-
                             </div>
                         </div>
-                        <div class="col-md-6 mb-3">
-                <button id="botoncud" type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#modalCUD">Agregar CUD</button>
 
-                </div>
-
-            </div>
-
-                        
                     </div>
 
+
+
+                    <!-- REFERENTES -->
+                    <div class="col-md-6 mb-3">
+
+                        <button id="botonreferente" type="button"
+                                class="btn btn-primary w-100 mb-2"
+                                data-bs-toggle="modal" data-bs-target="#modalReferenteFamiliar">
+                            Agregar Referente Familiar
+                        </button>
+
+                        <div class="accordion" id="accordionReferente">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingRef">
+                                    <button class="accordion-button collapsed btn-soft"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#collapseRef"
+                                            aria-expanded="false"
+                                            aria-controls="collapseRef">
+                                        Referentes del Legajo
+                                    </button>
+
+
+                                </h2>
+
+                                <div id="collapseRef"
+                                    class="accordion-collapse collapse"
+                                    aria-labelledby="headingRef"
+                                    data-bs-parent="#accordionReferente">
+
+                                    <div class="accordion-body" style="background:#e3f6fb;">
+                                        @if($legajo->referentesFamiliares->count())
+                                            <ul class="mt-2 ps-3">
+                                                @foreach($legajo->referentesFamiliares as $ref)
+                                                    <li class="mb-2">
+                                                        {{ $ref->apellido }}, {{ $ref->nombre }}
+                                                        <a href="{{ route('ref.edit', $ref->id) }}"
+                                                        class="btn btn-sm btn-outline-primary ms-2">
+                                                            Editar
+                                                        </a>
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        @else
+                                            <div class="text-muted text-center mt-3">
+                                                No hay referentes cargados
+                                            </div>
+                                        @endif
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+
+
+                        
                 </div>
             </div>
 
@@ -236,7 +287,7 @@
 
             </div>
 
-            <br>
+            
 
             <div class="section1">
                 <h2 class="titulosection1">Información de ingreso</h2>
@@ -677,6 +728,30 @@
     </div>
 </div>
 
+<style>
+    .btn-soft {
+    background: #f1f5ff;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 1.2rem;
+    color: #0d6efd;
+    border: 1px solid #d6e2ff;
+    box-shadow: none;
+}
+
+.btn-soft::after {
+    transform: scale(0.7);
+}
+
+.btn-soft:not(.collapsed) {
+    background: #e3ecff;
+}
+
+.btn-soft:focus {
+    box-shadow: none;
+}
+
+</style>
     <script>
 const formReferente = document.getElementById('formReferente');
 

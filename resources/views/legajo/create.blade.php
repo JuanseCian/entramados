@@ -2,48 +2,52 @@
 
 @section('content')
 
+
 <div class="container mt-4">
     <div class="custom-header">
         <h2 id="titulolegajo">Crear Legajo Personal del Menor</h2>
     </div>
+
     <div class="card p-4 transparent-card" id="contenedorlegajo">
 
-    <br>
-<!-- PRIMERA SECCION: DATOS PERSONALES -->
+    <!-- PRIMERA SECCION: DATOS PERSONALES -->
+    <div class="bloque-form">
 
         <div class="section1">
             <h2 class="titulosection1">Datos personales</h2>
         </div>   
+
         <div class="borde">
-        <br>
-    @if ($errors->any())
-            <div class="alert alert-danger">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-    <form action="{{ route('legajo.store') }}" method="POST" id="form-legajo" novalidate> 
-        @csrf
-        <div class="row g-3">
-        <div class="col-md-3 mb-3">
+            <br>
+
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form action="{{ route('legajo.store') }}" method="POST" id="form-legajo" novalidate> 
+            @csrf
+
+            <div class="row g-3">
+
+                <div class="col-md-3 mb-3">
                     <label for="numero" class="form-label">Número de legajo</label>
                     <input type="text" class="form-control" id="numero" name="numero" required>
-                    <div id="numero-error" class="text-danger"></div>
-        </div>
+                </div>
 
-    <br>
-    <br>
-                <div class="col-md-3 mb-3" >
+                <div class="col-md-3 mb-3">
                     <label for="nombre" class="form-label">Nombre</label>
                     <input type="text" class="form-control" id="nombre" name="nombre" required>
                 </div>
 
                 <div class="col-md-3 mb-3">
                     <label for="apellido" class="form-label">Apellido</label>
-                    <input type="text" class="form-control" id="apellido"  name="apellido" required>
+                    <input type="text" class="form-control" id="apellido" name="apellido" required>
                 </div>
 
                 <div class="col-md-3 mb-3">
@@ -66,132 +70,119 @@
                 </div>
 
                 <div class="col-md-6 mb-3">
-                    <label for="id_barrio">Barrio:</label>
+                    <label for="id_barrio">Barrio</label>
                     <select name="id_barrio" id="id_barrio" class="form-control">
                         <option value="">Seleccione un barrio</option>
-                        <!-- Los barrios se llenarán dinámicamente -->
                     </select>
                 </div>
 
-
                 <div class="col-md-3 mb-3">
-                <label for="fecha_nacimiento">Fecha de nacimiento</label>
-                <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento" required>
-
+                    <label for="fecha_nacimiento">Fecha de nacimiento</label>
+                    <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento" required>
                 </div>
 
                 <div class="col-md-3 mb-3">
-                    <label for="dni" class="form-label">DNI</label>
+                    <label for="dni">DNI</label>
                     <input type="number" class="form-control" id="dni" name="dni">
-                    <div id="dni-error" class="text-danger"></div>
                 </div>
 
                 <div class="col-md-3 mb-3">
-                  
-            <label for="telefono">Teléfono</label>
-            <input type="tel" class="form-control" id="telefono" name="telefono">
-
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" class="form-control" id="telefono" name="telefono">
                 </div>
 
                 <div class="col-md-3 mb-3">
                     <label for="direccion">Dirección</label>
                     <input type="text" class="form-control" id="direccion" name="direccion" required>
-
                 </div>
-          <br>
-          <br>
-          
-           
-            </div>
- <!-- FIN DE PRIMERA SECCION -->
 
-<!-- COMIENZO DE SEGUNDA SECCION: INFORMACION DE INGRESO -->
-<br>
-<div class="section1">
-          <h2 class="titulosection1">Información de ingreso</h2>
-       </div>   
+            </div>
+        </div>
+    </div>
+
+    <!-- SEGUNDA SECCION: INFORMACIÓN DE INGRESO -->
+    <div class="bloque-form">
+
+        <div class="section1">
+            <h2 class="titulosection1">Información de ingreso</h2>
+        </div>   
+
         <div class="borde">
             <br>
             <div class="container">
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-                                    <label for="fecha" class="form-label">Fecha de ingreso del menor</label>
-                                    <input type="date" class="form-control" id="fecha" name="fecha_ingreso" required>
-                                    </div>
 
-                                    <div class="col-md-6 mb-3">
-                                    <label for="id_encargado">Encargado del caso</label>
-                                    <select name="id_encargado" id="id_encargado" class="form-control" required>
-                                        <option value="">Selecciona un encargado</option>
-                                        @foreach ($encargados as $encargado)
-                                            <option value="{{ $encargado->id }}">{{ $encargado->nombre }} {{ $encargado->apellido }}</option>
-                                        @endforeach
-                                    </select>
-                        
-                                    </div>
-                                </div>
-                            <br>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="fecha">Fecha de ingreso del menor</label>
+                        <input type="date" class="form-control" id="fecha" name="fecha_ingreso" required>
+                    </div>
 
-                            
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label for="organismo_id">Organismo</label>
-                                    <select name="organismo_id" id="organismo_id" class="form-control">
-                                        <option value="">Seleccione un organismo</option>
-                                        @foreach ($organismos as $organismo)
-                                            <option value="{{ $organismo->id }}">{{ $organismo->descripcion }}</option>
-                                        @endforeach
-                                    </select>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_encargado">Encargado del caso</label>
+                        <select name="id_encargado" id="id_encargado" class="form-control" required>
+                            <option value="">Selecciona un encargado</option>
+                            @foreach ($encargados as $encargado)
+                                <option value="{{ $encargado->id }}">{{ $encargado->nombre }} {{ $encargado->apellido }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
 
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="fase">Fase</label>
-                                    <input type="text" name="fase" id="fase" class="form-control" placeholder="Ingrese la fase">
-                                </div>
-                                <div class="col-md-6 mb-6">
-                                    <label for="id_problematica">Problemática</label>
-                                    <select name="id_problematica" id="id_problematica" class="form-control" required>
-                                        <option value="">Selecciona una problemática</option>
-                                        @foreach ($problemas as $problema)
-                                            <option value="{{ $problema->id }}">{{ $problema->nombre }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="sub">Sub Problematica</label>
-                                    <select name="id_sub" id="id_sub" class="form-control">
-                                            <option value="">Selecciona una sub problemática (opcional)</option>
-                                            @foreach ($subProblematicas as $subProblematica)
-                                            <option value="{{ $subProblematica->id }}">{{ $subProblematica->nombre }}</option>
-                                            @endforeach
-                                    </select>
-                                </div>
-                                <div class="col-md-12 mb-3">
-                                    <br>
-                                    <label for="motivo" class="form-label">Motivo del ingreso</label>
-                                    <textarea  id="motivo"  name= "motivo_ingreso"class="form-control"></textarea>
-                                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="organismo_id">Organismo</label>
+                        <select name="organismo_id" id="organismo_id" class="form-control">
+                            <option value="">Seleccione un organismo</option>
+                            @foreach ($organismos as $organismo)
+                                <option value="{{ $organismo->id }}">{{ $organismo->descripcion }}</option>
+                            @endforeach
+                        </select>
+                    </div>
 
+                    <div class="col-md-6 mb-3">
+                        <label for="fase">Fase</label>
+                        <input type="text" name="fase" id="fase" class="form-control">
+                    </div>
 
+                    <div class="col-md-6 mb-3">
+                        <label for="id_problematica">Problemática</label>
+                        <select name="id_problematica" id="id_problematica" class="form-control" required>
+                            <option value="">Selecciona una problemática</option>
+                            @foreach ($problemas as $problema)
+                                <option value="{{ $problema->id }}">{{ $problema->nombre }}</option>
+                            @endforeach
+                        </select>
+                    </div>
 
-<!-- Campo oculto para el ID del Referente Familiar -->
-<input type="hidden" id="id_referente_familiar" name="id_referente_familiar" value="{{ old('id_referente_familiar') }}">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_sub">Sub Problemática</label>
+                        <select name="id_sub" id="id_sub" class="form-control">
+                            <option value="">Selecciona una sub problemática</option>
+                            @foreach ($subProblematicas as $sub)
+                                <option value="{{ $sub->id }}">{{ $sub->nombre }}</option>
+                            @endforeach
+                        </select>
+                    </div>
 
-</div>
+                    <div class="col-md-12 mb-3">
+                        <label for="motivo">Motivo del ingreso</label>
+                        <textarea id="motivo" name="motivo_ingreso" class="form-control"></textarea>
+                    </div>
+                </div>
 
-</div>
+                <input type="hidden" id="id_referente_familiar" name="id_referente_familiar">
+            </div>
+        </div>
+    </div>
 
-</div>
-<button type="submit" id="botonlegajo" class="btn btn-primary">Crear legajo</button>
+    <button type="submit" id="botonlegajo" class="btn btn-primary">Crear legajo</button>
 
-<!-- FIN DE SEGUNDA SECCION -->
-
-        </form>
+    </form>
 
 </div>
 </div>
-<br>
-<br>
+
+
 
 <!-- Modal para Agregar CUD -->
 

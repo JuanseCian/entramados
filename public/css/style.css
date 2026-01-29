@@ -286,11 +286,11 @@ a.sidebar-link:hover {
 }
 
 .logo-logotipo {
-    width: 153px;
-    height: 20px;
+    width: 180px;
+    height: 100px;
     position: absolute; /* Asegúrate de que el icono esté posicionado absolutamente dentro de su contenedor */
     left: 72px; /* Ajusta este valor para mover el icono más hacia la izquierda */
-    top: 30px;
+    top: -5px;
   
 }
 

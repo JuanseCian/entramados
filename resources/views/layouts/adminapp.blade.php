@@ -48,11 +48,11 @@
         <aside id="sidebar" >
             <div class="d-flex">
                 <button class="toggle-btn" type="button">
-<!--  <i class="lni lni-grid-alt"></i>  --> 
+                        <!--  <i class="lni lni-grid-alt"></i>  --> 
                         <img src="{{ asset('assets/img/entramados_logo.png') }}" alt="Logo" class="logo-icon">
                 </button>
                 <div class="sidebar-logo">
-                <img src="{{ asset('assets/img/logotipo.svg') }}" alt="Logo" class="logo-logotipo">
+                <img src="{{ asset('assets/img/entramados_horizontal1.png') }}" alt="Logo" class="logo-logotipo">
                 <!--    <a href="#">Entramados</a> -->
                 </div>
             </div>

@@ -5,6 +5,8 @@ use App\Http\Controllers\EstadisticaController;
 Route::get('/estadisticas', [EstadisticaController::class, 'index'])
     ->name('estadistica.index');
 
+
+
 //Ruta para estadisticas de legajos
 Route::get('/estadisticas/legajos', [EstadisticaController::class, 'legajos'])
     ->name('estadistica.legajos');
@@ -12,6 +14,9 @@ Route::get('/estadisticas/legajos', [EstadisticaController::class, 'legajos'])
 //Descargar estadisticas de legajos
 Route::get('/estadistica/legajos/export', [EstadisticaController::class, 'exportLegajos'])
     ->name('estadistica.legajos.export');
+
+Route::get('estadisticas/legajos/export', [EstadisticaController::class, 'exportLegajos'])
+    ->name('estadistica.exportLegajos');
 
 //ruta poara estadisticas de intervenciones
 Route::get('/estadisticas/intervenciones', [EstadisticaController::class, 'intervenciones'])
@@ -21,6 +26,3 @@ Route::get('/estadisticas/intervenciones', [EstadisticaController::class, 'inter
 Route::get('/estadistica/intervenciones/export', [EstadisticaController::class, 'exportIntervenciones'])
     ->name('estadistica.intervenciones.export');
 
-    
-Route::post('/estadisticas/legajos/export', [EstadisticaController::class, 'exportLegajos'])
-    ->name('estadistica.exportLegajos');

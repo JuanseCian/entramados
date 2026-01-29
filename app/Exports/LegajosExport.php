@@ -21,6 +21,19 @@ class LegajosExport implements FromCollection, WithHeadings
 
     public function headings(): array
     {
-        return ['ID', 'Barrio', 'Problemática', 'Sub-problemática', 'Fecha'];
+        return [
+            'ID',
+            'Nombre',
+            'Apellido',
+            'DNI',
+            'Fecha de creación',
+            'Zona',
+            'Barrio',
+            'Género',
+            'Causa Penal',
+            'Problemática',
+            'Sub-problemática',
+        ];
     }
+
 }

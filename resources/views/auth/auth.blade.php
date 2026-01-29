@@ -173,24 +173,24 @@
 </section>
 <!-- footer -->
 <footer class="bg-dark text-white py-3">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-md-3 text-center text-md-start">
-      <a href="https://www.sannicolasciudad.gob.ar/" target="_blank">
-      <img src="./assets/img/escudo-6bf53e62ccbff61affd77071b53a840f39442aaa4d88138b7128bc4cb3d29389.png" alt="Logo Footer" width="150" class="footer-logo">
-      </a>
-      </div>
-      <div class="col-md-9 text-center text-md-end">
-        <p class="mb-0">
-          <i class="fas fa-map-marker-alt"></i> Alte. Brown & José Luis Lazarte<br>
-          San Nicolás de Los Arroyos, Provincia de Buenos Aires<br>
-          <a href="mailto:prodenya.sn@gmail.com" class="text-white text-decoration-none">
-            <i class="fas fa-envelope"></i> prodenya.sn@gmail.com
-          </a>
-        </p>
-      </div>
+    <div class="container">
+        <div class="row align-items-center">
+        <div class="col-md-3 text-center text-md-start">
+        <a href="https://www.sannicolasciudad.gob.ar/" target="_blank">
+        <img src="./assets/img/escudo-6bf53e62ccbff61affd77071b53a840f39442aaa4d88138b7128bc4cb3d29389.png" alt="Logo Footer" width="150" class="footer-logo">
+        </a>
+        </div>
+        <div class="col-md-9 text-center text-md-end">
+            <p class="mb-0">
+            <i class="fas fa-map-marker-alt"></i> Colon N° 000<br>
+            San Nicolás de Los Arroyos, Provincia de Buenos Aires<br>
+            <a href="mailto:entramados.sannicolas@gmail.com" class="text-white text-decoration-none">
+                <i class="fas fa-envelope"></i> entramados.sannicolas@gmail.com
+            </a>
+            </p>
+        </div>
+        </div>
     </div>
-  </div>
 </footer>
 
 

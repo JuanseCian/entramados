@@ -7,9 +7,14 @@
     <div class="header-section mb-4">
         <h3 class="mb-3">📊 Estadísticas de Legajos</h3>
 
-        <div class="alert alert-info mb-3">
-            <strong>Legajos completos cargados:</strong> {{ $legajosCompletos }}
+        <div class="alert alert-info mb-2">
+            <strong>Total de Legajos creados:</strong> {{ $totalLegajos }}
         </div>
+
+        <div class="alert alert-secondary mb-3">
+            <strong>Total de Causas Penales asociadas:</strong> {{ $totalCausasPenales }}
+        </div>
+
 
         {{-- BOTONES Y FILTROS --}}
         <div>
@@ -131,6 +136,29 @@
                         <tr>
                             <td>{{ $g->genero }}</td>
                             <td class="text-center fw-bold">{{ $g->total }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {{--DETALLE POR RANGO DE EDAD --}}
+    <div class="card mt-4">
+        <div class="card-header">🎂 Casos por Rango de Edad</div>
+        <div class="card-body">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Rango de Edad</th>
+                        <th class="text-center">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($statsPorEdad as $e)
+                        <tr>
+                            <td>{{ $e->rango_edad }}</td>
+                            <td class="text-center fw-bold">{{ $e->total }}</td>
                         </tr>
                     @endforeach
                 </tbody>

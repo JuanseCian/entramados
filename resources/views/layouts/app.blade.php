@@ -302,7 +302,7 @@
                         <div class="col-12 mb-2">
                             <div class="info-card d-flex justify-content-between align-items-center">
                                 <span class="text-label">Propósito</span>
-                                <span class="text-value">Gestión de Legajos</span>
+                                <span class="text-value">Gestión Integral</span>
                             </div>
                         </div>
                     </div>
@@ -333,12 +333,12 @@
                     <div class="info-card project-card mb-4">
                         <div class="project-text">
                             <p class="project-text mb-0">
-                            Este Sistema fue desarrollado para la <strong>Municipalidad de San Nicolás</strong>. Su funcionamiento principal esta destinado para la Secretaría de Desarrollo Humano a cargo de la Sec. María Rosa Mendez. Para el <strong>Programa Entramados</strong> bajo la coordinacion del Psi. José Pablo Correa.
+                            Este Sistema fue desarrollado para la <strong>Municipalidad de San Nicolás</strong>. Su funcionamiento principal esta destinado para la <strong>Secretaría de Desarrollo Humano</strong> a cargo de la Sec. María Rosa Mendez. Para el <strong>Programa Entramados</strong> bajo la coordinacion del Psi. José Pablo Correa.
                         </p>
                         <br>
                         <p class="project-text mb-0">
                             Su Objetivo principal es facilitar al equipo técnico del programa, información acerca de jóvenes hasta 21 años de edad, quienes poseen responsabilidades penales.
-                            Además de organizar el trabajo para el equipo técnico con la creacion sencilla de legajos, intervenciones, IPP y proporcionando un sistema de estadísticas y descarga de gráficos.
+                            Además de organizar el trabajo para el equipo técnico con la creacion sencilla de legajos, intervenciones e IPP. Proporcionando un sistema de estadísticas y descarga de gráficos.
                         </p>
                         </div>
                     </div>  

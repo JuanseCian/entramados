@@ -83,13 +83,13 @@ class EstadisticaController extends Controller
             ->orderBy('zona_barrio.nombre')
             ->get();
 
-        // 🏘️ Por barrio
+        //Por barrio
         $statsPorBarrio = (clone $query)
             ->select('barrio.nombre as barrio', DB::raw('COUNT(DISTINCT legajo.id) as total'))
             ->groupBy('barrio.nombre')
             ->get();
 
-        // 👤 Por género
+        //Por género
         $statsPorGenero = (clone $query)
             ->select(
                 'genero.descripcion as genero',
@@ -97,6 +97,30 @@ class EstadisticaController extends Controller
             )
             ->groupBy('genero.descripcion')
             ->get();
+        
+        //Por rango de edad (calculado desde fecha_nacimiento)
+        $statsPorEdad = (clone $query)
+            ->select(
+                DB::raw("
+                    CASE
+                        WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) BETWEEN 14 AND 15 THEN '14-15'
+                        WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) BETWEEN 16 AND 17 THEN '16-17'
+                        WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) >= 18 THEN '18+'
+                        ELSE 'Sin dato'
+                    END as rango_edad
+                "),
+                DB::raw('COUNT(DISTINCT legajo.id) as total')
+            )
+            ->groupBy('rango_edad')
+            ->get();
+
+        $totalLegajos = (clone $query)
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        $totalCausasPenales = (clone $query)
+            ->select(DB::raw('COUNT(legajo_causa_penal.causa_penal_id) as total'))
+            ->value('total');
 
         $legajosCompletos = (clone $query)
             ->whereNotNull('legajo.id_problematica')
@@ -108,7 +132,10 @@ class EstadisticaController extends Controller
             'legajosCompletos',
             'statsPorZona',
             'statsPorBarrio',
+            'totalLegajos',
+            'totalCausasPenales',
             'statsPorGenero',
+            'statsPorEdad',
             'problematicas',
             'subProblematicas',
             'barrios',

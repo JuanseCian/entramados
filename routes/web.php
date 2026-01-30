@@ -97,6 +97,8 @@ Route::get(
 )->name('legajo.descargar.zip');
 Route::get('/legajo/{legajo}/actas', [PdfController::class, 'listarPorLegajo'])
     ->name('actas.listar');
+Route::get('/imagen/descargar', [PdfController::class, 'descargarImagen'])
+    ->name('imagen.descargar');
 
 Route::get('/actas/{acta}/descargar', [PdfController::class, 'descargarActa'])
     ->name('actas.descargar');

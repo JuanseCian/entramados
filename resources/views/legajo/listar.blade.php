@@ -8,14 +8,14 @@
             <div class="d-flex align-items-center justify-content-between">
                 <div>
                     <h4 class="mb-0 fw-semibold text-dark">
-                        Actas del legajo Nº {{ $legajo->numero }}
+                        Archivos del legajo Nº {{ $legajo->numero }}
                     </h4>
                     <small class="text-muted">
-                        Seleccione el acta que desea descargar
+                        Seleccione el archivo que desea descargar
                     </small>
                 </div>
                 <span class="badge bg-primary text-white px-3 py-2 rounded-pill">
-                    {{ $actas->count() }} archivos
+                    {{ $actas->count() + $imagenes->count() }} archivos
                 </span>
             </div>
         </div>
@@ -31,6 +31,8 @@
                         </tr>
                     </thead>
                     <tbody>
+
+                        {{-- ACTAS PDF --}}
                         @foreach($actas as $acta)
                             <tr class="border-bottom">
                                 <td class="ps-4">
@@ -56,15 +58,53 @@
                                         Descargar
                                     </a>
                                 </td>
-                               
                             </tr>
                         @endforeach
-                        <td>
-                            <a href="{{ route('legajo.descargar.zip', $legajo->id) }}"
-   class="btn btn-primary">
-    Descargar todas las actas (ZIP)
-</a>
-                        </td>
+
+                        {{-- IMÁGENES --}}
+                        @foreach($imagenes as $img)
+                            <tr class="border-bottom">
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="{{ asset($img) }}"
+                                             style="width:40px;height:40px;object-fit:cover"
+                                             class="rounded-3 border">
+
+                                        <div>
+                                            <div class="fw-semibold text-dark">
+                                                {{ basename($img) }}
+                                            </div>
+                                            <small class="text-muted">
+                                                Imagen
+                                            </small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <a href="{{ asset($img) }}" target="_blank"
+                                       class="btn btn-outline-secondary btn-sm rounded-pill px-3 me-2">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+
+                                    <a href="{{ route('imagen.descargar', ['ruta' => $img]) }}"
+                                       class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                                        <i class="bi bi-download"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        @endforeach
+
+                        {{-- ZIP --}}
+                        <tr>
+                            <td colspan="2" class="text-center py-4">
+                                <a href="{{ route('legajo.descargar.zip', $legajo->id) }}"
+                                   class="btn btn-primary rounded-pill px-5">
+                                    <i class="bi bi-file-zip me-2"></i>
+                                    Descargar todos los archivos (ZIP)
+                                </a>
+                            </td>
+                        </tr>
+
                     </tbody>
                 </table>
             </div>

@@ -7,7 +7,6 @@
 
 
 
-
 <div class="container mt-4">
 <div class="custom-header">
     <h2 id="titulolegajo">Editar Referente Familiar</h2>
@@ -105,11 +104,20 @@
             </select>
         </div>
     </div>
+    
+    <button type="submit" class="btn btn-primary w-100 mb-3">
+        Actualizar
+    </button>
+    
+    <a href="{{ route('legajo.edit', $legajoId) }}" class="btn btn-secondary w-100 mb-3">
+        Cancelar
+    </a>
+</form>
         
         
 </div>
-<button type="submit" style="margin-bottom: 15px;"id="botonlegajo" class="btn btn-primary">Actualizar</button>
-<a href="" class="btn btn-secondary" onclick="cerrarPestana()">Cerrar</a>
+
+
             </div>
 
  

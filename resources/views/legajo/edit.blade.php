@@ -9,6 +9,7 @@
 
     <div class="card p-4 transparent-card" id="contenedorlegajo">
 
+        
         @if(session('success'))
             <div class="alert alert-success">
                 {{ session('success') }}
@@ -461,7 +462,7 @@
                                     <button type="button" class="btn btn-secondary w-100" data-bs-dismiss="modal">Cancelar</button>
                                 </div> -->
                                 <div class="col-md-12 mb-3">
-                                    <button type="submit" class="btn btn-primary w-100" data-bs-dismiss="modal">Agregar</button>
+                                    <button type="submit" class="btn btn-primary w-100">Agregar</button>
                                 </div>
                             </div>
                         </div>
@@ -752,7 +753,51 @@
 }
 
 </style>
-    <script>
+
+<script>
+const formCud = document.getElementById('formCUD');
+
+formCud.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    fetch(this.action, {
+        method: 'POST',
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+            'Accept': 'application/json'
+        },
+        body: formData
+    })
+    .then(res => {
+        if (!res.ok) throw new Error();
+        return res.json();
+    })
+    .then(data => {
+        Swal.fire({
+            title: "CUD cargado",
+            text: "El CUD se agregó correctamente al legajo",
+            icon: "success",
+            confirmButtonColor: "#67A2F9"
+        }).then(() => {
+            location.reload(); // 🔄 recarga para que se vea en el accordion
+        });
+    })
+    .catch(() => {
+        Swal.fire({
+            title: "Error CUD",
+            text: "Ocurrió un error al cargar el CUD",
+            icon: "error",
+            confirmButtonColor: "#67A2F9"
+        });
+    });
+});
+</script>
+    
+
+<script>
+
 const formReferente = document.getElementById('formReferente');
 
 formReferente.addEventListener('submit', function(e) {

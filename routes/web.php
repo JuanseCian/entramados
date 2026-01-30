@@ -136,7 +136,9 @@ Route::get('/cud/{id}/edit', [CudController::class, 'edit'])->name('cud.edit');
 use App\Http\Controllers\EditRefController;
 
 Route::get('/referente_familiar/{id}/edit', [EditRefController::class, 'edit'])->name('ref.edit');
+Route::get('/legajo/{id}/edit', [LegajoController::class, 'edit'])->name('legajo.edit');
 Route::get('/ref/{id}/edit', [EditRefController::class, 'edit'])->name('ref.edit');
+
 Route::put('/ref/{id}', [EditRefController::class, 'update'])->name('ref.update');
 Route::get('/referente_familiar', [EditRefController::class, 'index'])->name('ref.index');
 //rutas para barrios 

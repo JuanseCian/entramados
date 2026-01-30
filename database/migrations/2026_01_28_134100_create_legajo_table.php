@@ -35,7 +35,7 @@ return new class extends Migration
             $table->unsignedBigInteger('id_problematica');
             $table->unsignedBigInteger('id_sub')->nullable();
 
-            $table->string('numero', 255)->nullable();
+            $table->string('numero', 255)->nullable()->unique();
 
             $table->timestamp('created_at')->nullable()->useCurrent();
             $table->unsignedBigInteger('updated_by')->nullable();

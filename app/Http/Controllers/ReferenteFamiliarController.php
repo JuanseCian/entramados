@@ -13,14 +13,14 @@ use Illuminate\Http\Request;
 class ReferenteFamiliarController extends Controller
 {
 
-public function create()
-{
-    $provincias = Provincia::all();
-    $localidades = Localidad::all();
-    $legajo_id = $request->legajo_id;
+    public function create()
+    {
+        $provincias = Provincia::all();
+        $localidades = Localidad::all();
+        $legajo_id = $request->legajo_id;
 
-    return view('referente_familiar.create', compact('provincias', 'localidades', 'legajo_id'));
-}
+        return view('referente_familiar.create', compact('provincias', 'localidades', 'legajo_id'));
+    }
 
     public function store(Request $request)
     {

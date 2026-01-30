@@ -6,6 +6,8 @@ use App\Models\ReferenteFamiliar;
 use App\Models\Provincia;
 use App\Models\Localidad;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
 
 class EditRefController extends Controller
 {
@@ -16,36 +18,46 @@ public function index()
     return view('referente_familiar.index', compact('referentes'));
 }
 
-public function edit($id)
-{
-    $referente = ReferenteFamiliar::findOrFail($id);
-    $provincias = Provincia::all();
-    $localidades = Localidad::where('id_provincia', $referente->localidad->id_provincia ?? 0)->get();
+    public function edit($id)
+    {
+        $referente = ReferenteFamiliar::findOrFail($id);
+        $provincias = Provincia::all();
+        $localidades = Localidad::where('id_provincia', $referente->localidad->id_provincia ?? 0)->get();
 
-    return view('ref.edit', compact('referente', 'provincias', 'localidades'));
-}
+        $legajoId = DB::table('legajo_referente')
+            ->where('referente_familiar_id', $referente->id)
+            ->value('legajo_id');
 
-public function update(Request $request, $id)
-{
-    $referente = ReferenteFamiliar::findOrFail($id);
+        return view('ref.edit', compact('referente', 'provincias', 'localidades', 'legajoId'));
+    }
 
-    $request->validate([
-        'nombre' => 'required|string|max:20',
-        'apellido' => 'required|string|max:20',
-        'telefono' => 'required|integer',
-        'dni' => 'required|integer',
-        'edad' => 'nullable|integer',
-        'estado_civil' => 'nullable|string|max:20',
-        'representante' => 'required|boolean',
-        'direccion' => 'required|string|max:50',
-        'relacion' => 'nullable|string|max:20',
-        'id_localidad' => 'required|integer',
-    ]);
+    public function update(Request $request, $id)
+    {
+        $referente = ReferenteFamiliar::findOrFail($id);
 
-    $referente->update($request->all());
+        $request->validate([
+            'nombre' => 'required|string|max:20',
+            'apellido' => 'required|string|max:20',
+            'telefono' => 'required|integer',
+            'dni' => 'required|integer',
+            'edad' => 'nullable|integer',
+            'estado_civil' => 'nullable|string|max:20',
+            'representante' => 'required|boolean',
+            'direccion' => 'required|string|max:50',
+            'relacion' => 'nullable|string|max:20',
+            'id_localidad' => 'required|integer',
+        ]);
 
-    return redirect()->route('ref.edit', $referente->id)->with('success', 'Referente Familiar actualizado con éxito');
-}
+        $referente->update($request->all());
+
+        $legajoId = DB::table('legajo_referente')
+            ->where('referente_familiar_id', $referente->id)
+            ->value('legajo_id');
+
+        return redirect()
+            ->route('legajo.edit', ['id' => $legajoId])
+            ->with('success', 'Referente Familiar actualizado con éxito');
+    }
 
 
 

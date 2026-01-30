@@ -86,6 +86,11 @@ class LegajoController extends Controller
 
     public function store(Request $request)
     {
+        $numeroNormalizado = strtoupper(ltrim($request->numero, '0'));
+
+        $request->merge([
+            'numero' => $numeroNormalizado,
+        ]);
         $data = $request->validate([
             'numero' => 'required|string|max:50',
             'nombre' => 'required|string|max:30',
@@ -169,38 +174,44 @@ class LegajoController extends Controller
     }
 
     public function edit($id)
-{
-    $legajo = Legajo::with([
-        'referentesFamiliares',
-        'intervenciones',
-        'causasPenales'
-    ])->findOrFail($id);
+    {
+        $legajo = Legajo::with([
+            'referentesFamiliares',
+            'intervenciones',
+            'causasPenales'
+        ])->findOrFail($id);
 
-    $barrios = Barrio::where('id_localidad', $legajo->id_localidad)->get();
-    $localidades = Localidad::all();
-    $cuds = Cud::all();
-    $encargados = Encargado::all();
-    $problematicas = Problematica::all();
-    $subProblematicas = SubProblematica::all();
-    $generos = Genero::all();
-    $organismos = Organismo::all();
+        $barrios = Barrio::where('id_localidad', $legajo->id_localidad)->get();
+        $localidades = Localidad::all();
+        $cuds = Cud::all();
+        $encargados = Encargado::all();
+        $problematicas = Problematica::all();
+        $subProblematicas = SubProblematica::all();
+        $generos = Genero::all();
+        $organismos = Organismo::all();
 
-    return view('legajo.edit', compact(
-        'legajo',
-        'localidades',
-        'barrios',
-        'cuds',
-        'encargados',
-        'problematicas',
-        'subProblematicas',
-        'generos',
-        'organismos'
-    ));
-}
+        return view('legajo.edit', compact(
+            'legajo',
+            'localidades',
+            'barrios',
+            'cuds',
+            'encargados',
+            'problematicas',
+            'subProblematicas',
+            'generos',
+            'organismos'
+        ));
+    }
 
     public function update(Request $request, $id)
     {
         $legajo = Legajo::findOrFail($id);
+
+        $numeroNormalizado = strtoupper(ltrim($request->numero, '0'));
+
+        $request->merge([
+            'numero' => $numeroNormalizado,
+        ]);
 
         $request->validate([
             'numero' => 'required|string|max:50',

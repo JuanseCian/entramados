@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost:3306
--- Tiempo de generación: 28-01-2026 a las 15:06:32
+-- Tiempo de generación: 30-01-2026 a las 22:16:06
 -- Versión del servidor: 8.0.30
 -- Versión de PHP: 8.1.10
 
@@ -38,34 +38,6 @@ CREATE TABLE `actas` (
   `updated_at` timestamp NULL DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Volcado de datos para la tabla `actas`
---
-
-INSERT INTO `actas` (`id`, `nombre`, `id_legajo`, `ruta`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
-(1, 'cv.pdf', 53, 'pdfs/1767928692_cv.pdf', '2026-01-09 06:18:12', 1, NULL, '2026-01-09 06:18:12', NULL),
-(2, 'CV.pdf', 53, 'archivos/1767980127_69613c5ff40e5.pdf', '2026-01-09 20:35:28', NULL, NULL, '2026-01-09 20:35:28', NULL),
-(3, 'Curriculum Vitae.pdf', 53, 'archivos/1767995163_6961771b22804.pdf', '2026-01-10 00:46:03', NULL, NULL, '2026-01-10 00:46:03', NULL),
-(4, 'ESTADÍSTICAS 2025.pdf', 58, 'archivos/1767999496_696188082e5aa.pdf', '2026-01-10 01:58:16', NULL, NULL, '2026-01-10 01:58:16', NULL),
-(5, 'ESTADÍSTICAS 2025.pdf', 58, 'archivos/1767999496_696188082f0aa.pdf', '2026-01-10 01:58:16', NULL, NULL, '2026-01-10 01:58:16', NULL),
-(6, 'Curriculum Vitae.pdf', 56, 'archivos/1768067613_6962921d715a9.pdf', '2026-01-10 20:53:33', NULL, NULL, '2026-01-10 20:53:33', NULL),
-(7, 'intervencion_28.docx', 58, 'archivos/intervencion_28.docx', '2026-01-13 20:48:01', NULL, NULL, '2026-01-13 20:48:01', NULL),
-(8, 'intervencion_29.docx', 60, 'archivos/legajo_60/intervencion_29.docx', '2026-01-16 01:50:09', NULL, NULL, '2026-01-16 01:50:09', NULL),
-(9, 'legajo_64.docx', 64, 'archivos/legajo_64/legajo_64.docx', '2026-01-17 20:19:29', NULL, NULL, '2026-01-17 20:19:29', NULL),
-(10, 'legajo_66.docx', 66, 'archivos/legajo_66/legajo_66.docx', '2026-01-20 01:36:28', NULL, NULL, '2026-01-20 01:36:28', NULL),
-(11, 'intervencion_30.docx', 66, 'archivos/legajo_66/intervencion_30.docx', '2026-01-22 21:27:56', NULL, NULL, '2026-01-22 21:27:56', NULL),
-(12, 'legajo_67.docx', 67, 'archivos/legajo_67/legajo_67.docx', '2026-01-22 21:46:43', NULL, NULL, '2026-01-22 21:46:43', NULL),
-(13, 'legajo_68.docx', 68, 'archivos/legajo_68/legajo_68.docx', '2026-01-22 21:53:31', NULL, NULL, '2026-01-22 21:53:31', NULL),
-(14, 'legajo_69.docx', 69, 'archivos/legajo_69/legajo_69.docx', '2026-01-22 21:56:31', NULL, NULL, '2026-01-22 21:56:31', NULL),
-(15, 'legajo_70.docx', 70, 'archivos/legajo_70/legajo_70.docx', '2026-01-24 00:48:41', NULL, NULL, '2026-01-24 00:48:41', NULL),
-(16, 'legajo_71.docx', 71, 'archivos/legajo_71/legajo_71.docx', '2026-01-24 02:14:10', NULL, NULL, '2026-01-24 02:14:10', NULL),
-(17, 'legajo_72.docx', 72, 'archivos/legajo_72/legajo_72.docx', '2026-01-24 02:16:17', NULL, NULL, '2026-01-24 02:16:17', NULL),
-(18, 'legajo_73.docx', 73, 'archivos/legajo_73/legajo_73.docx', '2026-01-24 02:19:55', NULL, NULL, '2026-01-24 02:19:55', NULL),
-(19, 'legajo_74.docx', 74, 'archivos/legajo_74/legajo_74.docx', '2026-01-24 02:26:03', NULL, NULL, '2026-01-24 02:26:03', NULL),
-(20, 'legajo_75.docx', 75, 'archivos/legajo_75/legajo_75.docx', '2026-01-24 02:39:04', NULL, NULL, '2026-01-24 02:39:04', NULL),
-(21, 'legajo_76.docx', 76, 'archivos/legajo_76/legajo_76.docx', '2026-01-26 19:41:36', NULL, NULL, '2026-01-26 19:41:36', NULL),
-(22, 'legajo_77.docx', 77, 'archivos/legajo_77/legajo_77.docx', '2026-01-27 20:52:23', NULL, NULL, '2026-01-27 20:52:23', NULL);
 
 -- --------------------------------------------------------
 
@@ -278,28 +250,12 @@ CREATE TABLE `cud` (
 --
 
 INSERT INTO `cud` (`id`, `numero_cud`, `provincia`, `observaciones`, `vigencia`, `vencimiento`, `created_at`, `updated_by`, `deleted_by`, `updated_at`, `deleted_at`) VALUES
-(52, '1', 'Buenos Aires', 'no', '2024-04-13', '2025-05-17', '2024-10-24 02:16:26', NULL, NULL, NULL, NULL),
-(53, '2', 'Catamarca', 'no', '2024-04-13', '2025-05-17', '2024-10-24 02:16:26', NULL, NULL, NULL, NULL),
-(54, '3', 'Chaco', 'no', '2024-04-13', '2025-05-17', '2024-10-24 02:16:26', NULL, NULL, NULL, NULL),
-(55, '4', 'Chubut', 'sin', '2024-05-06', '2025-10-12', '2024-10-24 02:16:26', NULL, NULL, NULL, NULL),
-(56, '5', 'Córdoba', 'sin', '2024-04-12', '2025-10-25', '2024-10-24 02:16:26', NULL, NULL, NULL, NULL),
-(57, '6', 'Corrientes', 'sin', '2024-05-04', '2025-03-12', '2024-10-24 02:16:26', NULL, NULL, NULL, NULL),
-(58, '7', 'Entre Ríos', 'sin', '2024-03-12', '2025-02-12', '2024-10-24 02:16:26', NULL, NULL, NULL, NULL),
-(59, '8', 'Formosa', 'sin', '2024-03-12', '2025-07-16', '2024-10-24 02:16:26', NULL, NULL, NULL, NULL),
-(60, '9', 'Jujuy', 'sin', '2024-01-13', '2025-04-04', '2024-10-24 02:16:26', NULL, NULL, NULL, NULL),
-(61, '10', 'La Pampa', 'sin', '2024-01-13', '2025-04-04', '2024-10-24 02:16:26', NULL, NULL, NULL, NULL),
-(62, '11', 'La Rioja', 'nose', '2024-01-13', '2025-04-04', '2024-10-24 02:16:26', NULL, NULL, NULL, NULL),
-(63, '12', 'Mendoza', 'nose', '2024-01-13', '2025-04-04', '2024-10-24 02:16:26', NULL, NULL, NULL, NULL),
-(64, '13', 'Misiones', 'nose', '2024-01-13', '2025-04-04', '2024-10-24 02:16:26', NULL, NULL, NULL, NULL),
-(65, '14', 'Neuquén', 'nose', '2024-01-13', '2025-04-04', '2024-10-24 02:16:26', NULL, NULL, NULL, NULL),
-(66, '15', 'Río Negro', 'nose', '2024-01-13', '2025-04-04', '2024-10-24 02:16:26', NULL, NULL, NULL, NULL),
-(67, '16643788', 'Buenos Aires', 'nn', '2021-04-08', '2024-04-08', '2024-10-24 07:09:58', NULL, NULL, '2024-10-24 07:09:58', NULL),
-(68, 'N arg-01-00016643788-20121309-20150708-NQN-249', 'Buenos Aires', 'NN', '2021-04-08', '2024-04-08', '2024-10-24 07:29:20', NULL, NULL, '2024-10-24 07:29:20', NULL),
-(69, 'N arg-01-00016643788-20121309-20150708-NQN-223', 'Buenos Aires', 'NN', '2019-06-15', '2022-06-15', '2024-10-24 07:37:46', NULL, NULL, '2024-10-24 07:37:46', NULL),
-(70, '8971227121', 'Buenos Aires', 'lala', '2026-01-05', '2026-01-23', '2026-01-17 02:01:36', NULL, NULL, '2026-01-17 02:01:36', NULL),
-(71, '13213113', 'Misiones', 'dd', '2026-01-08', '2026-01-27', '2026-01-22 21:46:26', NULL, NULL, '2026-01-22 21:46:26', NULL),
-(72, '1231322', 'Buenos Aires', 'qsq', '2026-01-13', '2026-02-04', '2026-01-22 21:51:24', NULL, NULL, '2026-01-22 21:51:24', NULL),
-(73, 'aw3131', 'Buenos Aires', 'dqdq', '2025-12-30', '2026-01-05', '2026-01-22 21:56:20', NULL, NULL, '2026-01-22 21:56:20', NULL);
+(74, '222333', 'La Pampa', 'la pampa', '2026-01-22', '2026-01-29', '2026-01-29 16:56:44', NULL, NULL, '2026-01-29 16:56:44', NULL),
+(75, '2223333', 'La Rioja', 'prueba', '2026-01-15', '2026-01-29', '2026-01-29 17:11:27', NULL, NULL, '2026-01-29 17:11:27', NULL),
+(78, '2223335', 'Buenos Aires', 'prueba', '2026-01-15', '2026-01-31', '2026-01-29 17:12:38', NULL, NULL, '2026-01-29 17:12:38', NULL),
+(79, '22', 'La Pampa', 'prueba', '2026-01-01', '2026-01-30', '2026-01-29 17:13:44', NULL, NULL, '2026-01-29 17:13:44', NULL),
+(80, '2', 'Entre Ríos', 'asd', '2026-01-01', '2026-01-29', '2026-01-29 17:14:23', NULL, NULL, '2026-01-29 17:14:23', NULL),
+(81, '23456', 'Buenos Aires', 'prueba', '2026-01-01', '2026-02-20', '2026-01-31 00:48:12', NULL, NULL, '2026-01-31 00:48:12', NULL);
 
 -- --------------------------------------------------------
 
@@ -1483,7 +1439,7 @@ ALTER TABLE `zona_barrio`
 -- AUTO_INCREMENT de la tabla `actas`
 --
 ALTER TABLE `actas`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT de la tabla `barrio`
@@ -1501,7 +1457,7 @@ ALTER TABLE `causa_penal`
 -- AUTO_INCREMENT de la tabla `cud`
 --
 ALTER TABLE `cud`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=74;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=82;
 
 --
 -- AUTO_INCREMENT de la tabla `derivacion`
@@ -1531,13 +1487,13 @@ ALTER TABLE `genero`
 -- AUTO_INCREMENT de la tabla `intervenciones`
 --
 ALTER TABLE `intervenciones`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT de la tabla `legajo`
 --
 ALTER TABLE `legajo`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=78;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=81;
 
 --
 -- AUTO_INCREMENT de la tabla `legajo_causa_penal`

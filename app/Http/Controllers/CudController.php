@@ -8,7 +8,53 @@ use App\Models\Legajo;
 use Illuminate\Support\Facades\File;
 
 class CudController extends Controller
-{
+{   
+
+    public function store(Request $request)
+    {
+
+        $request->validate([
+            'legajo_id'    => 'required|exists:legajo,id',
+            'numero_cud'   => 'required|string|max:255',
+            'provincia'    => 'required|string|max:255',
+            'vigencia'     => 'required|date',
+            'vencimiento'  => 'required|date|after_or_equal:vigencia',
+            'archivo_cud'  => 'nullable|mimes:pdf,jpg,jpeg,png,webp|max:4096',
+            'observaciones'=> 'nullable|string',
+        ]);
+
+        $cud = Cud::create([
+            'numero_cud'    => $request->numero_cud,
+            'provincia'     => $request->provincia,
+            'vigencia'      => $request->vigencia,
+            'vencimiento'   => $request->vencimiento,
+            'observaciones' => $request->observaciones,
+        ]);
+
+        // Asociar al legajo
+        $legajo = Legajo::findOrFail($request->legajo_id);
+        $legajo->id_cud = $cud->id;
+        $legajo->save();
+
+        // Guardar archivo
+        if ($request->hasFile('archivo_cud')) {
+            $carpeta = public_path('archivos/legajo_' . $legajo->id);
+
+            if (!File::exists($carpeta)) {
+                File::makeDirectory($carpeta, 0755, true);
+            }
+
+            foreach (glob($carpeta . '/cud.*') as $viejo) {
+                File::delete($viejo);
+            }
+
+            $archivo = $request->file('archivo_cud');
+            $archivo->move($carpeta, 'cud.' . $archivo->getClientOriginalExtension());
+        }
+
+        return response()->json(['ok' => true]);
+    }
+
     public function edit($id)
     {
         $cud = Cud::findOrFail($id);

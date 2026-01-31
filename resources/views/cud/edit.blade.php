@@ -1,5 +1,18 @@
 @extends('layouts.app')
 
+@php
+    use Illuminate\Support\Str;
+
+    // Buscar legajo asociado al CUD
+    $legajo = \App\Models\Legajo::where('id_cud', $cud->id)->first();
+    $archivo = null;
+
+    if ($legajo) {
+        $carpeta = public_path('archivos/legajo_' . $legajo->id);
+        $archivo = collect(glob($carpeta.'/cud.*'))->first();
+    }
+@endphp
+
 @section('content')
 
 <div class="container mt-4">
@@ -12,10 +25,12 @@
 
         <div class="section1">
             <h2 class="titulosection1">Información de CUD</h2>
-        </div>   
+        </div>
+
         <div class="borde">
             <br>
 
+            {{-- MENSAJE ÉXITO --}}
             @if (session('success'))
                 <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
                 <script>
@@ -24,83 +39,144 @@
                         title: '¡Éxito!',
                         text: '{{ session('success') }}',
                         confirmButtonText: 'Aceptar'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            // Cierra la pestaña al hacer clic en "Aceptar"
-                            window.open('', '_self').close();
-                        }
+                    }).then(() => {
+                        window.open('', '_self').close();
                     });
                 </script>
             @endif
 
-            <form action="{{ route('cud.update', $cud->id) }}" method="POST">
+            <form action="{{ route('cud.update', $cud->id) }}"
+                  method="POST"
+                  enctype="multipart/form-data">
+
                 @csrf
-                @method('PUT') <!-- Asegúrate de incluir esta línea -->
-               
+                @method('PUT')
+
+                {{-- ARCHIVO ACTUAL --}}
+                @if($archivo)
+                    <div class="mb-4">
+                        <label class="fw-semibold">Archivo CUD actual:</label>
+
+                        <div class="d-flex align-items-center gap-3 mt-2">
+
+                            {{-- PREVIEW --}}
+                            @if(Str::endsWith($archivo, ['jpg','jpeg','png','webp']))
+                                <img src="{{ asset('archivos/legajo_'.$legajo->id.'/'.basename($archivo)) }}"
+                                     class="img-thumbnail"
+                                     style="max-width:180px">
+                            @else
+                                <div class="bg-danger-subtle text-danger rounded-3 d-flex align-items-center justify-content-center"
+                                     style="width:60px;height:60px;">
+                                    <i class="bi bi-file-earmark-pdf fs-3"></i>
+                                </div>
+                            @endif
+
+                            {{-- BOTONES --}}
+                            <div class="d-flex gap-2">
+                                <a href="{{ asset('archivos/legajo_'.$legajo->id.'/'.basename($archivo)) }}"
+                                   target="_blank"
+                                   class="btn btn-outline-secondary btn-sm">
+                                    <i class="bi bi-eye"></i> Ver
+                                </a>
+
+                                <a href="{{ route('cud.descargar', $cud->id) }}"
+                                   class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-download"></i> Descargar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+
+                {{-- SUBIR / REEMPLAZAR ARCHIVO --}}
                 <div class="col-md-12 mb-3">
-                    <label for="numero_cud">Número CUD:</label>
-                    <input type="text" class="form-control" name="numero_cud" value="{{ $cud->numero_cud }}" required>
+                    <label>Subir archivo CUD (imagen o PDF):</label>
+                    <input type="file"
+                           class="form-control"
+                           name="archivo_cud"
+                           accept=".pdf,.jpg,.jpeg,.png,.webp">
+                    <small class="text-muted">
+                        Si sube un archivo nuevo, reemplazará el actual.
+                    </small>
                 </div>
 
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="vigencia">Vigencia:</label>
-                            <input type="date" class="form-control" name="vigencia" value="{{ $cud->vigencia }}" required>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label for="vencimiento">Vencimiento:</label>
-                            <input type="date" class="form-control" name="vencimiento" value="{{ $cud->vencimiento }}" required>
-                        </div>
+                {{-- NÚMERO --}}
+                <div class="col-md-12 mb-3">
+                    <label>Número CUD:</label>
+                    <input type="text"
+                           class="form-control"
+                           name="numero_cud"
+                           value="{{ $cud->numero_cud }}"
+                           required>
+                </div>
+
+                {{-- FECHAS --}}
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label>Vigencia:</label>
+                        <input type="date"
+                               class="form-control"
+                               name="vigencia"
+                               value="{{ $cud->vigencia }}"
+                               required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label>Vencimiento:</label>
+                        <input type="date"
+                               class="form-control"
+                               name="vencimiento"
+                               value="{{ $cud->vencimiento }}"
+                               required>
                     </div>
                 </div>
 
+                {{-- PROVINCIA --}}
                 <div class="col-md-12 mb-3">
-                    <label for="provincia">Provincia:</label>
-                    <select id="provincia" name="provincia" class="form-control" required>
+                    <label>Provincia:</label>
+                    <select name="provincia" class="form-control" required>
                         <option value="" disabled>Seleccione su provincia</option>
-                        <option value="Buenos Aires" {{ $cud->provincia == 'Buenos Aires' ? 'selected' : '' }}>Buenos Aires</option>
-                        <option value="Catamarca" {{ $cud->provincia == 'Catamarca' ? 'selected' : '' }}>Catamarca</option>
-                        <option value="Chaco" {{ $cud->provincia == 'Chaco' ? 'selected' : '' }}>Chaco</option>
-                        <option value="Chubut" {{ $cud->provincia == 'Chubut' ? 'selected' : '' }}>Chubut</option>
-                        <option value="Córdoba" {{ $cud->provincia == 'Córdoba' ? 'selected' : '' }}>Córdoba</option>
-                        <option value="Corrientes" {{ $cud->provincia == 'Corrientes' ? 'selected' : '' }}>Corrientes</option>
-                        <option value="Entre Ríos" {{ $cud->provincia == 'Entre Ríos' ? 'selected' : '' }}>Entre Ríos</option>
-                        <option value="Formosa" {{ $cud->provincia == 'Formosa' ? 'selected' : '' }}>Formosa</option>
-                        <option value="Jujuy" {{ $cud->provincia == 'Jujuy' ? 'selected' : '' }}>Jujuy</option>
-                        <option value="La Pampa" {{ $cud->provincia == 'La Pampa' ? 'selected' : '' }}>La Pampa</option>
-                        <option value="La Rioja" {{ $cud->provincia == 'La Rioja' ? 'selected' : '' }}>La Rioja</option>
-                        <option value="Mendoza" {{ $cud->provincia == 'Mendoza' ? 'selected' : '' }}>Mendoza</option>
-                        <option value="Misiones" {{ $cud->provincia == 'Misiones' ? 'selected' : '' }}>Misiones</option>
-                        <option value="Neuquén" {{ $cud->provincia == 'Neuquén' ? 'selected' : '' }}>Neuquén</option>
-                        <option value="Río Negro" {{ $cud->provincia == 'Río Negro' ? 'selected' : '' }}>Río Negro</option>
-                        <option value="Salta" {{ $cud->provincia == 'Salta' ? 'selected' : '' }}>Salta</option>
-                        <option value="San Juan" {{ $cud->provincia == 'San Juan' ? 'selected' : '' }}>San Juan</option>
-                        <option value="San Luis" {{ $cud->provincia == 'San Luis' ? 'selected' : '' }}>San Luis</option>
-                        <option value="Santa Cruz" {{ $cud->provincia == 'Santa Cruz' ? 'selected' : '' }}>Santa Cruz</option>
-                        <option value="Santa Fe" {{ $cud->provincia == 'Santa Fe' ? 'selected' : '' }}>Santa Fe</option>
-                        <option value="Santiago del Estero" {{ $cud->provincia == 'Santiago del Estero' ? 'selected' : '' }}>Santiago del Estero</option>
-                        <option value="Tierra del Fuego" {{ $cud->provincia == 'Tierra del Fuego' ? 'selected' : '' }}>Tierra del Fuego</option>
-                        <option value="Tucumán" {{ $cud->provincia == 'Tucumán' ? 'selected' : '' }}>Tucumán</option>
+                        @foreach([
+                            'Buenos Aires','Catamarca','Chaco','Chubut','Córdoba',
+                            'Corrientes','Entre Ríos','Formosa','Jujuy','La Pampa',
+                            'La Rioja','Mendoza','Misiones','Neuquén','Río Negro',
+                            'Salta','San Juan','San Luis','Santa Cruz','Santa Fe',
+                            'Santiago del Estero','Tierra del Fuego','Tucumán'
+                        ] as $prov)
+                            <option value="{{ $prov }}"
+                                {{ $cud->provincia == $prov ? 'selected' : '' }}>
+                                {{ $prov }}
+                            </option>
+                        @endforeach
                     </select>
                 </div>
-                
+
+                {{-- OBSERVACIONES --}}
                 <div class="col-md-12 mb-3">
-                    <label for="observaciones">Observaciones:</label>
-                    <textarea class="form-control" name="observaciones">{{ $cud->observaciones }}</textarea>
+                    <label>Observaciones:</label>
+                    <textarea class="form-control"
+                              name="observaciones">{{ $cud->observaciones }}</textarea>
                 </div>
 
-                <button type="submit" style="margin-bottom: 15px;" id="botonlegajo" class="btn btn-primary">Actualizar</button>
-                <a href="#" class="btn btn-secondary" onclick="cerrarPestana()">Cerrar</a>
+                {{-- BOTONES --}}
+                <button type="submit"
+                        id="botonlegajo"
+                        class="btn btn-primary mb-3">
+                    Actualizar
+                </button>
+
+                <a href="#" class="btn btn-secondary" onclick="cerrarPestana()">
+                    Cerrar
+                </a>
+
             </form>
         </div>
     </div>
 </div>
 
 <script>
-    function cerrarPestana() {
-        window.open('', '_self').close();
-    }
+function cerrarPestana() {
+    window.open('', '_self').close();
+}
 </script>
 
 @endsection

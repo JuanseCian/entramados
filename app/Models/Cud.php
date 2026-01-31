@@ -40,7 +40,7 @@ class Cud extends Model
             $model->updated_by = auth()->user()->id ?? null;
         });
     }
-
+    
     public function legajo()
     {
         return $this->hasOne(Legajo::class, 'id_cud');

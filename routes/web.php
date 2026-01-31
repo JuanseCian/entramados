@@ -100,6 +100,10 @@ Route::get('/legajo/{legajo}/actas', [PdfController::class, 'listarPorLegajo'])
 Route::get('/imagen/descargar', [PdfController::class, 'descargarImagen'])
     ->name('imagen.descargar');
 
+
+Route::get('/cud/{id}/descargar', [CudController::class, 'descargar'])
+    ->name('cud.descargar');
+
 Route::get('/actas/{acta}/descargar', [PdfController::class, 'descargarActa'])
     ->name('actas.descargar');
 

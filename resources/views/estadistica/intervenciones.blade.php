@@ -3,7 +3,6 @@
 @section('content')
 <div class="container">
 
-    {{-- CABECERA CON FONDO (HEADER SECTION) --}}
     <div class="header-section mb-4">
         <h3 class="mb-3">📈 Estadísticas de Intervenciones</h3>
 
@@ -11,7 +10,7 @@
             <strong>Total de intervenciones cargadas:</strong> {{ $totalIntervenciones }}
         </div>
         
-        {{-- FORMULARIO DE FILTROS --}}
+        {{-- FORM DE FILTROS --}}
         <div>
             <div class="d-flex justify-content-between align-items-center">
                 <button class="btn btn-outline-primary btn-sm" type="button"
@@ -113,13 +112,12 @@
 
     </div>
 
-    {{-- GRAFICO + SELECTOR --}}
+    {{-- GRAFICO --}}
     <div class="card">
         <div class="card-header">Intervenciones por Problemática / Sub-problemática</div>
         <div class="card-body">
             <div class="row">
 
-                {{-- GRAFICO --}}
                 <div class="col-md-8 text-center">
                     <div class="chart-container mx-auto">
                         <canvas id="chartIntervenciones"></canvas>
@@ -131,7 +129,6 @@
                     </div>
                 </div>
 
-                {{-- SELECTOR DERECHA (Estilo unificado) --}}
                 <div class="col-md-4 d-flex flex-column justify-content-center">
                     <div class="legend-wrapper">
                         <h6 class="fw-bold mb-3 border-bottom pb-2">📌 Mostrar / Ocultar</h6>
@@ -146,7 +143,6 @@
 
 {{-- ESTILOS UNIFICADOS --}}
 <style>
-    /* --- ESTILO DE CABECERA (Fondo blanco) --- */
     .header-section {
         background-color: #ffffff;
         padding: 20px;
@@ -164,7 +160,6 @@
         height: 350px;
     }
 
-    /* --- ESTILOS DE LEYENDA (Igual al anterior) --- */
     .legend-wrapper {
         background-color: #f8f9fa;
         border: 1px solid #e9ecef;
@@ -198,6 +193,8 @@
     .legend-item input[type="checkbox"] { cursor: pointer; margin-right: 8px; }
     .legend-color { width: 14px; height: 14px; margin-right: 10px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.1); }
 </style>
+
+
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>

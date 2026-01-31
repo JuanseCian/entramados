@@ -6,7 +6,7 @@
 
 <div class="container mt-4">
     <div class="custom-header">
-        <h2 id="titulolegajo">Crear Legajo Personal del Menor</h2>
+        <h2 id="titulolegajo">Crear Legajo Personal del Joven</h2>
     </div>
     <div class="card p-4 transparent-card" id="contenedorlegajo">
 

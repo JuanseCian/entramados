@@ -3,7 +3,6 @@
 @section('content')
 <div class="container">
 
-    {{-- NUEVO CONTENEDOR PARA LA CABECERA --}}
     <div class="header-section mb-4">
         <h3 class="mb-3">📊 Estadísticas de Legajos</h3>
 
@@ -93,7 +92,7 @@
         </div>
     </div>
 
-    {{-- GRAFICO + SELECTOR --}}
+    {{-- GRAFICO --}}
     <div class="card">
         <div class="card-header">Legajos por Causas Penales</div>
         <div class="card-body">
@@ -109,7 +108,6 @@
                     </div>
                 </div>
 
-                {{-- SELECTOR DERECHA --}}
                 <div class="col-md-4 d-flex flex-column justify-content-center">
                     <div class="legend-wrapper">
                         <h6 class="fw-bold mb-3 border-bottom pb-2">📌 Mostrar / Ocultar</h6>
@@ -226,12 +224,11 @@
 
 {{-- ESTILOS --}}
 <style>
-    /* --- NUEVO ESTILO PARA LA CABECERA --- */
     .header-section {
-        background-color: #ffffff; /* Fondo blanco */
-        padding: 20px;             /* Espacio interno */
-        border-radius: 8px;        /* Bordes redondeados */
-        box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* Sombra suave opcional */
+        background-color: #ffffff; 
+        padding: 20px;             
+        border-radius: 8px;       
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
     }
 
     .chart-container {
@@ -239,7 +236,7 @@
         height: 350px;
     }
 
-    /* Estilos de la leyenda (Selector Derecha) */
+    
     .legend-wrapper {
         background-color: #f8f9fa;
         border: 1px solid #e9ecef;
@@ -273,7 +270,7 @@
     .legend-item input[type="checkbox"] { cursor: pointer; margin-right: 8px; }
     .legend-color { width: 14px; height: 14px; margin-right: 10px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.1); }
 
-    /* Estilos del acordeón (Barrios) */
+    
     .barrio-row { border-bottom: 1px solid #dcdcdc; }
     .barrio-header { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; padding: 8px 10px; cursor: pointer; background: #fff; }
     .barrio-header:hover { background: #f6f6f6; }
@@ -285,7 +282,7 @@
     .chevron-icon.rotate { transform: rotate(180deg); }
 </style>
 
-{{-- CHART JS --}}
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
     const rawData = @json($stats);

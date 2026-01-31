@@ -5,7 +5,7 @@
 
 <div class="container mt-4">
     <div class="custom-header">
-        <h2 id="titulolegajo">Crear Legajo Personal del Menor</h2>
+        <h2 id="titulolegajo">Crear Legajo Personal del Joven</h2>
     </div>
 
     <div class="card p-4 transparent-card" id="contenedorlegajo">
@@ -113,7 +113,7 @@
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label for="fecha">Fecha de ingreso del menor</label>
+                        <label for="fecha">Fecha de ingreso del joven</label>
                         <input type="date" class="form-control" id="fecha" name="fecha_ingreso" required>
                     </div>
 

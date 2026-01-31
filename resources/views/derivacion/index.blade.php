@@ -44,7 +44,6 @@
         </table>
     </div>
  
-    <!-- Modal de Confirmación para Eliminar -->
     <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -77,7 +76,6 @@
 
 <script>
 $(document).ready(function() {
-    // Al hacer clic en el botón de borrar, se abre el modal y se asigna la acción al formulario
     $('.btn-delete').on('click', function() {
         var id = $(this).data('id');
         var formAction = "{{ route('derivacion.destroy', ':id') }}";
@@ -86,12 +84,10 @@ $(document).ready(function() {
         $('#deleteModal').modal('show');
     });
 
-    // Al enviar el formulario del modal
     $('#deleteForm').on('submit', function(e) {
         e.preventDefault();
         var form = $(this);
 
-        // Mostrar confirmación con SweetAlert
         Swal.fire({
             title: '¿Estás seguro?',
             text: 'La derivacion será eliminada permanentemente.',

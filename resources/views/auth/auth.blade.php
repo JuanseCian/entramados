@@ -9,7 +9,6 @@
     <link rel="icon" href="{{ asset('assets/img/entramados_logo.png') }}" type="image/x-icon">
     <title>Entramados - Acceso</title>
     <style>
-        /* 1. Mantenemos el fondo pero permitimos que el contenido dicte la altura */
         body { 
             background-image: url('{{ asset('assets/img/fondo_entramados.jpeg') }}'); 
             background-repeat: no-repeat;
@@ -22,13 +21,12 @@
             min-height: 100vh;
         }
 
-        /* 2. Reducimos el margen superior e inferior para acercar el footer */
         .flip-card-container { 
             perspective: 1000px; 
             width: 100%; 
             max-width: 1000px; 
-            margin: 20px auto; /* Reducido de 40px a 20px */
-            min-height: 550px; /* Ajustado para que el footer suba más */
+            margin: 20px auto; 
+            min-height: 550px; 
         }
 
         .flip-card-inner { 
@@ -69,10 +67,9 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
         }
 
-        /* 3. ¡CAMBIO CLAVE!: Quitamos el flex: 1 para que la sección no empuje el footer al fondo */
         section {
-            flex: 1 auto; /* Cambiado de 1 a 0 para que no crezca artificialmente */
-            padding-bottom: 0 !important; /* Eliminamos padding inferior */
+            flex: 1 auto; 
+            padding-bottom: 0 !important; 
         }
 
         footer {
@@ -171,7 +168,9 @@
         </div>
     </div>
 </section>
-<!-- footer -->
+
+
+{{-- FOOTER --}}
 <footer class="bg-dark text-white py-3">
     <div class="container">
         <div class="row align-items-center">
@@ -303,7 +302,6 @@ if (passInput) {
         markRule('a-lower', /[a-z]/.test(value));
         markRule('a-special', /[!@#$%^&*()_+{}\[\]:;"'<>,.?~`]/.test(value));
 
-        // Mostrar alerta solo si hay errores y el usuario ya escribió algo
         if (errors > 0 && value !== '') {
             passAlert.classList.remove('d-none');
         } else {
@@ -313,13 +311,10 @@ if (passInput) {
         return errors === 0;
     }
 
-    // Validar mientras escribe (solo para marcar reglas)
     passInput.addEventListener('input', validatePassword);
 
-    // Validar cuando sale del campo
     passInput.addEventListener('blur', validatePassword);
 
-    // Validar al enviar
     document.querySelector('form[action="{{ route('registro.submit') }}"]')
         .addEventListener('submit', function(e){
             if (!validatePassword()) {

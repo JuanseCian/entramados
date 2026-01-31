@@ -160,11 +160,11 @@
                 {{-- BOTONES --}}
                 <button type="submit"
                         id="botonlegajo"
-                        class="btn btn-primary mb-3">
+                        class="btn btn-primary w-100 mb-3">
                     Actualizar
                 </button>
 
-                <a href="#" class="btn btn-secondary" onclick="cerrarPestana()">
+                <a href="#" class="btn btn-secondary  w-100 mb-3" onclick="cerrarPestana()">
                     Cerrar
                 </a>
 

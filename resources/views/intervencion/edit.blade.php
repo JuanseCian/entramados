@@ -3,7 +3,7 @@
 @section('content')
 <div class="container mt-4">
 
-    <div class="card p-4">
+    <div class="card p-4 shadow-sm rounded-4">
         <h3 class="mb-3">
             Editar intervención
         </h3>
@@ -34,7 +34,7 @@
                 <input type="date"
                     name="fecha"
                     id="fecha"
-                    class="form-control"
+                    class="form-control rounded-3 shadow-sm"
                     required
                     value="{{ old('fecha', $intervencion->fecha) }}">
             </div>
@@ -42,7 +42,7 @@
             {{-- Derivación --}}
             <div class="mb-3">
                 <label for="derivacion_id" class="form-label">Derivación</label>
-                <select name="derivacion_id" id="derivacion_id" class="form-control" required>
+                <select name="derivacion_id" id="derivacion_id" class="form-select rounded-3 shadow-sm" required>
                     @foreach($derivaciones as $derivacion)
                         <option value="{{ $derivacion->id }}"
                             {{ $derivacion->id == old('derivacion_id', $intervencion->derivacion_id) ? 'selected' : '' }}>
@@ -55,7 +55,7 @@
             {{-- Problemática --}}
             <div class="mb-3">
                 <label for="problematica_id" class="form-label">Problemática</label>
-                <select name="problematica_id" id="problematica_id" class="form-control" required>
+                <select name="problematica_id" id="problematica_id" class="form-select rounded-3 shadow-sm" required>
                     @foreach($problematicas as $problematica)
                         <option value="{{ $problematica->id }}"
                             {{ $problematica->id == old('problematica_id', $intervencion->problematica_id) ? 'selected' : '' }}>
@@ -68,7 +68,7 @@
             {{-- Sub problematica --}}
             <div class="mb-3">
                 <label for="sub_problematica_id" class="form-label">Sub problemática</label>
-                <select name="sub_problematica_id" id="sub_problematica_id" class="form-control">
+                <select name="sub_problematica_id" id="sub_problematica_id" class="form-select rounded-3 shadow-sm">
                     <option value="">Sin sub problemática</option>
                     @foreach($subProblematicas as $sub)
                         <option value="{{ $sub->id }}"
@@ -88,7 +88,7 @@
                 <select 
                     name="tipo_intervencion_id" 
                     id="tipo_intervencion_id" 
-                    class="form-control"
+                    class="form-select rounded-3 shadow-sm"
                 >
                     <option value="">Sin tipo de intervención</option>
 
@@ -108,7 +108,7 @@
                 <textarea name="descripcion"
                           id="descripcion"
                           rows="4"
-                          class="form-control"
+                          class="form-control rounded-3 shadow-sm"
                           required>{{ old('descripcion', $intervencion->descripcion) }}</textarea>
             </div>
 
@@ -127,4 +127,6 @@
         </form>
     </div>
 </div>
+
+
 @endsection

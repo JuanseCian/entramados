@@ -7,7 +7,7 @@
         <h2>Nueva Intervención</h2>
     </div>
 
-    <div class="card p-4 transparent-card">
+    <div class="card p-4 transparent-card shadow-sm rounded-4">
 
         <p>
             <strong>Legajo:</strong>
@@ -37,7 +37,7 @@
                 <label class="form-label">Fecha de la intervención</label>
                 <input type="date"
                        name="fecha"
-                       class="form-control"
+                       class="form-control rounded-3 shadow-sm"
                        required
                        value="{{ old('fecha') }}">
             </div>
@@ -45,7 +45,7 @@
             {{-- DERIVACIÓN --}}
             <div class="mb-3">
                 <label class="form-label">Derivación</label>
-                <select name="derivacion_id" class="form-select" required>
+                <select name="derivacion_id" class="form-select rounded-3 shadow-sm" required>
                     <option value="">Seleccione una derivación</option>
                     @foreach ($derivaciones as $derivacion)
                         <option value="{{ $derivacion->id }}"
@@ -59,7 +59,7 @@
             {{-- PROBLEMÁTICA --}}
             <div class="mb-3">
                 <label class="form-label">Problemática</label>
-                <select name="problematica_id" class="form-select" required>
+                <select name="problematica_id" class="form-select rounded-3 shadow-sm" required>
                     <option value="">Seleccione una problemática</option>
                     @foreach ($problematicas as $problematica)
                         <option value="{{ $problematica->id }}"
@@ -73,7 +73,7 @@
             {{-- SUB PROBLEMÁTICA --}}
             <div class="mb-3">
                 <label class="form-label">Sub-problemática</label>
-                <select name="sub_problematica_id" class="form-select">
+                <select name="sub_problematica_id" class="form-select rounded-3 shadow-sm">
                     <option value="">Seleccione una sub-problemática</option>
                     @foreach ($subProblematicas as $sub)
                         <option value="{{ $sub->id }}"
@@ -87,7 +87,7 @@
             {{-- TIPO --}}
             <div class="mb-3">
                 <label class="form-label">Tipo de intervención</label>
-                <select name="tipo_intervencion_id" class="form-select" required>
+                <select name="tipo_intervencion_id" class="form-select rounded-3 shadow-sm" required>
                     <option value="">Seleccione un tipo</option>
                     @foreach ($tiposIntervencion as $tipo)
                         <option value="{{ $tipo->id }}"
@@ -102,7 +102,7 @@
             <div class="mb-3">
                 <label class="form-label">Descripción</label>
                 <textarea name="descripcion"
-                          class="form-control"
+                          class="form-control rounded-3 shadow-sm"
                           rows="4"
                           required>{{ old('descripcion') }}</textarea>
             </div>
@@ -112,7 +112,7 @@
                 <label class="form-label">Adjuntar archivos (PDF / JPG / PNG)</label>
                 <input type="file"
                        name="archivos[]"
-                       class="form-control"
+                       class="form-control rounded-3 shadow-sm"
                        accept="application/pdf,image/jpeg,image/png"
                        multiple>
             </div>

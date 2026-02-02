@@ -63,6 +63,7 @@
                 <div class="col-md-6 mb-3">
                     <label for="id_localidad">Localidad</label>
                     <select name="id_localidad" id="id_localidad" class="form-control">
+                        <option value="" disabled selected>Seleccione una Localidad</option>
                         @foreach ($localidades as $localidad)
                             <option value="{{ $localidad->id }}">{{ $localidad->nombre }}</option>
                         @endforeach
@@ -293,18 +294,25 @@ if (formLegajo) {
             },
             body: new FormData(this)
         })
-        .then(res => {
-            if (res.redirected) {
-                Swal.fire("Legajo creado", "Se creó correctamente", "success")
-                .then(() => {
-                        window.location.href = "{{ route('legajo.index') }}";
-                    });
+        .then(async res => {
+
+            if (res.status === 422) {
+                const data = await res.json();
+                let mensajes = Object.values(data.errors).flat().join('\n');
+                throw new Error(mensajes);
             }
 
-            if (!res.ok) throw new Error();
+            if (!res.ok) {
+                throw new Error("Número de Legajo o DNI ya existente");
+            }
+
+            Swal.fire("Legajo creado", "Se creó correctamente", "success")
+                .then(() => {
+                    window.location.href = "{{ route('legajo.index') }}";
+                });
         })
-        .catch(() => {
-            Swal.fire("Error", "Error al enviar legajo", "error");
+        .catch(err => {
+            Swal.fire("No se pudo crear el legajo", err.message, "warning");
         });
     });
 }

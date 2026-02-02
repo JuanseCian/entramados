@@ -27,7 +27,7 @@ class LegajoController extends Controller
         $encargados = DB::table('encargado')->whereNull('deleted_by')->get();
         $problemas = DB::table('problematica')->whereNull('deleted_by')->get();
         $subProblematicas = DB::table('sub_problematica')->whereNull('deleted_by')->get();
-        $localidades = Localidad::all();
+        $localidades = Localidad::orderBy('nombre')->get();
         $generos = Genero::all();
         $organismos = Organismo::all();
         $causaPenal = DB::table('causa_penal')
@@ -47,7 +47,10 @@ class LegajoController extends Controller
 
     public function getBarrios($localidad_id)
     {
-        $barrios = Barrio::where('id_localidad', $localidad_id)->get();
+        $barrios = Barrio::where('id_localidad', $localidad_id)
+                    ->orderBy('nombre')
+                    ->get();
+
         return response()->json($barrios);
     }
 
@@ -113,15 +116,22 @@ class LegajoController extends Controller
             'id_sub' => 'nullable|integer',
         ]);
 
-        if (
-            Legajo::where('numero', $data['numero'])
-                ->orWhere('dni', $data['dni'])
-                ->exists()
-        ) {
-            return back()
-                ->withErrors(['numero' => 'El número de legajo o el DNI ya están registrados.'])
-                ->withInput();
+        $errores = [];
+
+        if (Legajo::where('numero', $data['numero'])->exists()) {
+            $errores['numero'] = ['El número de legajo ya está registrado.'];
         }
+
+        if (Legajo::where('dni', $data['dni'])->exists()) {
+            $errores['dni'] = ['El DNI ya está registrado.'];
+        }
+
+        if (!empty($errores)) {
+            return response()->json([
+                'errors' => $errores
+            ], 422);
+        }
+
 
         $legajo = Legajo::create($data);
 
@@ -234,6 +244,19 @@ class LegajoController extends Controller
             'id_sub' => 'nullable|integer',
         ]);
 
+        $existe = Legajo::where(function ($q) use ($request) {
+                $q->where('numero', $request->numero)
+                ->orWhere('dni', $request->dni);
+            })
+            ->where('id', '!=', $legajo->id)
+            ->exists();
+
+        if ($existe) {
+            return back()
+                ->withErrors(['numero' => 'El número de legajo o el DNI ya pertenecen a otro legajo.'])
+                ->withInput();
+        }
+        
         $legajo->update($request->except('_token'));
 
         return redirect()

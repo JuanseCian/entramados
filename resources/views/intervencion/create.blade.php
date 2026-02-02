@@ -59,8 +59,8 @@
             {{-- PROBLEMÁTICA --}}
             <div class="mb-3">
                 <label class="form-label">Problemática</label>
-                <select name="problematica_id" class="form-select rounded-3 shadow-sm" required>
-                    <option value="">Seleccione una problemática</option>
+                <select name="problematica_id" id="problematica_id" class="form-select rounded-3 shadow-sm" required>
+                <option value="">Seleccione una problemática</option>
                     @foreach ($problematicas as $problematica)
                         <option value="{{ $problematica->id }}"
                             {{ old('problematica_id') == $problematica->id ? 'selected' : '' }}>
@@ -73,14 +73,8 @@
             {{-- SUB PROBLEMÁTICA --}}
             <div class="mb-3">
                 <label class="form-label">Sub-problemática</label>
-                <select name="sub_problematica_id" class="form-select rounded-3 shadow-sm">
+                <select name="sub_problematica_id" id="sub_problematica_id" class="form-select rounded-3 shadow-sm">
                     <option value="">Seleccione una sub-problemática</option>
-                    @foreach ($subProblematicas as $sub)
-                        <option value="{{ $sub->id }}"
-                            {{ old('sub_problematica_id') == $sub->id ? 'selected' : '' }}>
-                            {{ $sub->nombre }}
-                        </option>
-                    @endforeach
                 </select>
             </div>
 
@@ -129,4 +123,38 @@
         </form>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const selectProblematica = document.getElementById('problematica_id');
+    const selectSub = document.getElementById('sub_problematica_id');
+
+    if (selectProblematica && selectSub) {
+        selectProblematica.addEventListener('change', function () {
+            const id = this.value;
+            selectSub.innerHTML = '<option value="">Cargando...</option>';
+
+            if (!id) {
+                selectSub.innerHTML = '<option value="">Seleccione una sub-problemática</option>';
+                return;
+            }
+
+            fetch(`/get-sub-problematicas/${id}`)
+                .then(res => res.ok ? res.json() : [])
+                .then(data => {
+                    selectSub.innerHTML = '<option value="">Seleccione una sub-problemática</option>';
+                    data.forEach(s => {
+                        selectSub.innerHTML += `<option value="${s.id}">${s.nombre}</option>`;
+                    });
+                })
+                .catch(() => {
+                    selectSub.innerHTML = '<option value="">Error al cargar</option>';
+                });
+        });
+    }
+
+});
+</script>
+
 @endsection

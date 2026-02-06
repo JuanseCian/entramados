@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="https://unpkg.com/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('css/style-login.css') }}">
     <link rel="icon" href="{{ asset('assets/img/entramados_logo.png') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     <title>Entramados - Nueva contraseña</title>
 
     <style>
@@ -41,10 +42,15 @@
                         <input type="email" name="email" class="form-control" placeholder="Email" required>
                     </div>
                     <div class="mb-2 position-relative">
-                        <input type="password" name="password" id="password" class="form-control" placeholder="Nueva contraseña" required>
+                        <div class="input-group">
+                            <input type="password" name="password" id="password" class="form-control" placeholder="Nueva contraseña" required>
+                            <button class="btn btn-outline-secondary toggle-password" type="button" data-target="password">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
 
                         <div id="passwordAlert" class="alert alert-warning position-absolute d-none"
-                            style="top: 0; left: 105%; width: 260px; font-size: 0.8rem;">
+                            style="top: 0; right: 100%; width: 260px; font-size: 0.8rem;">
                             <strong>La contraseña debe tener:</strong>
                             <ul class="mb-0 ps-3">
                                 <li id="a-length" class="text-danger">✖ Mínimo 8 caracteres</li>
@@ -54,8 +60,13 @@
                         </div>
                     </div>
                     <div class="mb-3">
-                        <input type="password" name="password_confirmation" id="password_confirmation"
-                            class="form-control" placeholder="Confirmar contraseña" required>
+                        <div class="input-group">
+                            <input type="password" name="password_confirmation" id="password_confirmation"
+                                class="form-control" placeholder="Confirmar contraseña" required>
+                            <button class="btn btn-outline-secondary toggle-password" type="button" data-target="password_confirmation">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
                         <small id="matchAlert" class="text-danger d-none">❌ Las contraseñas no coinciden</small>
                     </div>
 
@@ -136,6 +147,28 @@ if (passInput && passConfirm) {
     });
 }
 </script>
-    
+
+
+<script>
+document.querySelectorAll('.toggle-password').forEach(btn => {
+    btn.addEventListener('click', function () {
+        const input = document.getElementById(this.dataset.target);
+        const icon = this.querySelector('i');
+
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('bi-eye');
+            icon.classList.add('bi-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('bi-eye-slash');
+            icon.classList.add('bi-eye');
+        }
+    });
+});
+</script>
+
+
+
 </body>
 </html>

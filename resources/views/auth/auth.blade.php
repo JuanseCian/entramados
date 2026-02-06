@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="https://unpkg.com/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('css/style-login.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="icon" href="{{ asset('assets/img/entramados_logo.png') }}" type="image/x-icon">
     <title>Entramados - Acceso</title>
     <style>
@@ -104,7 +105,12 @@
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label">Contraseña</label>
-                                    <input type="password" name="password" class="form-control" required>
+                                    <div class="input-group">
+                                        <input type="password" name="password" id="login_password" class="form-control" required>
+                                        <button class="btn btn-outline-secondary toggle-password" type="button" data-target="login_password">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
                                 </div>
                                 <button type="submit" class="btn btn-dark w-100">Ingresar</button>
                                 <a href="{{ route('password.request') }}">¿Olvidaste tu contraseña?</a>
@@ -139,8 +145,12 @@
                                 <div class="row g-2">
                                     <div class="col-12"><input type="text" name="username" class="form-control" placeholder="Usuario" required></div>
                                     <div class="col-6 position-relative">
-                                        <input type="password" name="password" id="password" class="form-control" placeholder="Contraseña" required>
-
+                                        <div class="input-group">
+                                            <input type="password" name="password" id="password" class="form-control" placeholder="Contraseña" required>
+                                            <button class="btn btn-outline-secondary toggle-password" type="button" data-target="password">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </div>
                                         <div id="passwordAlert" class="alert alert-warning position-absolute d-none"
                                             style="top: 0; left: 105%; width: 260px; font-size: 0.8rem;">
                                             <strong>La contraseña debe tener:</strong>
@@ -153,7 +163,14 @@
                                     </div>
 
 
-                                    <div class="col-6"><input type="password" name="password_confirmation" class="form-control" placeholder="Confirmar" required></div>
+                                    <div class="col-6">
+                                        <div class="input-group">
+                                            <input type="password" name="password_confirmation" id="password_confirmation" class="form-control" placeholder="Confirmar" required>
+                                            <button class="btn btn-outline-secondary toggle-password" type="button" data-target="password_confirmation">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </div>
+                                    </div>
                                     <div class="col-12"><input type="email" name="email" class="form-control" placeholder="Email" required></div>
                                     <div class="col-6"><input type="text" name="nombre" class="form-control" placeholder="Nombre" required></div>
                                     <div class="col-6"><input type="text" name="apellido" class="form-control" placeholder="Apellido" required></div>
@@ -324,6 +341,26 @@ if (passInput) {
             }
         });
 }
+</script>
+
+
+<script>
+document.querySelectorAll('.toggle-password').forEach(btn => {
+    btn.addEventListener('click', function () {
+        const input = document.getElementById(this.dataset.target);
+        const icon = this.querySelector('i');
+
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('bi-eye');
+            icon.classList.add('bi-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('bi-eye-slash');
+            icon.classList.add('bi-eye');
+        }
+    });
+});
 </script>
 
 </body>

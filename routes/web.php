@@ -174,3 +174,6 @@ require __DIR__.'/causa.php';
 
 //rutas de Organismo
 require __DIR__.'/organismo.php';
+
+//rutas de Password Reset
+require __DIR__.'/passreset.php';

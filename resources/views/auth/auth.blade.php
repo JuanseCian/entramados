@@ -107,6 +107,7 @@
                                     <input type="password" name="password" class="form-control" required>
                                 </div>
                                 <button type="submit" class="btn btn-dark w-100">Ingresar</button>
+                                <a href="{{ route('password.request') }}">¿Olvidaste tu contraseña?</a>
                             </form>
                             <p class="mt-4 text-center">¿No tienes cuenta? <a href="javascript:void(0)" onclick="flip(true)">Regístrate</a></p>
                         </div>

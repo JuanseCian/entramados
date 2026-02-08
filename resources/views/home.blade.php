@@ -10,7 +10,7 @@
     
     <div class="custom-align">
 
-        <img src="./assets/img/entramados_logo.png" alt="PRODENYA" width="110" height="50" class="img-fluid d-inline-block align-top"> 
+        <img src="./assets/img/entramados_logo.png" alt="ENTRAMADOS" width="110" height="50" class="img-fluid d-inline-block align-top"> 
         <p class="separador">|</p>
         <p class="text-large">ENTRAMADOS</p>
     </div>

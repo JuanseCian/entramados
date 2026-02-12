@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Feb 08, 2026 at 07:09 PM
+-- Generation Time: Feb 12, 2026 at 01:43 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -60,7 +60,9 @@ INSERT INTO `actas` (`id`, `nombre`, `id_legajo`, `ruta`, `updated_by`, `deleted
 (14, 'legajo_8.docx', 8, 'archivos/legajo_8/legajo_8.docx', NULL, NULL, '2026-02-02 18:35:10', '2026-02-02 18:35:10', NULL),
 (15, 'intervencion_6.docx', 8, 'archivos/legajo_8/intervencion_6.docx', NULL, NULL, '2026-02-03 15:06:54', '2026-02-03 15:06:54', NULL),
 (16, 'intervencion_7.docx', 5, 'archivos/legajo_5/intervencion_7.docx', NULL, NULL, '2026-02-08 16:39:32', '2026-02-08 16:39:32', NULL),
-(17, 'intervencion_8.docx', 5, 'archivos/legajo_5/intervencion_8.docx', NULL, NULL, '2026-02-08 16:43:29', '2026-02-08 16:43:29', NULL);
+(17, 'intervencion_8.docx', 5, 'archivos/legajo_5/intervencion_8.docx', NULL, NULL, '2026-02-08 16:43:29', '2026-02-08 16:43:29', NULL),
+(18, 'legajo_9.docx', 9, 'archivos/legajo_9/legajo_9.docx', NULL, NULL, '2026-02-12 16:26:10', '2026-02-12 16:26:10', NULL),
+(19, 'legajo_10.docx', 10, 'archivos/legajo_10/legajo_10.docx', NULL, NULL, '2026-02-12 16:34:48', '2026-02-12 16:34:48', NULL);
 
 -- --------------------------------------------------------
 
@@ -465,10 +467,10 @@ CREATE TABLE `legajo` (
   `id_localidad` bigint UNSIGNED NOT NULL,
   `fecha_nacimiento` date NOT NULL,
   `telefono` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `direccion` varchar(70) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `direccion` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `id_barrio` bigint UNSIGNED DEFAULT NULL,
   `id_cud` bigint UNSIGNED DEFAULT NULL,
-  `id_problematica` bigint UNSIGNED NOT NULL,
+  `id_problematica` bigint UNSIGNED DEFAULT NULL,
   `id_sub` bigint UNSIGNED DEFAULT NULL,
   `numero` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
@@ -490,7 +492,9 @@ INSERT INTO `legajo` (`id`, `organismo_id`, `fase`, `nombre`, `apellido`, `dni`,
 (5, 1, 'FASE 2', 'mm', 'mm', '1212', 2, '2025-12-31', '===', NULL, 2, 5, '2019-01-09', '112', '21', 95, 6, 3, 12, 'SNSN5', '2026-02-02 17:52:11', 8, NULL, '2026-02-08 16:38:25', NULL),
 (6, 8, 'FASE 2', 'EDED', 'EDED', '45032233', 2, '2025-09-28', 'SQ', NULL, 2, 5, '2012-09-12', '33', 'WSWS', 88, NULL, 13, 60, 'SNSN6', '2026-02-02 17:55:52', NULL, NULL, '2026-02-02 17:55:52', NULL),
 (7, 2, 'FASE 1', 'ss', 'ss', '33', 2, '2016-11-13', '--', NULL, 2, 5, '2012-02-21', '22', 'cd', 63, NULL, 1, 3, 'SNSN7', '2026-02-02 18:26:40', NULL, NULL, '2026-02-02 18:26:40', NULL),
-(8, 1, 'FASE 2', 'Juan Segundo', 'Cian', '45032231', 2, '2026-02-19', '.', NULL, 1, 5, '2014-03-31', '03364318066', 'Almafuerte 748', 96, NULL, 3, 13, 'SNSN8', '2026-02-02 18:35:10', NULL, NULL, '2026-02-02 18:35:10', NULL);
+(8, 1, 'FASE 2', 'Juan Segundo', 'Cian', '45032231', 2, '2026-02-19', '.', NULL, 1, 5, '2014-03-31', '03364318066', 'Almafuerte 748', 96, NULL, 3, 13, 'SNSN8', '2026-02-02 18:35:10', NULL, NULL, '2026-02-02 18:35:10', NULL),
+(9, 7, 'S', 'PEDRO', 'PEREZ', '7373', 1, '2026-02-02', 'B', NULL, 2, 5, '2009-12-08', '73737', '383S', 34, NULL, 12, NULL, 'SNSN9', '2026-02-12 16:26:08', NULL, NULL, '2026-02-12 16:26:08', NULL),
+(10, 3, NULL, 'TATA', 'TALLAMI', '111', 1, '2026-02-11', 'Q', NULL, 2, 5, '2026-02-10', NULL, NULL, 89, NULL, NULL, NULL, 'SNSN10', '2026-02-12 16:34:48', NULL, NULL, '2026-02-12 16:34:48', NULL);
 
 -- --------------------------------------------------------
 
@@ -1558,7 +1562,7 @@ ALTER TABLE `zona_barrio`
 -- AUTO_INCREMENT for table `actas`
 --
 ALTER TABLE `actas`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT for table `barrio`
@@ -1612,7 +1616,7 @@ ALTER TABLE `intervenciones`
 -- AUTO_INCREMENT for table `legajo`
 --
 ALTER TABLE `legajo`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `legajo_causa_penal`

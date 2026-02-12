@@ -7,7 +7,7 @@ use App\Models\Legajo;
 class CausaPenal extends Model
 {
     protected $table = 'causa_penal';
-    protected $fillable = ['nombre'];
+    protected $fillable = ['nombre', 'articulo'];
 
     public function legajos()
     {

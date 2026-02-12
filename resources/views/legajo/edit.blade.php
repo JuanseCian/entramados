@@ -384,6 +384,7 @@
 
 <!-- Campo oculto para el ID del CUD -->
 <input type="hidden" id="id_cud" name="id_cud" value="{{ old('id_cud') }}">
+
 <!--Modal Cud -->
 <div class="modal fade" id="modalCUD" tabindex="-1" aria-labelledby="modalCUDLabel" aria-hidden="true">
     <div class="modal-dialog">
@@ -575,6 +576,7 @@
                                 <th>IPP</th>
                                 <th>Fecha</th>
                                 <th>Descripción</th>
+                                <th>Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -583,7 +585,13 @@
                                     <td>{{ $causa->nombre }}</td>
                                     <td>{{ $causa->pivot->IPP }}</td>
                                     <td>{{ \Carbon\Carbon::parse($causa->pivot->fecha)->format('d/m/Y') }}</td>
-                                    <td>{{ $causa->pivot->descripcion }}</td>
+                                    <td>{{ Str::limit($causa->pivot->descripcion, 50) }}</td>
+                                    <td>
+                                        <a href="{{ route('causas.editfront', [$legajo->id, $causa->id]) }}"
+                                        class="btn btn-sm btn-outline-primary">
+                                            Ver / Editar
+                                        </a>
+                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>

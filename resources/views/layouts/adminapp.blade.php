@@ -118,6 +118,13 @@
                 </li>
 
                 <li class="sidebar-item">
+                    <a href="{{ route('causas.index') }}" class="sidebar-link">
+                        <i class="fa-solid fa-gavel"></i>
+                        <span>Causas Penales</span>
+                    </a>
+                </li>
+
+                <li class="sidebar-item">
                     <a href="{{ route('organismo.index') }}" class="sidebar-link">
                         <i class="fa-solid fa-hand-holding-heart"></i>
                         <span>Organismos</span>

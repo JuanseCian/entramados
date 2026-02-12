@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Feb 12, 2026 at 01:43 PM
+-- Generation Time: Feb 12, 2026 at 02:31 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -182,7 +182,9 @@ INSERT INTO `barrio` (`id`, `nombre`, `id_localidad`, `zona_barrio_id`, `updated
 (93, 'Campos Salles', 5, 5, NULL, NULL, '2026-01-19 17:28:01', NULL, NULL),
 (94, 'General Rojo', 5, 5, NULL, NULL, '2026-01-19 17:28:01', NULL, NULL),
 (95, 'Conesa', 5, 5, NULL, NULL, '2026-01-19 17:28:01', NULL, NULL),
-(96, 'Erezcano', 5, 5, NULL, NULL, '2026-01-19 17:28:01', NULL, NULL);
+(96, 'Erezcano', 5, 5, NULL, NULL, '2026-01-19 17:28:01', NULL, NULL),
+(97, 'Los Provincianos', 5, 2, NULL, NULL, NULL, NULL, NULL),
+(98, 'Piolin', 5, 2, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -256,7 +258,8 @@ INSERT INTO `causa_penal` (`id`, `nombre`, `articulo`, `created_at`, `updated_at
 (51, 'Acceso indebido a sistema informático', 'Ley 26.388', '2026-01-31 04:22:19', '2026-01-31 04:22:19'),
 (52, 'Averiguación de ilícito', NULL, '2026-01-31 04:22:19', '2026-01-31 04:22:19'),
 (53, 'Averiguación de paradero', NULL, '2026-01-31 04:22:19', '2026-01-31 04:22:19'),
-(54, 'Averiguación de causales de muerte', NULL, '2026-01-31 04:22:19', '2026-01-31 04:22:19');
+(54, 'Averiguación de causales de muerte', NULL, '2026-01-31 04:22:19', '2026-01-31 04:22:19'),
+(55, 'Robo en tentativa', 'Art. 42', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -494,7 +497,7 @@ INSERT INTO `legajo` (`id`, `organismo_id`, `fase`, `nombre`, `apellido`, `dni`,
 (7, 2, 'FASE 1', 'ss', 'ss', '33', 2, '2016-11-13', '--', NULL, 2, 5, '2012-02-21', '22', 'cd', 63, NULL, 1, 3, 'SNSN7', '2026-02-02 18:26:40', NULL, NULL, '2026-02-02 18:26:40', NULL),
 (8, 1, 'FASE 2', 'Juan Segundo', 'Cian', '45032231', 2, '2026-02-19', '.', NULL, 1, 5, '2014-03-31', '03364318066', 'Almafuerte 748', 96, NULL, 3, 13, 'SNSN8', '2026-02-02 18:35:10', NULL, NULL, '2026-02-02 18:35:10', NULL),
 (9, 7, 'S', 'PEDRO', 'PEREZ', '7373', 1, '2026-02-02', 'B', NULL, 2, 5, '2009-12-08', '73737', '383S', 34, NULL, 12, NULL, 'SNSN9', '2026-02-12 16:26:08', NULL, NULL, '2026-02-12 16:26:08', NULL),
-(10, 3, NULL, 'TATA', 'TALLAMI', '111', 1, '2026-02-11', 'Q', NULL, 2, 5, '2026-02-10', NULL, NULL, 89, NULL, NULL, NULL, 'SNSN10', '2026-02-12 16:34:48', NULL, NULL, '2026-02-12 16:34:48', NULL);
+(10, 3, NULL, 'TATA', 'TALLAMI', '111', 1, '2026-02-11', 'Q', NULL, 2, 5, '2026-02-10', NULL, 'a', 89, NULL, 1, 1, 'SNSN10', '2026-02-12 16:34:48', 8, NULL, '2026-02-12 17:25:19', NULL);
 
 -- --------------------------------------------------------
 
@@ -506,7 +509,7 @@ CREATE TABLE `legajo_causa_penal` (
   `id` bigint UNSIGNED NOT NULL,
   `legajo_id` bigint UNSIGNED NOT NULL,
   `causa_penal_id` bigint UNSIGNED NOT NULL,
-  `IPP` bigint UNSIGNED NOT NULL,
+  `IPP` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   `fecha` date DEFAULT NULL,
@@ -518,15 +521,17 @@ CREATE TABLE `legajo_causa_penal` (
 --
 
 INSERT INTO `legajo_causa_penal` (`id`, `legajo_id`, `causa_penal_id`, `IPP`, `created_at`, `updated_at`, `fecha`, `descripcion`) VALUES
-(1, 1, 48, 89021121122, '2026-02-01 18:19:46', '2026-02-01 18:19:46', '2026-02-04', '---'),
-(2, 1, 30, 89021121112, '2026-02-01 18:21:22', '2026-02-01 18:21:22', '2026-02-10', '---'),
-(3, 1, 39, 89021124342, '2026-02-01 18:21:55', '2026-02-01 18:21:55', '2026-02-20', '---'),
-(4, 4, 11, 23456789, '2026-02-02 16:51:07', '2026-02-02 16:51:07', '2026-02-17', '----'),
-(5, 4, 15, 2345678, '2026-02-02 16:51:26', '2026-02-02 16:51:26', '2026-03-04', 'vbn'),
-(6, 4, 17, 43567, '2026-02-02 16:51:42', '2026-02-02 16:51:42', '2026-02-20', 'f'),
-(7, 3, 15, 456, '2026-02-02 16:52:30', '2026-02-02 16:52:30', '2026-02-21', 'er'),
-(8, 2, 17, 5678, '2026-02-02 16:52:52', '2026-02-02 16:52:52', '2026-02-21', 'h'),
-(9, 5, 2, 234, '2026-02-08 16:44:10', '2026-02-08 16:44:10', '2025-10-30', 'q');
+(1, 1, 48, '89021121122', '2026-02-01 18:19:46', '2026-02-01 18:19:46', '2026-02-04', '---'),
+(2, 1, 30, '89021121112', '2026-02-01 18:21:22', '2026-02-01 18:21:22', '2026-02-10', '---'),
+(3, 1, 39, '89021124342', '2026-02-01 18:21:55', '2026-02-01 18:21:55', '2026-02-20', '---'),
+(4, 4, 11, '23456789', '2026-02-02 16:51:07', '2026-02-02 16:51:07', '2026-02-17', '----'),
+(5, 4, 15, '2345678', '2026-02-02 16:51:26', '2026-02-02 16:51:26', '2026-03-04', 'vbn'),
+(6, 4, 17, '43567', '2026-02-02 16:51:42', '2026-02-02 16:51:42', '2026-02-20', 'f'),
+(7, 3, 15, '456', '2026-02-02 16:52:30', '2026-02-02 16:52:30', '2026-02-21', 'er'),
+(8, 2, 17, '5678', '2026-02-02 16:52:52', '2026-02-02 16:52:52', '2026-02-21', 'h'),
+(9, 5, 2, '234', '2026-02-08 16:44:10', '2026-02-08 16:44:10', '2025-10-30', 'q'),
+(10, 10, 14, '229', '2026-02-12 17:15:08', '2026-02-12 17:15:08', '2026-02-12', 'Q'),
+(11, 10, 3, '2345-878.8881', '2026-02-12 17:18:05', '2026-02-12 17:18:05', '2026-02-08', 'aa');
 
 -- --------------------------------------------------------
 
@@ -1568,13 +1573,13 @@ ALTER TABLE `actas`
 -- AUTO_INCREMENT for table `barrio`
 --
 ALTER TABLE `barrio`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=97;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=99;
 
 --
 -- AUTO_INCREMENT for table `causa_penal`
 --
 ALTER TABLE `causa_penal`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=55;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56;
 
 --
 -- AUTO_INCREMENT for table `cud`
@@ -1622,7 +1627,7 @@ ALTER TABLE `legajo`
 -- AUTO_INCREMENT for table `legajo_causa_penal`
 --
 ALTER TABLE `legajo_causa_penal`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `legajo_referente`

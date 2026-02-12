@@ -107,12 +107,12 @@ class LegajoController extends Controller
             'id_encargado' => 'required|integer',
             'id_localidad' => 'required|integer',
             'organismo_id' => 'required|integer',
-            'fase' => 'required|string',
+            'fase' => 'nullable|string',
             'fecha_nacimiento' => 'required|date',
-            'telefono' => 'required|string|max:20',
-            'direccion' => 'required|string|max:70',
+            'telefono' => 'nullable|string|max:20',
+            'direccion' => 'nullable|string|max:70',
             'id_barrio' => 'nullable|integer',
-            'id_problematica' => 'required|integer',
+            'id_problematica' => 'nullable|integer',
             'id_sub' => 'nullable|integer',
         ]);
 

@@ -279,7 +279,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     /* ===============================
-       FORM LEGAJO
+        FORM LEGAJO
     =============================== */
     const formLegajo = document.getElementById('form-legajo');
 
@@ -287,6 +287,40 @@ if (formLegajo) {
     formLegajo.addEventListener('submit', function (e) {
         e.preventDefault();
 
+        // Campos que SÍ son obligatorios
+        const obligatorios = [
+            'numero',
+            'nombre',
+            'apellido',
+            'id_genero',
+            'id_localidad',
+            'fecha_nacimiento',
+            'dni',
+            'fecha',
+            'id_encargado',
+            'organismo_id',
+            'motivo'
+        ];
+
+        let errores = [];
+
+        obligatorios.forEach(id => {
+            const campo = document.getElementById(id);
+            if (!campo || !campo.value.trim()) {
+                errores.push(`⚠ El campo "${campo?.previousElementSibling?.innerText || id}" es obligatorio`);
+            }
+        });
+
+        if (errores.length > 0) {
+            Swal.fire(
+                "Formulario incompleto",
+                errores.join('<br>'),
+                "warning"
+            );
+            return; // ❌ No envía el formulario
+        }
+
+        // ✅ Si pasa validación → recién ahí se envía
         fetch("{{ route('legajo.store') }}", {
             method: 'POST',
             headers: {
@@ -295,7 +329,6 @@ if (formLegajo) {
             body: new FormData(this)
         })
         .then(async res => {
-
             if (res.status === 422) {
                 const data = await res.json();
                 let mensajes = Object.values(data.errors).flat().join('\n');
@@ -316,6 +349,7 @@ if (formLegajo) {
         });
     });
 }
+
 
 
 });

@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\File;
 class CausaController extends Controller
 {
     //
-     public function create($legajo_id)
+    public function create($legajo_id)
     {
         return view('causa.create', [
             'legajo' => Legajo::findOrFail($legajo_id),
@@ -28,7 +28,7 @@ class CausaController extends Controller
         'legajo_id' => 'required|exists:legajo,id',
         'tipo_causa_id' => 'required|exists:causa_penal,id',
         'fecha' => 'required|date',
-        'ipp' => 'required|numeric',
+        'ipp' => 'required|string|max:50',
         'descripcion' => 'required|string',
     ]);
 

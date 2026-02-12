@@ -108,7 +108,7 @@
 
                     <div class="col-md-3 mb-3">
                         <label for="telefono">Teléfono</label>
-                        <input type="number" class="form-control" id="telefono" name="telefono"
+                        <input type="text" class="form-control" id="telefono" name="telefono"
                                value="{{ old('telefono', $legajo->telefono) }}">
                     </div>
 

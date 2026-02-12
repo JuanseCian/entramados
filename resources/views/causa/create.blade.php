@@ -44,10 +44,11 @@
             </div>
             <div class="mb-3">
                 <label class="form-label">Numero IPP</label>
-                <input type="number"
+                <input type="text"
                        name="ipp"
                        class="form-control"
                        required
+                       placeholder="Ej: IPP-123/2025"
                        >
             </div>
             {{-- TIPO --}}

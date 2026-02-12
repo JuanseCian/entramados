@@ -191,7 +191,9 @@ class LegajoController extends Controller
             'causasPenales'
         ])->findOrFail($id);
 
-        $barrios = Barrio::where('id_localidad', $legajo->id_localidad)->get();
+        $barrios = Barrio::where('id_localidad', $legajo->id_localidad)
+            ->orderBy('nombre', 'asc')
+            ->get();
         $localidades = Localidad::all();
         $cuds = Cud::all();
         $encargados = Encargado::all();
@@ -216,6 +218,7 @@ class LegajoController extends Controller
     public function update(Request $request, $id)
     {
         $legajo = Legajo::findOrFail($id);
+        
 
         $numeroNormalizado = strtoupper(ltrim($request->numero, '0'));
 
@@ -231,12 +234,12 @@ class LegajoController extends Controller
             'dni' => 'required|integer',
             'fecha_ingreso' => 'required|date',
             'motivo_ingreso' => 'required|string',
-            'fase' => 'required|string',
+            'fase' => 'nullable|string|max:50',
             'id_referente_familiar' => 'nullable|integer',
             'id_encargado' => 'required|integer',
             'id_localidad' => 'required|integer',
             'fecha_nacimiento' => 'required|date',
-            'telefono' => 'required|string|max:20',
+            'telefono' => 'nullable|string|max:20',
             'direccion' => 'required|string|max:70',
             'id_barrio' => 'nullable|integer',
             'id_problematica' => 'required|integer',

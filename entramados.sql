@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Feb 12, 2026 at 02:31 PM
+-- Generation Time: Feb 24, 2026 at 03:21 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -382,6 +382,31 @@ INSERT INTO `encargado` (`id`, `nombre`, `apellido`, `dni`, `telefono`, `direcci
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `escolaridades`
+--
+
+CREATE TABLE `escolaridades` (
+  `id` bigint UNSIGNED NOT NULL,
+  `legajo_id` bigint UNSIGNED NOT NULL,
+  `concurre` tinyint(1) NOT NULL DEFAULT '0',
+  `institucion` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `nivel` enum('Primario','Secundario','Secundario Tecnico') COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `anio` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `direccion_institucion` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `escolaridades`
+--
+
+INSERT INTO `escolaridades` (`id`, `legajo_id`, `concurre`, `institucion`, `nivel`, `anio`, `direccion_institucion`, `created_at`, `updated_at`) VALUES
+(5, 1, 1, 'isft38', 'Secundario', '3ro', 'ii876', '2026-02-24 18:19:08', '2026-02-24 18:19:16');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `failed_jobs`
 --
 
@@ -497,7 +522,7 @@ INSERT INTO `legajo` (`id`, `organismo_id`, `fase`, `nombre`, `apellido`, `dni`,
 (7, 2, 'FASE 1', 'ss', 'ss', '33', 2, '2016-11-13', '--', NULL, 2, 5, '2012-02-21', '22', 'cd', 63, NULL, 1, 3, 'SNSN7', '2026-02-02 18:26:40', NULL, NULL, '2026-02-02 18:26:40', NULL),
 (8, 1, 'FASE 2', 'Juan Segundo', 'Cian', '45032231', 2, '2026-02-19', '.', NULL, 1, 5, '2014-03-31', '03364318066', 'Almafuerte 748', 96, NULL, 3, 13, 'SNSN8', '2026-02-02 18:35:10', NULL, NULL, '2026-02-02 18:35:10', NULL),
 (9, 7, 'S', 'PEDRO', 'PEREZ', '7373', 1, '2026-02-02', 'B', NULL, 2, 5, '2009-12-08', '73737', '383S', 34, NULL, 12, NULL, 'SNSN9', '2026-02-12 16:26:08', NULL, NULL, '2026-02-12 16:26:08', NULL),
-(10, 3, NULL, 'TATA', 'TALLAMI', '111', 1, '2026-02-11', 'Q', NULL, 2, 5, '2026-02-10', NULL, 'a', 89, NULL, 1, 1, 'SNSN10', '2026-02-12 16:34:48', 8, NULL, '2026-02-12 17:25:19', NULL);
+(10, 3, NULL, 'TATA', 'TALLAMI', '111', 1, '2026-02-11', 'QADSUGDASDUASUDBSAIUBDIAUSBDUBSAIUDBSAUIDASBDSABDIUSABDIUSAD', NULL, 2, 5, '2026-02-10', NULL, 'a', 89, NULL, 1, 1, 'SNSN10', '2026-02-12 16:34:48', 8, NULL, '2026-02-13 18:02:07', NULL);
 
 -- --------------------------------------------------------
 
@@ -530,8 +555,8 @@ INSERT INTO `legajo_causa_penal` (`id`, `legajo_id`, `causa_penal_id`, `IPP`, `c
 (7, 3, 15, '456', '2026-02-02 16:52:30', '2026-02-02 16:52:30', '2026-02-21', 'er'),
 (8, 2, 17, '5678', '2026-02-02 16:52:52', '2026-02-02 16:52:52', '2026-02-21', 'h'),
 (9, 5, 2, '234', '2026-02-08 16:44:10', '2026-02-08 16:44:10', '2025-10-30', 'q'),
-(10, 10, 14, '229', '2026-02-12 17:15:08', '2026-02-12 17:15:08', '2026-02-12', 'Q'),
-(11, 10, 3, '2345-878.8881', '2026-02-12 17:18:05', '2026-02-12 17:18:05', '2026-02-08', 'aa');
+(12, 10, 41, '2345-878.8881', '2026-02-12 18:28:51', '2026-02-12 18:28:51', '2026-02-08', 'aa'),
+(13, 10, 54, '229', '2026-02-12 18:29:04', '2026-02-12 18:29:04', '2026-02-12', 'Q');
 
 -- --------------------------------------------------------
 
@@ -831,7 +856,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (23, '2026_01_28_134102_create_intervenciones_table', 1),
 (24, '2026_01_28_134456_create_legajo_causa_penal_table', 1),
 (25, '2026_01_28_135834_create_registros_eliminados_table', 1),
-(26, '2026_01_30_144307_add_unique_to_legajo_numero', 1);
+(26, '2026_01_30_144307_add_unique_to_legajo_numero', 1),
+(27, '2026_02_24_125305_create_escolaridades_table', 2);
 
 -- --------------------------------------------------------
 
@@ -1411,6 +1437,13 @@ ALTER TABLE `encargado`
   ADD KEY `encargado_id_localidad_foreign` (`id_localidad`);
 
 --
+-- Indexes for table `escolaridades`
+--
+ALTER TABLE `escolaridades`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `escolaridades_legajo_id_foreign` (`legajo_id`);
+
+--
 -- Indexes for table `failed_jobs`
 --
 ALTER TABLE `failed_jobs`
@@ -1579,7 +1612,7 @@ ALTER TABLE `barrio`
 -- AUTO_INCREMENT for table `causa_penal`
 --
 ALTER TABLE `causa_penal`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=57;
 
 --
 -- AUTO_INCREMENT for table `cud`
@@ -1598,6 +1631,12 @@ ALTER TABLE `derivacion`
 --
 ALTER TABLE `encargado`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `escolaridades`
+--
+ALTER TABLE `escolaridades`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -1627,7 +1666,7 @@ ALTER TABLE `legajo`
 -- AUTO_INCREMENT for table `legajo_causa_penal`
 --
 ALTER TABLE `legajo_causa_penal`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `legajo_referente`
@@ -1645,7 +1684,7 @@ ALTER TABLE `localidad`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
 -- AUTO_INCREMENT for table `nivel`
@@ -1729,6 +1768,12 @@ ALTER TABLE `barrio`
 --
 ALTER TABLE `encargado`
   ADD CONSTRAINT `encargado_id_localidad_foreign` FOREIGN KEY (`id_localidad`) REFERENCES `localidad` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `escolaridades`
+--
+ALTER TABLE `escolaridades`
+  ADD CONSTRAINT `escolaridades_legajo_id_foreign` FOREIGN KEY (`legajo_id`) REFERENCES `legajo` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `intervenciones`

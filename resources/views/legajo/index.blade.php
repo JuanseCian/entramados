@@ -47,7 +47,7 @@
                                 <td>{{ $legajo->nombre }}</td>
                                 <td>{{ $legajo->apellido }}</td>
                                 <td>{{ $legajo->dni }}</td>
-                                 <td>{{ $legajo->cud ? $legajo->cud->numero_cud : 'No tiene CUD' }}</td>
+                                <td>{{ $legajo->cud ? $legajo->cud->numero_cud : 'No tiene CUD' }}</td>
                                 <td>{{ \Carbon\Carbon::parse($legajo->fecha_ingreso)->format('d/m/Y') }}</td>
                                 <td>{{ $legajo->motivo_ingreso }}</td>
 

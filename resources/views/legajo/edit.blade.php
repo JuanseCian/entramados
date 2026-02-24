@@ -231,6 +231,73 @@
 
                     </div>
 
+                    <!-- ESCOLARIDAD -->
+                    <div class="col-md-6 mb-3">
+
+                        <button id="botoncud" type="button"
+                                class="btn btn-primary w-100 mb-2"
+                                data-bs-toggle="modal" data-bs-target="#modalEscolaridad">
+                            Agregar Escolaridad
+                        </button>
+
+                        <div class="accordion" id="accordionEscolaridad">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingEscolaridad">
+                                    <button class="accordion-button collapsed btn-soft"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#collapseEscolaridad"
+                                            aria-expanded="false">
+                                        Escolaridad del Legajo
+                                    </button>
+                                </h2>
+
+                                <div id="collapseEscolaridad"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#accordionEscolaridad">
+
+                                    <div class="accordion-body" style="background:#f6f3ff;">
+
+                                        @if($legajo->escolaridad)
+
+                                            <div class="d-flex justify-content-between align-items-start mb-2">
+
+                                                <div>
+                                                    @if($legajo->escolaridad->concurre)
+                                                        <span class="badge bg-success">Concurre</span>
+                                                    @else
+                                                        <span class="badge bg-danger">No concurre</span>
+                                                    @endif
+                                                </div>
+
+                                                <div>
+                                                    <a href="{{ route('escolaridades.edit', $legajo->escolaridad->id) }}"
+                                                    class="btn btn-sm btn-outline-primary">
+                                                    Editar
+                                                    </a>
+                                                </div>
+
+                                            </div>
+
+                                            @if($legajo->escolaridad->concurre)
+                                                <p class="mb-1"><strong>Institución:</strong> {{ $legajo->escolaridad->institucion }}</p>
+                                                <p class="mb-1"><strong>Nivel:</strong> {{ $legajo->escolaridad->nivel }}</p>
+                                                <p class="mb-1"><strong>Año:</strong> {{ $legajo->escolaridad->anio }}</p>
+                                                <p class="mb-1"><strong>Dirección:</strong> {{ $legajo->escolaridad->direccion_institucion }}</p>
+                                            @endif
+
+                                        @else
+                                            <div class="text-muted text-center">
+                                                No hay escolaridad cargada
+                                            </div>
+                                        @endif
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
 
 
 
@@ -749,6 +816,95 @@
     </div>
 </div>
 
+<!-- MODAL PARA ESCOLARIDAD -->
+<div class="modal fade" id="modalEscolaridad" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <form action="{{ route('escolaridades.store') }}" method="POST">
+                @csrf
+                <input type="hidden" name="legajo_id" value="{{ $legajo->id }}">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        Escolaridad – Legajo Nº {{ $legajo->numero }}
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                @php
+                    $esc = $legajo->escolaridad;
+                @endphp
+
+                <div class="modal-body">
+
+                    <!-- CHECK -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">
+                            ¿Concurre a una institución educativa?
+                        </label>
+
+                        <div>
+                            <input type="radio"
+                                name="concurre"
+                                value="1"
+                                class="concurre-radio"
+                                {{ isset($esc) && $esc->concurre ? 'checked' : '' }}>
+                            Sí
+                        </div>
+
+                        <div>
+                            <input type="radio"
+                                name="concurre"
+                                value="0"
+                                class="concurre-radio"
+                                {{ isset($esc) && !$esc->concurre ? 'checked' : '' }}>
+                            No
+                        </div>
+                    </div>
+
+                    <!-- CAMPOS -->
+                    <div id="camposEscolaridad" style="display: none;">
+
+                        <div class="mb-3">
+                            <label>Institución</label>
+                            <input type="text" name="institucion" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Nivel</label>
+                            <select name="nivel" class="form-control">
+                                <option value="">Seleccione</option>
+                                <option value="Primario">Primario</option>
+                                <option value="Secundario">Secundario</option>
+                                <option value="Secundario Técnico">Secundario Técnico</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Año</label>
+                            <input type="text" name="anio" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Dirección de la institución</label>
+                            <input type="text" name="direccion_institucion" class="form-control">
+                        </div>
+
+                    </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-primary w-100">
+                        Guardar Escolaridad
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
 <style>
     .btn-soft {
     background: #f1f5ff;
@@ -879,5 +1035,50 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 @endif
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
+    document.querySelectorAll(".concurre-check").forEach(check => {
+        check.addEventListener("change", function () {
+
+            const modal = this.closest(".modal");
+            const campos = modal.querySelector(".campos-escolaridad");
+
+            if (this.checked) {
+                campos.classList.remove("d-none");
+            } else {
+                campos.classList.add("d-none");
+            }
+        });
+    });
+
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const radios = document.querySelectorAll(".concurre-radio");
+    const campos = document.getElementById("camposEscolaridad");
+
+    function toggleCampos() {
+        const seleccionado = document.querySelector(".concurre-radio:checked");
+
+        if (seleccionado && seleccionado.value === "1") {
+            campos.style.display = "block";
+        } else {
+            campos.style.display = "none";
+
+            // Limpia los campos si es NO
+            campos.querySelectorAll("input, select").forEach(el => el.value = "");
+        }
+    }
+
+    radios.forEach(radio => {
+        radio.addEventListener("change", toggleCampos);
+    });
+
+    toggleCampos(); // Ejecuta al cargar
+});
+</script>
 @endsection

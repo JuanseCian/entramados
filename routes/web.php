@@ -177,3 +177,6 @@ require __DIR__.'/organismo.php';
 
 //rutas de Password Reset
 require __DIR__.'/passreset.php';
+
+//rutas de Escolaridad
+require __DIR__.'/escolaridades.php';

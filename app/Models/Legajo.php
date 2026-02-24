@@ -67,14 +67,14 @@ public function actas()
     }
  
 
-public function causasPenales()
-{
-    return $this->belongsToMany(
-        CausaPenal::class,
-        'legajo_causa_penal'
-    )->withPivot('IPP', 'fecha', 'descripcion')
-     ->withTimestamps();
-}
+    public function causasPenales()
+    {
+        return $this->belongsToMany(
+            CausaPenal::class,
+            'legajo_causa_penal'
+        )->withPivot('IPP', 'fecha', 'descripcion')
+        ->withTimestamps();
+    }
     public function barrio()
     {
         return $this->belongsTo(Barrio::class, 'id_barrio');
@@ -114,6 +114,10 @@ public function causasPenales()
         return $this->belongsTo(Organismo::class);
     }
 
+    public function escolaridad()
+    {
+        return $this->hasOne(Escolaridad::class, 'legajo_id');
+    }
 
 
 }

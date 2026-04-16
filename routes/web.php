@@ -90,7 +90,9 @@ Route::get('/admin/legajo', [LegajoController::class, 'index'])->name('admin.leg
 
 
 // routes/web.php
-Route::resource('legajo', LegajoController::class);
+Route::middleware(['auth'])->group(function () {
+    Route::resource('legajo', LegajoController::class);
+});
 Route::get(
     '/legajo/{legajo}/descargar-zip',
     [PdfController::class, 'descargarZipPorLegajo']

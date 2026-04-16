@@ -5,7 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\Acta;
+use App\Models\Genero;
+use App\Models\Localidad;
+use App\Models\Barrio;
 use App\Models\CausaPenal;
+
 class Legajo extends Model
 {
     use SoftDeletes;
@@ -39,28 +43,27 @@ class Legajo extends Model
         'deleted_by', // Campo para registrar quién eliminó
     ];
 
-    protected $dates = ['deleted_at']; // Activar el manejo de deleted_at para soft deletes
-public function actas()
-{
-    return $this->hasMany(Acta::class, 'id_legajo');
-}
+    protected $dates = ['deleted_at']; 
+
+    public function actas()
+    {
+        return $this->hasMany(Acta::class, 'id_legajo');
+    }
+
     public static function boot()
     {
         parent::boot();
 
-        // Asignar el usuario que elimina el registro
         static::deleting(function ($model) {
             $model->deleted_by = auth()->user()->id ?? null;
             $model->save();
         });
 
-        // Asignar el usuario que actualiza el registro
         static::updating(function ($model) {
             $model->updated_by = auth()->user()->id ?? null;
         });
     }
 
-    // Relaciones con otros modelos
     public function cud()
     {
         return $this->belongsTo(Cud::class, 'id_cud');
@@ -81,14 +84,14 @@ public function actas()
     }
 
     public function referentesFamiliares()
-{
-    return $this->belongsToMany(
-        ReferenteFamiliar::class,
-        'legajo_referente',
-        'legajo_id',
-        'referente_familiar_id'
-    )->withTimestamps();
-}
+    {
+        return $this->belongsToMany(
+            ReferenteFamiliar::class,
+            'legajo_referente',
+            'legajo_id',
+            'referente_familiar_id'
+        )->withTimestamps();
+    }
     
     public function intervenciones()
     {
@@ -119,5 +122,14 @@ public function actas()
         return $this->hasOne(Escolaridad::class, 'legajo_id');
     }
 
+    public function genero()
+    {
+        return $this->belongsTo(Genero::class, 'id_genero');
+    }
+
+    public function localidad()
+    {
+        return $this->belongsTo(Localidad::class, 'id_localidad');
+    }
 
 }

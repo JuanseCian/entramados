@@ -86,6 +86,53 @@ class LegajoController extends Controller
         return view('legajo.index', compact('legajos'));
     }
 
+    //FUNCION PARA EXPONER API
+    public function buscarPorDni($dni)
+    {
+        $legajo = Legajo::with([
+            'genero',
+            'localidad',
+            'barrio'
+        ])->where('dni', $dni)->first();
+
+        if (!$legajo) {
+            return response()->json([
+                'existe' => false
+            ]);
+        }
+
+        return response()->json([
+            'existe' => true,
+            'data' => [
+                'dni' => $legajo->dni,
+                'nombre' => $legajo->nombre,
+                'apellido' => $legajo->apellido,
+                'fecha_nacimiento' => $legajo->fecha_nacimiento,
+                'telefono' => $legajo->telefono,
+                'direccion' => $legajo->direccion,
+                'genero' => optional($legajo->genero)->descripcion,
+                'localidad' => optional($legajo->localidad)->nombre,
+                'barrio' => optional($legajo->barrio)->nombre,
+            ]
+        ]);
+    }
+
+    public function buscarVariosDni(Request $request)
+    {
+        $dnis = $request->input('dnis', []);
+
+        if (!is_array($dnis) || empty($dnis)) {
+            return response()->json([
+                'dnis' => []
+            ]);
+        }
+
+        $legajos = Legajo::whereIn('dni', $dnis)->get(['id', 'dni']);
+
+        return response()->json([
+            'data' => $legajos
+        ]);
+    }
 
     public function store(Request $request)
     {

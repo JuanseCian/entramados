@@ -1,7 +1,31 @@
 @extends('layouts.app')
 
 
+<style>
+    .btn-direccion-genero {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #fff;
+        text-decoration: none;
+        background: linear-gradient(135deg, #6a63c7, #8b85ff);
+        transition: all 0.2s ease;
+    }
 
+    .btn-direccion-genero:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 10px rgba(106, 99, 199, 0.3);
+    }
+
+    .areas-text {
+        font-size: 0.65rem;
+        color: #6c757d;
+        margin-top: 4px;
+    }
+
+</style>
 @section('content')
 @if(isset($q))
     <div class="alert alert-info">
@@ -36,6 +60,7 @@
                             <th>Motivo de Ingreso</th>
                             <th>Causas Penales</th>
                             <th>Problemática</th>
+                            <th>Intervenciones exteriores</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
@@ -90,6 +115,53 @@
 
 
                                 <td>{{ $legajo->problematica->nombre ?? '—' }}</td>
+
+                                <td class="text-center">
+
+                                    @if(isset($personasDG[$legajo->dni]))
+
+                                        <a href="{{ env('DIRECCION_GENERO_URL') }}/personas/{{ $personasDG[$legajo->dni] }}/edit"
+                                        target="_blank"
+                                        class="badge text-white px-3 py-2 text-decoration-none shadow-sm"
+                                        style="background: linear-gradient(45deg, #6f42c1, #8959e0); border-radius: 50px;">
+                                            Dirección de Género
+                                        </a>
+
+                                        {{-- AREAS --}}
+                                        <div class="d-flex gap-1 justify-content-center flex-wrap mt-1">
+
+                                            @foreach($areasDG[$legajo->dni] ?? [] as $area)
+
+                                                @if($area == 'IVE')
+                                                    <span class="badge text-white px-2 py-1"
+                                                        style="background: linear-gradient(45deg, #28a745, #34ce57); border-radius: 50px;">
+                                                        IVE
+                                                    </span>
+                                                @endif
+
+                                                @if($area == 'GÉNERO')
+                                                    <span class="badge text-white px-2 py-1"
+                                                        style="background: linear-gradient(45deg, #6f42c1, #8959e0); border-radius: 50px;">
+                                                        GÉNERO
+                                                    </span>
+                                                @endif
+
+                                                @if($area == 'MASCULINIDADES')
+                                                    <span class="badge text-white px-2 py-1"
+                                                        style="background: linear-gradient(45deg, #00667b, #008ba8); border-radius: 50px;">
+                                                        MASCULINIDADES
+                                                    </span>
+                                                @endif
+
+                                            @endforeach
+
+                                        </div>
+
+                                    @else
+                                        <span class="text-muted">—</span>
+                                    @endif
+
+                                </td>
 
                                 <td>
                                     <a href="{{ route('legajo.edit', $legajo->id) }}"

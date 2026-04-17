@@ -353,6 +353,101 @@ if (formLegajo) {
 
 
 });
+
+
+const inputDni = document.getElementById('dni');
+
+if (inputDni) {
+    inputDni.addEventListener('blur', function () {
+
+        const dni = this.value;
+
+        if (!dni || dni.length < 7) return;
+
+        fetch(`{{ env('DIRECCION_GENERO_API_URL') }}/persona/${dni}`, {
+            headers: {
+                'API-KEY': '{{ env('API_KEY') }}'
+            }
+        })
+        .then(res => res.json())
+        .then(data => {
+
+            if (!data.existe) return;
+
+            const persona = data.data;
+            
+            Swal.fire({
+                title: 'Persona encontrada',
+                text: 'Esta persona ya está registrada en Dirección-Género. Se autocompletarán los datos.',
+                icon: 'info',
+                timer: 2500,
+                showConfirmButton: false
+            });
+
+            document.getElementById('nombre').value = persona.nombre ?? '';
+            document.getElementById('apellido').value = persona.apellido ?? '';
+            document.getElementById('fecha_nacimiento').value = persona.fecha_nacimiento ?? '';
+            document.getElementById('telefono').value = persona.telefono ?? '';
+            document.getElementById('direccion').value = persona.direccion ?? '';
+
+            const generoSelect = document.getElementById('id_genero');
+
+            if (generoSelect && persona.sexo) {
+
+                const mapaGenero = {
+                    'masculino': 'hombre',
+                    'femenino': 'mujer'
+                };
+
+                const sexoApi = persona.sexo.toLowerCase().trim();
+                const generoBuscado = mapaGenero[sexoApi];
+
+                if (generoBuscado) {
+                    for (let option of generoSelect.options) {
+                        if (option.text.toLowerCase().trim() === generoBuscado) {
+                            generoSelect.value = option.value;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            const localidadSelect = document.getElementById('id_localidad');
+            if (localidadSelect && persona.localidad) {
+                for (let option of localidadSelect.options) {
+                    if (option.text.toLowerCase() === persona.localidad.toLowerCase()) {
+                        localidadSelect.value = option.value;
+
+                        localidadSelect.dispatchEvent(new Event('change'));
+
+                        setTimeout(() => {
+                            const barrioSelect = document.getElementById('id_barrio');
+
+                            if (barrioSelect && persona.barrio) {
+                                for (let option of barrioSelect.options) {
+                                    if (option.text.toLowerCase() === persona.barrio.toLowerCase()) {
+                                        barrioSelect.value = option.value;
+                                        break;
+                                    }
+                                }
+                            }
+
+                        }, 500);
+
+                        break;
+                    }
+                }
+            }
+
+        })
+        .catch(err => {
+            console.error('Error API:', err);
+        });
+
+    });
+
+    
+}
 </script>
 </div>
 

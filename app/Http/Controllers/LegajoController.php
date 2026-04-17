@@ -17,6 +17,7 @@ use App\Models\Acta;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Http;
 use PhpOffice\PhpWord\PhpWord;
 use PhpOffice\PhpWord\IOFactory;
 
@@ -80,13 +81,38 @@ class LegajoController extends Controller
     public function index()
     {
         $legajos = Legajo::with(['problematica', 'causasPenales'])
-        ->orderBy('id', 'desc')
-        ->simplePaginate(20);
+            ->orderBy('id', 'desc')
+            ->simplePaginate(20);
 
-        return view('legajo.index', compact('legajos'));
+        $dnis = $legajos->pluck('dni')->filter()->values()->toArray();
+
+        $personasDG = [];
+        $areasDG = [];
+
+        if (!empty($dnis)) {
+            try {
+                $response = Http::post(
+                    env('DIRECCION_GENERO_API_URL') . '/personas/buscar-varios',
+                    ['dnis' => $dnis]
+                );
+
+                if ($response->ok()) {
+
+                    foreach ($response->json('data') as $persona) {
+
+                        $personasDG[$persona['dni']] = $persona['id'];
+                        $areasDG[$persona['dni']] = $persona['areas'] ?? [];
+                    }
+                }
+
+            } catch (\Exception $e) {
+                // opcional log
+            }
+        }
+
+        return view('legajo.index', compact('legajos', 'personasDG', 'areasDG'));
     }
 
-    //FUNCION PARA EXPONER API
     public function buscarPorDni($dni)
     {
         $legajo = Legajo::with([
@@ -225,6 +251,7 @@ class LegajoController extends Controller
             'ruta' => "archivos/legajo_{$legajo->id}/{$nombreWord}",
         ]);
 
+        
         return redirect()
             ->route('legajo.index')
             ->with('success', 'Legajo creado y acta generada correctamente.');

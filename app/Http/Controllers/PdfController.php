@@ -112,5 +112,15 @@ public function descargarImagen(Request $request)
         ->download($zipPath)
         ->deleteFileAfterSend(true);
 }
+public function verImagen(Request $request)
+{
+    $ruta = public_path($request->ruta);
 
+    if (!file_exists($ruta)) {
+        return redirect()->back()
+            ->with('error', 'La imagen no existe.');
+    }
+
+    return response()->file($ruta);
+}
 }

@@ -152,7 +152,8 @@ Route::get('/referente_familiar', [EditRefController::class, 'index'])->name('re
 //rutas para barrios 
 Route::get('/get-barrios/{localidad_id}', [LegajoController::class, 'getBarrios']);
 Route::get('/get-sub-problematicas/{problematica_id}', [LegajoController::class, 'getSubProblematicas']);
-
+Route::get('/imagen/ver', [PdfController::class, 'verImagen'])
+    ->name('imagen.ver');
 //rutas de Intervencion
 require __DIR__.'/intervencion.php';
 

@@ -12,10 +12,13 @@ class Acta extends Model
 
     protected $table = 'actas';
 
-    protected $fillable = [
+     protected $fillable = [
         'nombre',
-        'id_legajo',
         'ruta',
+        'id_legajo',
+        'intervencion_id',
+        'updated_by',
+        'deleted_by'
     ];
 
     protected static function booted()
@@ -32,7 +35,10 @@ class Acta extends Model
             }
         });
     }
-
+     public function intervencion()
+    {
+        return $this->belongsTo(Intervencion::class, 'intervencion_id');
+    }
     public function legajo()
     {
         return $this->belongsTo(Legajo::class, 'id_legajo');

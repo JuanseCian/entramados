@@ -63,11 +63,12 @@ class IntervencionController extends Controller
                 $nombreArchivo = time() . '_' . uniqid() . '.' . $archivo->getClientOriginalExtension();
                 $archivo->move($carpetaLegajo, $nombreArchivo);
 
-                Acta::create([
-                    'nombre' => $archivo->getClientOriginalName(),
-                    'id_legajo' => $request->legajo_id,
-                    'ruta' => 'archivos/legajo_' . $request->legajo_id . '/' . $nombreArchivo,
-                ]);
+               Acta::create([
+                'nombre' => $archivo->getClientOriginalName(),
+                'id_legajo' => $request->legajo_id,
+                'ruta' => 'archivos/legajo_' . $request->legajo_id . '/' . $nombreArchivo,
+                'intervencion_id' => $intervencion->id 
+            ]);
             }
         }
 
@@ -108,25 +109,40 @@ class IntervencionController extends Controller
             ->route('legajo.edit', $intervencion->legajo_id)
             ->with('success', 'Intervención y word creados.');
     }
-      public function edit($id)
-    {
-        $intervencion = Intervencion::findOrFail($id);
-        $legajo = $intervencion->legajo;
+    public function edit($id)
+{
+    $intervencion = Intervencion::findOrFail($id);
+    $legajo = $intervencion->legajo;
 
-        $derivaciones = Derivacion::orderBy('descripcion')->get();
-        $problematicas = Problematica::orderBy('nombre')->get();
-        $subProblematicas = SubProblematica::orderBy('nombre')->get();
-        $tiposIntervencion = TipoIntervencion::orderBy('nombre')->get();
+    $derivaciones = Derivacion::orderBy('descripcion')->get();
+    $problematicas = Problematica::orderBy('nombre')->get();
+    $subProblematicas = SubProblematica::orderBy('nombre')->get();
+    $tiposIntervencion = TipoIntervencion::orderBy('nombre')->get();
 
-        return view('intervencion.edit', compact(
-            'intervencion',
-            'legajo',
-            'derivaciones',
-            'problematicas',
-            'subProblematicas',
-            'tiposIntervencion'
-        ));
-    }
+  
+    $actas = Acta::where('intervencion_id', $intervencion->id)->get();
+
+   $imagenes = Acta::where('intervencion_id', $intervencion->id)
+    ->where(function ($query) {
+        $query->where('ruta', 'like', '%.jpg')
+              ->orWhere('ruta', 'like', '%.jpeg')
+              ->orWhere('ruta', 'like', '%.png')
+              ->orWhere('ruta', 'like', '%.webp');
+    })
+    ->pluck('ruta');
+
+    $imagenes = $imagenes->values();
+
+    return view('intervencion.edit', compact(
+        'intervencion',
+        'legajo',
+        'derivaciones',
+        'problematicas',
+        'subProblematicas',
+        'tiposIntervencion',
+        'imagenes' 
+    ));
+}
 
     public function update(Request $request, $id)
 {

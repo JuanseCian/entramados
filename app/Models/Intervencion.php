@@ -37,6 +37,10 @@ class Intervencion extends Model
     {
         return $this->belongsTo(Derivacion::class, 'derivacion_id');
     }
+    public function actas()
+{
+    return $this->hasMany(Acta::class, 'intervencion_id');
+}
 
     public function problematica()
     {

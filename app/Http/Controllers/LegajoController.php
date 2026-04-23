@@ -82,7 +82,7 @@ class LegajoController extends Controller
     {
         $legajos = Legajo::with(['problematica', 'causasPenales'])
             ->orderBy('id', 'desc')
-            ->simplePaginate(20);
+            ->Paginate(20);
 
         $dnis = $legajos->pluck('dni')->filter()->values()->toArray();
 
@@ -334,10 +334,10 @@ class LegajoController extends Controller
                 ->withInput();
         }
         
-        $legajo->update($request->except('_token'));
+        $legajo->update($request->except('_token', 'page'));
 
         return redirect()
-            ->route('legajo.index')
+            ->route('legajo.index', ['page' => $request->input('page')])
             ->with('success', 'Legajo actualizado con éxito');
     }
 

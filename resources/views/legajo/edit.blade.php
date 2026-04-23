@@ -29,6 +29,7 @@
         <form action="{{ route('legajo.update', $legajo->id) }}" method="POST">
             @csrf
             @method('PUT')
+            <input type="hidden" name="page" value="{{ request('page') }}">
 
             <br>
 
@@ -440,7 +441,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary w-100 mt-3">Actualizar</button>
-            <a href="{{ route('legajo.index') }}" class="btn btn-secondary w-100 mt-2">Cancelar</a>
+            <a href="{{ route('legajo.index', ['page' => request('page')]) }}" class="btn btn-secondary w-100 mt-2">Cancelar</a>
 
             <input type="hidden" id="id_referente_familiar" name="id_referente_familiar"
             value="{{ old('id_referente_familiar', $legajo->id_referente_familiar) }}">

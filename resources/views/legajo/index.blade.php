@@ -30,8 +30,10 @@
     .table-compact th, .table-compact td {
         font-size: 0.85rem; /* Achicamos un poco la letra para que entre todo */
         vertical-align: middle;
+        padding-top: .7rem;
+        padding-bottom: .7rem;
     }
-    
+
     .no-wrap {
         white-space: nowrap; /* Evita que los textos cortos se corten en varias líneas */
     }
@@ -42,10 +44,67 @@
         overflow: hidden;
         text-overflow: ellipsis; /* Agrega "..." si es muy largo */
     }
-    
+
     .card-full-width {
-        border-radius: 10px;
+        border-radius: var(--radius-lg, 14px);
         box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+
+    .headerlegajo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #fff !important;
+    }
+
+    .headerlegajo-title {
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+    }
+
+    .headerlegajo-badge {
+        background: rgba(255,255,255,.18);
+        color: #fff;
+        font-size: .75rem;
+        font-weight: 600;
+        padding: .3rem .75rem;
+        border-radius: 999px;
+    }
+
+    .legajo-pill {
+        display: inline-block;
+        background-color: var(--brand-100, #e7f1f5);
+        color: var(--brand-800, #163a49);
+        font-weight: 700;
+        font-size: .78rem;
+        padding: .3rem .65rem;
+        border-radius: 999px;
+        letter-spacing: .02em;
+    }
+
+    .btn-edit-legajo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background-color: var(--accent-100, #e8f0fe);
+        color: var(--accent-600, #3b74d6);
+        border: none;
+        transition: background-color .15s ease, color .15s ease, transform .15s ease;
+    }
+
+    .btn-edit-legajo:hover {
+        background-color: var(--accent-500, #4f8ef7);
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    .btn-edit-legajo i {
+        font-size: .85rem;
     }
 
     /* Ajuste para que los números de paginación tengan un tamaño normal */
@@ -87,13 +146,14 @@
 
 <div class="container-fluid px-4 py-4"> 
     <div class="card card-full-width w-100"> 
-        <div class="card-header bg-white fw-bold headerlegajo py-4">
-            Lista de legajos
+        <div class="card-header fw-bold headerlegajo py-3 px-4">
+            <span class="headerlegajo-title"><i class="fa-solid fa-folder-open"></i> Lista de legajos</span>
+            <span class="headerlegajo-badge">{{ $legajos->total() }} en total</span>
         </div>
 
         <div class="table-responsive text-center">
             <table class="table table-hover table-compact align-middle mb-0">
-                <thead class="table-light text-uppercase small">
+                <thead class="text-uppercase small">
                     <tr>
                         <th class="no-wrap">Legajo</th>
                         <th>Nombre</th>
@@ -110,7 +170,7 @@
                 <tbody>
                     @foreach($legajos as $legajo)
                         <tr>
-                            <td class="fw-bold no-wrap">{{ $legajo->numero }}</td>
+                            <td class="no-wrap"><span class="legajo-pill">{{ $legajo->numero }}</span></td>
                             <td>{{ $legajo->nombre }}</td>
                             <td>{{ $legajo->apellido }}</td>
                             <td class="no-wrap">{{ $legajo->dni }}</td>
@@ -193,7 +253,7 @@
 
                             <td class="text-center no-wrap">
                                 <a href="{{ route('legajo.edit', $legajo->id) }}?page={{ $legajos->currentPage() }}"
-                                   class="btn btn-outline-primary btn-sm rounded-circle me-1"
+                                   class="btn-edit-legajo"
                                    title="Editar legajo">
                                     <i class="fa-solid fa-pen"></i>
                                 </a>

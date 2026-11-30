@@ -38,7 +38,8 @@ class EstadisticaController extends Controller
             ->leftJoin('causa_penal', 'legajo_causa_penal.causa_penal_id', '=', 'causa_penal.id')
             ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id')
             ->join('zona_barrio', 'barrio.zona_barrio_id', '=', 'zona_barrio.id')
-            ->leftJoin('genero', 'legajo.id_genero', '=', 'genero.id');
+            ->leftJoin('genero', 'legajo.id_genero', '=', 'genero.id')
+            ->leftJoin('organismos', 'legajo.organismo_id', '=', 'organismos.id');
 
         // 2. Aplicamos los filtros a la variable $query
         if ($request->filled('causa_penal_id')) {
@@ -198,6 +199,42 @@ class EstadisticaController extends Controller
             ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
             ->value('total');
 
+        // 🏛️ Legajos por institución de derivación (organismo)
+        $totalPorPolicia = (clone $query)
+            ->whereRaw('UPPER(organismos.descripcion) LIKE ?', ['%COMISAR%'])
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        $totalPorServicioLocal = (clone $query)
+            ->whereRaw('UPPER(organismos.descripcion) LIKE ?', ['%SERVICIO LOCAL%'])
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        $totalPorCentroReferencia = (clone $query)
+            ->whereRaw('UPPER(organismos.descripcion) LIKE ?', ['%CENTRO DE REFERENCIA%'])
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        $totalPorPatronatoLiberados = (clone $query)
+            ->whereRaw('UPPER(organismos.descripcion) LIKE ?', ['%PATRONATO%'])
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        $totalPorUnidadPenitenciaria = (clone $query)
+            ->whereRaw('UPPER(organismos.descripcion) LIKE ?', ['%PENITENCIAR%'])
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        $totalPorEscuela = (clone $query)
+            ->whereRaw('UPPER(organismos.descripcion) LIKE ?', ['%ESCUELA%'])
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        $totalPorCentroSocioeducativo = (clone $query)
+            ->whereRaw('UPPER(organismos.descripcion) LIKE ?', ['%SOCIOEDUCATIVO%'])
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
         // 📅 Nuevos ingresos: mes actual vs. mes anterior (no se filtra por año, es siempre el mes calendario actual)
         $inicioMesActual = now()->startOfMonth();
         $inicioMesAnterior = now()->subMonthNoOverflow()->startOfMonth();
@@ -284,6 +321,13 @@ class EstadisticaController extends Controller
             'totalDetenidos',
             'totalContinuaProcesoPenal',
             'totalAprehendidosEnMes',
+            'totalPorPolicia',
+            'totalPorServicioLocal',
+            'totalPorCentroReferencia',
+            'totalPorPatronatoLiberados',
+            'totalPorUnidadPenitenciaria',
+            'totalPorEscuela',
+            'totalPorCentroSocioeducativo',
             'totalNuevosIngresosMesActual',
             'totalNuevosIngresosMesAnterior',
             'totalBajas',

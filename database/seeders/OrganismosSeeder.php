@@ -65,6 +65,36 @@ class OrganismosSeeder extends Seeder
                 'created_at' => '2026-01-24 01:51:35',
                 'updated_at' => '2026-01-24 01:51:35',
             ],
+            [
+                'id' => 10,
+                'descripcion' => 'CENTRO DE REFERENCIA',
+                'created_at' => '2026-11-30 00:00:00',
+                'updated_at' => '2026-11-30 00:00:00',
+            ],
+            [
+                'id' => 11,
+                'descripcion' => 'PATRONATO DE LIBERADOS',
+                'created_at' => '2026-11-30 00:00:00',
+                'updated_at' => '2026-11-30 00:00:00',
+            ],
+            [
+                'id' => 12,
+                'descripcion' => 'UNIDAD PENITENCIARIA',
+                'created_at' => '2026-11-30 00:00:00',
+                'updated_at' => '2026-11-30 00:00:00',
+            ],
+            [
+                'id' => 13,
+                'descripcion' => 'ESCUELA',
+                'created_at' => '2026-11-30 00:00:00',
+                'updated_at' => '2026-11-30 00:00:00',
+            ],
+            [
+                'id' => 14,
+                'descripcion' => 'CENTRO SOCIOEDUCATIVO',
+                'created_at' => '2026-11-30 00:00:00',
+                'updated_at' => '2026-11-30 00:00:00',
+            ],
         ]);
     }
 }

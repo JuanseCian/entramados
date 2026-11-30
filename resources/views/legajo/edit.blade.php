@@ -2,14 +2,23 @@
 
 @section('content')
 
-<div class="container mt-4">
-    <div class="custom-header">
-        <h2 id="titulolegajo">Editar legajo</h2>
+<div class="container mt-4 legajo-edit-page">
+    <div class="custom-header legajo-edit-header">
+        <div class="legajo-edit-header-left">
+            <span class="legajo-edit-icon"><i class="fa-solid fa-pen-to-square"></i></span>
+            <div>
+                <h2 id="titulolegajo" class="m-0">Editar legajo</h2>
+                <p class="legajo-edit-subtitle mb-0">Legajo Nº {{ $legajo->numero }} — {{ $legajo->nombre }} {{ $legajo->apellido }}</p>
+            </div>
+        </div>
+        <a href="{{ route('legajo.index', ['page' => request('page')]) }}" class="btn btn-outline-light btn-sm">
+            <i class="fa-solid fa-arrow-left"></i> Volver al listado
+        </a>
     </div>
 
     <div class="card p-4 transparent-card" id="contenedorlegajo">
 
-        
+
         @if(session('success'))
             <div class="alert alert-success">
                 {{ session('success') }}
@@ -33,33 +42,33 @@
 
             <br>
 
-            <div class="section1">
-                <h2 class="titulosection1" style="margin:0;height:25px;">Datos personales</h2>
+            <div class="form-section-title">
+                <i class="fa-solid fa-id-card"></i> Datos personales
             </div>
 
-            <div class="borde">
+            <div class="form-section-body">
                 <div class="row g-3">
 
                     <div class="col-md-3 mb-3">
-                        <label for="numero">Número</label>
+                        <label for="numero" class="form-label">Número</label>
                         <input type="text" name="numero" id="numero" class="form-control"
                                value="{{ old('numero', $legajo->numero) }}" required>
                     </div>
 
                     <div class="col-md-3 mb-3">
-                        <label for="nombre">Nombre</label>
+                        <label for="nombre" class="form-label">Nombre</label>
                         <input type="text" name="nombre" id="nombre" class="form-control"
                                value="{{ old('nombre', $legajo->nombre) }}" required>
                     </div>
 
                     <div class="col-md-3 mb-3">
-                        <label for="apellido">Apellido</label>
+                        <label for="apellido" class="form-label">Apellido</label>
                         <input type="text" name="apellido" id="apellido" class="form-control"
                                value="{{ old('apellido', $legajo->apellido) }}">
                     </div>
 
                     <div class="col-md-3 mb-3">
-                        <label for="id_genero">Género</label>
+                        <label for="id_genero" class="form-label">Género</label>
                         <select name="id_genero" id="id_genero" class="form-control">
                             @foreach($generos as $genero)
                                 <option value="{{ $genero->id }}"
@@ -71,7 +80,7 @@
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label for="id_localidad">Localidad</label>
+                        <label for="id_localidad" class="form-label">Localidad</label>
                         <select name="id_localidad" id="id_localidad" class="form-control">
                             @foreach($localidades as $localidad)
                                 <option value="{{ $localidad->id }}"
@@ -83,7 +92,7 @@
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label for="id_barrio">Barrio</label>
+                        <label for="id_barrio" class="form-label">Barrio</label>
                         <select name="id_barrio" id="id_barrio" class="form-control">
                             @foreach($barrios as $barrio)
                                 <option value="{{ $barrio->id }}"
@@ -95,26 +104,26 @@
                     </div>
 
                     <div class="col-md-3 mb-3">
-                        <label for="fecha_nacimiento">Fecha de nacimiento</label>
+                        <label for="fecha_nacimiento" class="form-label">Fecha de nacimiento</label>
                         <input type="date" class="form-control" id="fecha_nacimiento"
                                name="fecha_nacimiento"
                                value="{{ old('fecha_nacimiento', $legajo->fecha_nacimiento) }}" required>
                     </div>
 
                     <div class="col-md-3 mb-3">
-                        <label for="dni">DNI</label>
+                        <label for="dni" class="form-label">DNI</label>
                         <input type="number" name="dni" id="dni" class="form-control"
                                value="{{ old('dni', $legajo->dni) }}" required>
                     </div>
 
                     <div class="col-md-3 mb-3">
-                        <label for="telefono">Teléfono</label>
+                        <label for="telefono" class="form-label">Teléfono</label>
                         <input type="text" class="form-control" id="telefono" name="telefono"
                                value="{{ old('telefono', $legajo->telefono) }}">
                     </div>
 
                     <div class="col-md-3 mb-3">
-                        <label for="direccion">Dirección</label>
+                        <label for="direccion" class="form-label">Dirección</label>
                         <input type="text" name="direccion" id="direccion" class="form-control"
                                value="{{ old('direccion', $legajo->direccion) }}" required>
                     </div>
@@ -312,21 +321,21 @@
 
                 <!-- INTERVENCIONES -->
                 <div class="col-md-6 mb-3">
-                    <div class="card shadow-sm border-0 h-100">
-                        <div class="card-header bg-info text-white fw-bold">
-                            🧩 Intervenciones
+                    <div class="card module-card shadow-sm border-0 h-100">
+                        <div class="card-header module-card-header fw-bold">
+                            <i class="fa-solid fa-diagram-project"></i> Intervenciones
                         </div>
                         <div class="card-body d-grid gap-3">
                             <button type="button"
-                                    class="btn btn-outline-info"
+                                    class="btn btn-outline-secondary"
                                     data-bs-toggle="modal"
                                     data-bs-target="#modalIntervenciones">
-                                Ver intervenciones
+                                <i class="fa-solid fa-list-ul me-1"></i> Ver intervenciones
                             </button>
 
                             <a href="{{ route('intervencion.create', $legajo->id) }}"
                             class="btn btn-outline-primary">
-                                Agregar intervención
+                                <i class="fa-solid fa-plus me-1"></i> Agregar intervención
                             </a>
                         </div>
                     </div>
@@ -334,21 +343,21 @@
 
                 <!-- CAUSAS PENALES -->
                 <div class="col-md-6 mb-3">
-                    <div class="card shadow-sm border-0 h-100">
-                        <div class="card-header bg-primary text-dark fw-bold">
-                            ⚖️ Causas penales
+                    <div class="card module-card shadow-sm border-0 h-100">
+                        <div class="card-header module-card-header fw-bold">
+                            <i class="fa-solid fa-scale-balanced"></i> Causas penales
                         </div>
                         <div class="card-body d-grid gap-3">
                             <button type="button"
-                                    class="btn btn-outline-info"
+                                    class="btn btn-outline-secondary"
                                     data-bs-toggle="modal"
                                     data-bs-target="#modalCausas">
-                                Ver causas penales
+                                <i class="fa-solid fa-list-ul me-1"></i> Ver causas penales
                             </button>
 
                             <a href="{{ route('causa.create', $legajo->id) }}"
                             class="btn btn-outline-primary">
-                                Agregar causa penal
+                                <i class="fa-solid fa-plus me-1"></i> Agregar causa penal
                             </a>
                         </div>
                     </div>
@@ -358,21 +367,20 @@
 
             
 
-            <div class="section1">
-                <h2 class="titulosection1">Información de ingreso</h2>
+            <div class="form-section-title">
+                <i class="fa-solid fa-folder-plus"></i> Información de ingreso
             </div>
 
-            <div class="borde">
-                <br>
-                <div class="row">
+            <div class="form-section-body">
+                <div class="row g-3">
                     <div class="col-md-6 mb-3">
-                        <label>Fecha de Ingreso</label>
+                        <label class="form-label">Fecha de Ingreso</label>
                         <input type="date" name="fecha_ingreso" class="form-control"
                                value="{{ \Carbon\Carbon::parse($legajo->fecha_ingreso)->format('Y-m-d') }}" required>
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label>Encargado</label>
+                        <label class="form-label">Encargado</label>
                         <select name="id_encargado" class="form-control" required>
                             @foreach($encargados as $encargado)
                                 <option value="{{ $encargado->id }}"
@@ -382,11 +390,9 @@
                             @endforeach
                         </select>
                     </div>
-                </div>
 
-                <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label for="organismo_id">Organismo</label>
+                        <label for="organismo_id" class="form-label">Organismo</label>
                         <select name="organismo_id" id="organismo_id" class="form-control">
                             <option value="">Seleccione un organismo</option>
                             @foreach($organismos as $organismo)
@@ -397,24 +403,25 @@
                             @endforeach
                         </select>
                     </div>
+
                     <div class="col-md-6 mb-3">
-                    <label for="fase">Fase</label>
-                    <input type="text"
-                        name="fase"
-                        id="fase"
-                        class="form-control"
-                        value="{{ old('fase', $legajo->fase) }}"
-                        placeholder="Ingrese la fase">
-                </div>
+                        <label for="fase" class="form-label">Fase</label>
+                        <input type="text"
+                            name="fase"
+                            id="fase"
+                            class="form-control"
+                            value="{{ old('fase', $legajo->fase) }}"
+                            placeholder="Ingrese la fase">
+                    </div>
 
                     <div class="col-md-4 mb-3">
-                        <label for="fecha_aprehension">Fecha de aprehensión (si corresponde)</label>
+                        <label for="fecha_aprehension" class="form-label">Fecha de aprehensión (si corresponde)</label>
                         <input type="date" name="fecha_aprehension" id="fecha_aprehension" class="form-control"
                                value="{{ old('fecha_aprehension', $legajo->fecha_aprehension ? \Carbon\Carbon::parse($legajo->fecha_aprehension)->format('Y-m-d') : '') }}">
                     </div>
 
                     <div class="col-md-4 mb-3 d-flex align-items-end">
-                        <div class="form-check">
+                        <div class="form-check form-switch">
                             <input type="checkbox" class="form-check-input" id="detenido" name="detenido" value="1"
                                    {{ old('detenido', $legajo->detenido) ? 'checked' : '' }}>
                             <label class="form-check-label" for="detenido">Estuvo detenido</label>
@@ -422,7 +429,7 @@
                     </div>
 
                     <div class="col-md-4 mb-3 d-flex align-items-end">
-                        <div class="form-check">
+                        <div class="form-check form-switch">
                             <input type="checkbox" class="form-check-input" id="continua_proceso_penal" name="continua_proceso_penal" value="1"
                                    {{ old('continua_proceso_penal', $legajo->continua_proceso_penal) ? 'checked' : '' }}>
                             <label class="form-check-label" for="continua_proceso_penal">Continúa el proceso penal</label>
@@ -430,7 +437,7 @@
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label>Problemática</label>
+                        <label class="form-label">Problemática</label>
                         <select name="id_problematica" class="form-control" required>
                             @foreach($problematicas as $p)
                                 <option value="{{ $p->id }}"
@@ -442,7 +449,7 @@
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label>Sub Problemática</label>
+                        <label class="form-label">Sub Problemática</label>
                         <select name="id_sub" class="form-control">
                             @foreach($subProblematicas as $s)
                                 <option value="{{ $s->id }}"
@@ -452,19 +459,22 @@
                             @endforeach
                         </select>
                     </div>
-                    
-</option>
 
-                    </div>
                     <div class="col-md-12 mb-3">
-                        <label>Motivo de Ingreso</label>
-                        <textarea name="motivo_ingreso" class="form-control" required>{{ old('motivo_ingreso', $legajo->motivo_ingreso) }}</textarea>
+                        <label class="form-label">Motivo de Ingreso</label>
+                        <textarea name="motivo_ingreso" class="form-control" rows="3" required>{{ old('motivo_ingreso', $legajo->motivo_ingreso) }}</textarea>
                     </div>
                 </div>
             </div>
 
-            <button type="submit" class="btn btn-primary w-100 mt-3">Actualizar</button>
-            <a href="{{ route('legajo.index', ['page' => request('page')]) }}" class="btn btn-secondary w-100 mt-2">Cancelar</a>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-floppy-disk me-1"></i> Actualizar
+                </button>
+                <a href="{{ route('legajo.index', ['page' => request('page')]) }}" class="btn btn-outline-secondary">
+                    <i class="fa-solid fa-xmark me-1"></i> Cancelar
+                </a>
+            </div>
 
             <input type="hidden" id="id_referente_familiar" name="id_referente_familiar"
             value="{{ old('id_referente_familiar', $legajo->id_referente_familiar) }}">
@@ -488,88 +498,82 @@
 @csrf
     <input type="hidden" name="legajo_id" value="{{ $legajo->id }}">
 
-    <div class="sectioncud">
-        <h2 class="titulosectioncud">Información de CUD</h2>
+    <div class="form-section-title">
+        <i class="fa-solid fa-id-card"></i> Información de CUD
     </div>
 
-    <div class="bordecud">
-        <br>
+    <div class="form-section-body">
+        <div class="row g-3">
 
-        <div class="col-md-12 mb-3">
-            <label for="numero_cud" class="form-label">Número de CUD</label>
-            <input type="text" class="form-control" id="numero_cud" name="numero_cud" required>
-        </div>
-
-        <div class="container">
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label for="vigencia">Fecha de vigencia</label>
-                    <input type="date" class="form-control" name="vigencia" id="vigencia" required>
-                </div>
-                <div class="col-md-6 mb-3">
-                    <label for="vencimiento">Fecha de vencimiento</label>
-                    <input type="date" class="form-control" id="vencimiento" name="vencimiento" required>
-                </div>
+            <div class="col-md-12 mb-3">
+                <label for="numero_cud" class="form-label">Número de CUD</label>
+                <input type="text" class="form-control" id="numero_cud" name="numero_cud" required>
             </div>
-        </div>
 
-        <div class="col-md-12 mb-3">
-            <label for="provincia_cud" class="form-label">Provincia</label>
-            <select id="provincia_cud" class="form-control" name="provincia" required>
-                <option value="">Seleccione su provincia</option>
-                <option value="Buenos Aires">Buenos Aires</option>
-                <option value="Catamarca">Catamarca</option>
-                <option value="Chaco">Chaco</option>
-                <option value="Chubut">Chubut</option>
-                <option value="Córdoba">Córdoba</option>
-                <option value="Corrientes">Corrientes</option>
-                <option value="Entre Ríos">Entre Ríos</option>
-                <option value="Formosa">Formosa</option>
-                <option value="Jujuy">Jujuy</option>
-                <option value="La Pampa">La Pampa</option>
-                <option value="La Rioja">La Rioja</option>
-                <option value="Mendoza">Mendoza</option>
-                <option value="Misiones">Misiones</option>
-                <option value="Neuquén">Neuquén</option>
-                <option value="Río Negro">Río Negro</option>
-                <option value="Salta">Salta</option>
-                <option value="San Juan">San Juan</option>
-                <option value="San Luis">San Luis</option>
-                <option value="Santa Cruz">Santa Cruz</option>
-                <option value="Santa Fe">Santa Fe</option>
-                <option value="Santiago del Estero">Santiago del Estero</option>
-                <option value="Tierra del Fuego">Tierra del Fuego</option>
-                <option value="Tucumán">Tucumán</option>
-            </select>
-        </div>
+            <div class="col-md-6 mb-3">
+                <label for="vigencia" class="form-label">Fecha de vigencia</label>
+                <input type="date" class="form-control" name="vigencia" id="vigencia" required>
+            </div>
 
-        <!-- NUEVO CAMPO ARCHIVO -->
-        <div class="col-md-12 mb-3">
-            <label for="archivo_cud" class="form-label">Archivo CUD (PDF o JPG)</label>
-            <input 
-                type="file" 
-                class="form-control" 
-                id="archivo_cud" 
-                name="archivo_cud"
-                accept=".pdf,.jpg,.jpeg"
-            >
-        </div>
+            <div class="col-md-6 mb-3">
+                <label for="vencimiento" class="form-label">Fecha de vencimiento</label>
+                <input type="date" class="form-control" id="vencimiento" name="vencimiento" required>
+            </div>
 
-        <div class="col-md-12 mb-3">
-            <label for="observaciones" class="form-label">Observaciones</label>
-            <textarea class="form-control" id="observaciones" name="observaciones" rows="3"></textarea>
+            <div class="col-md-12 mb-3">
+                <label for="provincia_cud" class="form-label">Provincia</label>
+                <select id="provincia_cud" class="form-control" name="provincia" required>
+                    <option value="">Seleccione su provincia</option>
+                    <option value="Buenos Aires">Buenos Aires</option>
+                    <option value="Catamarca">Catamarca</option>
+                    <option value="Chaco">Chaco</option>
+                    <option value="Chubut">Chubut</option>
+                    <option value="Córdoba">Córdoba</option>
+                    <option value="Corrientes">Corrientes</option>
+                    <option value="Entre Ríos">Entre Ríos</option>
+                    <option value="Formosa">Formosa</option>
+                    <option value="Jujuy">Jujuy</option>
+                    <option value="La Pampa">La Pampa</option>
+                    <option value="La Rioja">La Rioja</option>
+                    <option value="Mendoza">Mendoza</option>
+                    <option value="Misiones">Misiones</option>
+                    <option value="Neuquén">Neuquén</option>
+                    <option value="Río Negro">Río Negro</option>
+                    <option value="Salta">Salta</option>
+                    <option value="San Juan">San Juan</option>
+                    <option value="San Luis">San Luis</option>
+                    <option value="Santa Cruz">Santa Cruz</option>
+                    <option value="Santa Fe">Santa Fe</option>
+                    <option value="Santiago del Estero">Santiago del Estero</option>
+                    <option value="Tierra del Fuego">Tierra del Fuego</option>
+                    <option value="Tucumán">Tucumán</option>
+                </select>
+            </div>
+
+            <!-- NUEVO CAMPO ARCHIVO -->
+            <div class="col-md-12 mb-3">
+                <label for="archivo_cud" class="form-label">Archivo CUD (PDF o JPG)</label>
+                <input
+                    type="file"
+                    class="form-control"
+                    id="archivo_cud"
+                    name="archivo_cud"
+                    accept=".pdf,.jpg,.jpeg"
+                >
+            </div>
+
+            <div class="col-md-12 mb-3">
+                <label for="observaciones" class="form-label">Observaciones</label>
+                <textarea class="form-control" id="observaciones" name="observaciones" rows="3"></textarea>
+            </div>
+
         </div>
     </div>
 
     <div class="modal-footer">
-        <div class="container">
-            <br>
-            <div class="row">
-                <div class="col-md-12 mb-3">
-                    <button type="submit" class="btn btn-primary w-100">Agregar</button>
-                </div>
-            </div>
-        </div>
+        <button type="submit" class="btn btn-primary w-100">
+            <i class="fa-solid fa-plus me-1"></i> Agregar
+        </button>
     </div>
 </form>
             </div>
@@ -726,27 +730,23 @@
                 <div class="modal-body" style="max-height: 75vh; overflow-y: auto;">
 
                     <!-- Sección Información de contacto -->
-                    <div class="sectioncud">
-                        <h6 class="titulosectioncud">Información de contacto</h6>
+                    <div class="form-section-title">
+                        <i class="fa-solid fa-address-card"></i> Información de contacto
                     </div>
 
-                    <div class="bordecud">
-                        <br>
-
-                        <div class="row mb-3">
-                            <div class="col-md-6">
+                    <div class="form-section-body">
+                        <div class="row g-3">
+                            <div class="col-md-6 mb-3">
                                 <label class="form-label">Nombre</label>
                                 <input type="text" class="form-control" name="nombre_ref" required>
                             </div>
 
-                            <div class="col-md-6">
+                            <div class="col-md-6 mb-3">
                                 <label class="form-label">Apellido</label>
                                 <input type="text" class="form-control" name="apellido_ref" required>
                             </div>
-                        </div>
 
-                        <div class="row mb-3">
-                            <div class="col-md-6">
+                            <div class="col-md-6 mb-3">
                                 <label class="form-label">Relación</label>
                                 <select class="form-control" name="relacion_ref">
                                     <option value="">Seleccione una opción</option>
@@ -760,34 +760,30 @@
                                 </select>
                             </div>
 
-                            <div class="col-md-6">
+                            <div class="col-md-6 mb-3">
                                 <label class="form-label">¿Es representante legal?</label>
                                 <select name="representante_ref" class="form-control">
                                     <option value="1">Sí</option>
                                     <option value="0">No</option>
                                 </select>
                             </div>
-                        </div>
 
-                        <div class="row mb-3">
-                            <div class="col-md-6">
+                            <div class="col-md-6 mb-3">
                                 <label class="form-label">Teléfono</label>
                                 <input type="tel" class="form-control" name="telefono_ref" required>
                             </div>
 
-                            <div class="col-md-6">
+                            <div class="col-md-6 mb-3">
                                 <label class="form-label">DNI</label>
                                 <input type="number" class="form-control" name="dni_ref" required>
                             </div>
-                        </div>
 
-                        <div class="row mb-3">
-                            <div class="col-md-6">
+                            <div class="col-md-6 mb-3">
                                 <label class="form-label">Edad</label>
                                 <input type="number" class="form-control" name="edad_ref">
                             </div>
 
-                            <div class="col-md-6">
+                            <div class="col-md-6 mb-3">
                                 <label class="form-label">Estado civil</label>
                                 <select class="form-control" name="estado_civil_ref">
                                     <option value="">Seleccione una opción</option>
@@ -799,21 +795,19 @@
                     </div>
 
                     <!-- Sección Información domiciliaria -->
-                    <div class="sectioncud mt-4">
-                        <h6 class="titulosectioncud">Información domiciliaria</h6>
+                    <div class="form-section-title">
+                        <i class="fa-solid fa-house"></i> Información domiciliaria
                     </div>
 
-                    <div class="bordecud">
-                        <br>
-
-                        <div class="row mb-3">
-                            <div class="col-md-6">
+                    <div class="form-section-body">
+                        <div class="row g-3">
+                            <div class="col-md-6 mb-3">
                                 <label class="form-label">Dirección</label>
                                 <input type="text" class="form-control" name="direccion_ref" required>
                             </div>
 
-                            <div class="col-md-6">
-                                <label>Localidad</label>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Localidad</label>
                                 <select name="id_localidad_ref" class="form-control" required>
                                     @foreach ($localidades as $localidad)
                                         <option value="{{ $localidad->id }}">{{ $localidad->nombre }}</option>
@@ -917,6 +911,8 @@
 
                     </div>
 
+                </div>
+
                 <div class="modal-footer">
                     <button class="btn btn-primary w-100">
                         Guardar Escolaridad
@@ -931,12 +927,12 @@
 
 <style>
     .btn-soft {
-    background: #f1f5ff;
+    background: var(--accent-100, #e8f0fe);
     border-radius: 20px;
     padding: 4px 12px;
-    font-size: 1.2rem;
-    color: #0d6efd;
-    border: 1px solid #d6e2ff;
+    font-size: 1rem;
+    color: var(--accent-600, #3b74d6);
+    border: 1px solid var(--border-soft, #d6e2ff);
     box-shadow: none;
 }
 
@@ -945,11 +941,128 @@
 }
 
 .btn-soft:not(.collapsed) {
-    background: #e3ecff;
+    background: var(--accent-100, #e3ecff);
 }
 
 .btn-soft:focus {
     box-shadow: none;
+}
+
+/* ---------- Encabezado de la página ---------- */
+.legajo-edit-page .custom-header {
+    height: auto;
+    width: 100%;
+    margin: 0 0 1rem;
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius-lg, 14px) !important;
+}
+
+.legajo-edit-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.legajo-edit-header-left {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+}
+
+.legajo-edit-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.15);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.legajo-edit-page #titulolegajo {
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    font-size: 1.3rem;
+}
+
+.legajo-edit-subtitle {
+    color: rgba(255,255,255,.85);
+    font-size: .85rem;
+    font-weight: 500;
+}
+
+/* ---------- Secciones del formulario ---------- */
+.form-section-title {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--brand-700, #1c4b5e);
+    margin: 1.75rem 0 .9rem;
+    padding-bottom: .6rem;
+    border-bottom: 2px solid var(--brand-100, #e7f1f5);
+}
+
+.form-section-title:first-of-type {
+    margin-top: .25rem;
+}
+
+.form-section-title i {
+    font-size: .95rem;
+}
+
+.form-section-body {
+    background-color: #fff;
+    border: 1px solid var(--border-soft, #e4eaf0);
+    border-radius: var(--radius-lg, 14px);
+    box-shadow: var(--shadow-xs, 0 1px 2px rgba(15,35,45,.06));
+    padding: 1.5rem 1.5rem .75rem;
+    margin-bottom: 1.25rem;
+}
+
+/* ---------- Tarjetas de módulos ---------- */
+.module-card {
+    border-radius: var(--radius-lg, 14px) !important;
+    overflow: hidden;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.module-card:hover {
+    transform: translateY(-2px);
+}
+
+.module-card-header {
+    background: linear-gradient(90deg, var(--brand-700, #1c4b5e), var(--brand-500, #2f7693));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+/* ---------- Acciones finales ---------- */
+.form-actions {
+    display: flex;
+    gap: .75rem;
+    margin-top: 1.5rem;
+}
+
+.form-actions .btn {
+    flex: 1;
+}
+
+@media (max-width: 575.98px) {
+    .form-actions {
+        flex-direction: column;
+    }
 }
 
 </style>

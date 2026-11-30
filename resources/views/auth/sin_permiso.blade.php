@@ -5,18 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acceso no autorizado</title>
     <link rel="stylesheet" href="https://unpkg.com/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-    <link rel="stylesheet"  href="http://prodenya.test/css/style-login.css">
+    <link rel="stylesheet"  href="{{ asset('css/style-login.css') }}">
     <link rel="stylesheet" href="https://unpkg.com/bs-brain@2.0.4/components/logins/login-5/assets/css/login-5.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
     <style>
-        .background-image {
-            background-image: url('./assets/img/fondo-03.png');
-            background-repeat: no-repeat; /* Evita la repetición de la imagen */
-    background-size: cover; /* Asegura que la imagen cubra todo el contenedor */
-    background-position: center; /* Centra la imagen en el contenedor */
-        }
         body {
-            background-image: url('assets/img/fondo-body.png');
             display: flex;
             flex-direction: column;
             min-height: 100vh;
@@ -25,11 +19,11 @@
             flex: 1;
         }
         .card {
-            max-width: 1200px; 
+            max-width: 1200px;
             margin: auto;
         }
         .card-body {
-            padding: 60px; 
+            padding: 60px;
         }
         footer {
             background-color: #343a40;

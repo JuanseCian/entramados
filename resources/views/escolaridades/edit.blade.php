@@ -2,14 +2,14 @@
 
 @section('content')
 <div class="container mt-4">
-    <div class="card shadow-lg" style="border-radius: 15px; overflow: hidden; border: none;">
-        
-        <div class="card-header text-white" style="background-color: #2c5e6d; padding: 15px 25px;">
-            <h3 class="mb-0" style="font-size: 1.5rem;">Editar Escolaridad</h3>
+    <div class="card">
+
+        <div class="card-header custom-header">
+            <h3 class="mb-0">Editar Escolaridad</h3>
         </div>
 
-        <div class="card-body p-4" style="background-color: rgba(255, 255, 255, 0.9);">
-            
+        <div class="card-body p-4">
+
             @if(session('success'))
                 <div class="alert alert-success">{{ session('success') }}</div>
             @endif
@@ -28,8 +28,8 @@
                 @csrf
                 @method('PUT')
 
-                <div class="position-relative mt-3 mb-4 p-4" style="border: 1px solid #2c5e6d; border-radius: 10px;">
-                    <div class="position-absolute" style="top: -15px; left: 20px; background-color: #2c5e6d; color: white; padding: 2px 15px; border-radius: 5px; font-weight: 500;">
+                <div class="position-relative mt-3 mb-4 p-4 borde">
+                    <div class="position-absolute" style="top: -15px; left: 20px; background-color: var(--brand-700); color: white; padding: 2px 15px; border-radius: 5px; font-weight: 500;">
                         Información escolar
                     </div>
 
@@ -72,11 +72,11 @@
                     </div>
                 </div>
 
-                <div class="mt-4">
-                    <button type="submit" class="btn btn-primary btn-block mb-2 py-2" style="font-weight: bold; font-size: 1.1rem;">
+                <div class="mt-4 d-grid gap-2">
+                    <button type="submit" class="btn btn-primary py-2">
                         Actualizar
                     </button>
-                    <a href="{{ route('legajo.edit', $escolaridad->legajo_id) }}" class="btn btn-secondary btn-block py-2" style="background-color: #6c757d; border: none;">
+                    <a href="{{ route('legajo.edit', $escolaridad->legajo_id) }}" class="btn btn-secondary py-2">
                         Cancelar
                     </a>
                 </div>

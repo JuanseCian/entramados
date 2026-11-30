@@ -114,7 +114,7 @@
 
     {{-- GRAFICO --}}
     <div class="card">
-        <div class="card-header">Intervenciones por Problemática / Sub-problemática</div>
+        <div class="card-header">📈 Intervenciones por Problemática / Sub-problemática</div>
         <div class="card-body">
             <div class="row">
 
@@ -123,9 +123,13 @@
                         <canvas id="chartIntervenciones"></canvas>
                     </div>
 
-                    <div class="mt-3">
-                        <button onclick="renderChart('bar')" class="btn btn-outline-secondary btn-sm">Histograma</button>
-                        <button onclick="renderChart('doughnut')" class="btn btn-outline-secondary btn-sm">Donut 2D</button>
+                    <div class="mt-3 btn-group" role="group">
+                        <button onclick="renderChart('bar')" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-bar-chart-line"></i> Histograma
+                        </button>
+                        <button onclick="renderChart('doughnut')" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-pie-chart"></i> Donut
+                        </button>
                     </div>
                 </div>
 
@@ -161,9 +165,9 @@
     }
 
     .legend-wrapper {
-        background-color: #f8f9fa;
-        border: 1px solid #e9ecef;
-        border-radius: 8px;
+        background-color: #fbfcfe;
+        border: 1px solid #e4eaf0;
+        border-radius: 12px;
         padding: 15px;
         height: 100%;
         max-height: 380px;
@@ -176,22 +180,22 @@
     }
 
     .legend-box::-webkit-scrollbar { width: 6px; }
-    .legend-box::-webkit-scrollbar-thumb { background-color: #ccc; border-radius: 4px; }
+    .legend-box::-webkit-scrollbar-thumb { background-color: #c2cedb; border-radius: 4px; }
 
     .legend-item {
         display: flex;
         align-items: center;
-        margin-bottom: 8px;
-        font-size: 14px;
+        margin-bottom: 4px;
+        font-size: 13.5px;
         cursor: pointer;
-        padding: 4px;
-        border-radius: 4px;
+        padding: 5px 6px;
+        border-radius: 7px;
         transition: background 0.2s;
     }
 
-    .legend-item:hover { background-color: #e2e6ea; }
+    .legend-item:hover { background-color: #e8f0fe; }
     .legend-item input[type="checkbox"] { cursor: pointer; margin-right: 8px; }
-    .legend-color { width: 14px; height: 14px; margin-right: 10px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.1); }
+    .legend-color { width: 13px; height: 13px; margin-right: 10px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.08); flex-shrink: 0; }
 </style>
 
 
@@ -205,9 +209,9 @@
     let values = rawData.map(d => d.total);
 
     const colors = [
-        '#36A2EB','#FF6384','#FFCE56',
-        '#4BC0C0','#9966FF','#FF9F40',
-        '#FF5733','#33FF57','#3357FF'
+        '#2f7693', '#4f8ef7', '#f0a93e',
+        '#1b8a63', '#8b5cf6', '#e06b5c',
+        '#17a2b8', '#d8414a', '#6b7a8c'
     ];
 
     function renderLegend() {

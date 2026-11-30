@@ -56,8 +56,8 @@
         @method('DELETE')
         <div class="modal-header">
           <h5 class="modal-title" id="deleteModalLabel">Eliminar Usuario</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
+          <button type="button" class="modalclose" data-bs-dismiss="modal" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
         <div class="modal-body">

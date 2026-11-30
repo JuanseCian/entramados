@@ -150,7 +150,7 @@
                                     aria-labelledby="headingCUD"
                                     data-bs-parent="#accordionCUD">
 
-                                    <div class="accordion-body" style="background:#e6f7e9;">
+                                    <div class="accordion-body" style="background:var(--success-100);">
                                         @if ($legajo->cud)
                                             <strong class="text-success">Número CUD:</strong>
                                             {{ $legajo->cud->numero_cud }}
@@ -206,7 +206,7 @@
                                     aria-labelledby="headingRef"
                                     data-bs-parent="#accordionReferente">
 
-                                    <div class="accordion-body" style="background:#e3f6fb;">
+                                    <div class="accordion-body" style="background:var(--info-100);">
                                         @if($legajo->referentesFamiliares->count())
                                             <ul class="mt-2 ps-3">
                                                 @foreach($legajo->referentesFamiliares as $ref)

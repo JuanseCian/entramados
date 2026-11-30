@@ -7,11 +7,12 @@
     <link rel="stylesheet" href="{{ asset('css/style-login.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
     <link rel="icon" href="{{ asset('assets/img/entramados_logo.png') }}" type="image/x-icon">
     <title>Entramados - Acceso</title>
     <style>
-        body { 
-            background-image: url('{{ asset('assets/img/fondo_entramados.jpeg') }}'); 
+        body {
+            background-image: linear-gradient(rgba(15, 42, 54, .55), rgba(15, 42, 54, .55)), url('{{ asset('assets/img/fondo_entramados.jpeg') }}');
             background-repeat: no-repeat;
             background-size: cover;
             background-attachment: fixed;
@@ -22,30 +23,30 @@
             min-height: 100vh;
         }
 
-        .flip-card-container { 
-            perspective: 1000px; 
-            width: 100%; 
-            max-width: 1000px; 
-            margin: 20px auto; 
-            min-height: 550px; 
+        .flip-card-container {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 1000px;
+            margin: 20px auto;
+            min-height: 550px;
         }
 
-        .flip-card-inner { 
-            position: relative; 
-            width: 100%; 
-            height: 100%; 
-            transition: transform 0.8s; 
-            transform-style: preserve-3d; 
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
         }
 
         .is-flipped { transform: rotateY(180deg); }
 
-        .flip-card-front, .flip-card-back { 
-            position: absolute; 
-            width: 100%; 
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
             height: 100%;
-            backface-visibility: hidden; 
-            -webkit-backface-visibility: hidden; 
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
         }
 
         .flip-card-front { z-index: 2; }
@@ -55,22 +56,16 @@
         .is-flipped .flip-card-back { z-index: 2;}
 
         .background-image {
-            background-image: 
-                linear-gradient(rgba(31, 61, 73, 0.75), rgba(42, 94, 115, 0.85)),
+            background-image:
+                linear-gradient(160deg, rgba(15, 42, 54, .88), rgba(47, 118, 147, .82)),
                 url('{{ asset('assets/img/fondo-03.png') }}');
             background-size: cover;
             background-position: center;
         }
 
-
-        .card { 
-            border-radius: 15px; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
-        }
-
         section {
-            flex: 1 auto; 
-            padding-bottom: 0 !important; 
+            flex: 1 auto;
+            padding-bottom: 0 !important;
         }
 
         footer {

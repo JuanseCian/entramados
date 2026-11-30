@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="card">
-    <div class="card-header bg-teal text-white">
+    <div class="card-header custom-header">
         <h4 class="mb-0">Causas Penales</h4>
     </div>
 
@@ -28,13 +28,13 @@
                         <td>{{ $causa->articulo }}</td>
                         <td>
                             <a href="{{ route('causas.edit', $causa) }}" class="btn btn-sm btn-primary">
-                                Editar
+                                <i class="fa-regular fa-pen-to-square"></i> Editar
                             </a>
 
                             <form action="{{ route('causas.destroy', $causa) }}" method="POST" class="d-inline">
                                 @csrf @method('DELETE')
                                 <button class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar causa?')">
-                                Borrar
+                                <i class="fa-solid fa-trash"></i> Borrar
                                 </button>
                             </form>
                         </td>

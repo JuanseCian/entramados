@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="card">
-        <div class="card-header">
+        <div class="card-header custom-header">
             Editar Usuario
         </div>
         <div class="card-body">

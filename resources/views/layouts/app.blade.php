@@ -10,7 +10,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="icon" href="{{ asset('assets/img/entramados_logo.png') }}" type="image/x-icon">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
-    
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
+
     <style>
         #fondo-body {
             background-image: url("{{ asset('assets/img/fondo_entramados.jpeg') }}");
@@ -182,6 +183,30 @@
 </head>
 
 <body class="d-flex flex-column min-vh-100" id="fondo-body">
+
+    <div id="pageload-skeleton" class="pageload-skeleton" aria-hidden="true">
+        <div class="pageload-skeleton__bar"></div>
+        <div class="pageload-skeleton__body">
+            <div class="skeleton" style="width:45%;height:30px;"></div>
+            <div class="skeleton" style="width:100%;height:140px;"></div>
+            <div class="skeleton" style="width:100%;height:140px;"></div>
+            <div class="skeleton" style="width:70%;height:30px;"></div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var el = document.getElementById('pageload-skeleton');
+            if (!el) return;
+            function hide() {
+                if (!el) return;
+                el.classList.add('pageload-skeleton--hide');
+                setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); }, 300);
+                el = null;
+            }
+            window.addEventListener('load', hide);
+            setTimeout(hide, 2000);
+        })();
+    </script>
 
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
         <a class="navbar-brand" href="{{ route('home') }}">

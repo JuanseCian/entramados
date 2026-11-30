@@ -43,5 +43,8 @@
             </div>
             <button type="submit" class="btn btn-primary">Actualizar Encargado</button>
         </form>
+        </div>
     </div>
+</div>
+</div>
 @endsection

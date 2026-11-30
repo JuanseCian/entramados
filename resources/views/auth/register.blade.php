@@ -7,16 +7,7 @@
     <link rel="stylesheet" href="https://unpkg.com/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://unpkg.com/bs-brain@2.0.4/components/logins/login-5/assets/css/login-5.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    
-    <style>
-  .background-image {
-            background-image: url('./assets/img/fondo-03.png'); 
-           
-        }
-body{
- background-image: url('assets/img/fondo-body.png');
- }
-  </style>
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
 
     <title>Registro de Usuario</title>
 </head>

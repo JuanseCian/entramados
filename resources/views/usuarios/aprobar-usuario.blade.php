@@ -16,8 +16,9 @@
                 @if ($usuariosPendientes->isEmpty())
                     <p>No hay usuarios pendientes de aprobación.</p>
                 @else
-                    <table class="table">
-                        <thead>
+                    <div class="table-responsive">
+                    <table class="table table-striped table-bordered">
+                        <thead class="table-light">
                             <tr>
                                 <th>Username</th>
                                 <th>Correo Electrónico</th>
@@ -55,6 +56,7 @@
                             @endforeach
                         </tbody>
                     </table>
+                    </div>
                 @endif
                 <a href="{{ route('usuarios.index') }}" class="btn btn-primary">Ver Todos los Usuarios</a>
             </div>

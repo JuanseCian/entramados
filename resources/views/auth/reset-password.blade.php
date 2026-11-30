@@ -5,23 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://unpkg.com/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('css/style-login.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
     <link rel="icon" href="{{ asset('assets/img/entramados_logo.png') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     <title>Entramados - Nueva contraseña</title>
-
-    <style>
-        body { 
-            background-image: url('{{ asset('assets/img/fondo_entramados.jpeg') }}'); 
-            background-size: cover; background-position: center;
-            min-height: 100vh; display: flex; align-items: center;
-        }
-        .card { border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,.2); }
-        .background-image {
-            background-image: linear-gradient(rgba(31,61,73,.75), rgba(42,94,115,.85)),
-            url('{{ asset('assets/img/fondo-03.png') }}');
-            background-size: cover; background-position: center;
-        }
-    </style>
 </head>
 <body>
 

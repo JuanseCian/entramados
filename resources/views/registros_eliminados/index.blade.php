@@ -8,6 +8,7 @@
                 Registros Eliminados
             </div>
 
+            <div class="card-body custom-table">
             @if (session('success'))
                 <div class="alert alert-success">{{ session('success') }}</div>
             @endif
@@ -45,6 +46,7 @@
                         @endforeach
                     </tbody>
                 </table>
+            </div>
             </div>
         </div>
     </div>

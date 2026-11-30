@@ -12,13 +12,38 @@
 
 
     <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
-    @yield('head') 
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
+    @yield('head')
     <!-- Bootstrap CSS -->
     <!-- <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     -->
 </head>
 
 <body>
+
+    <div id="pageload-skeleton" class="pageload-skeleton" aria-hidden="true">
+        <div class="pageload-skeleton__bar"></div>
+        <div class="pageload-skeleton__body">
+            <div class="skeleton" style="width:45%;height:30px;"></div>
+            <div class="skeleton" style="width:100%;height:140px;"></div>
+            <div class="skeleton" style="width:100%;height:140px;"></div>
+            <div class="skeleton" style="width:70%;height:30px;"></div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var el = document.getElementById('pageload-skeleton');
+            if (!el) return;
+            function hide() {
+                if (!el) return;
+                el.classList.add('pageload-skeleton--hide');
+                setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); }, 300);
+                el = null;
+            }
+            window.addEventListener('load', hide);
+            setTimeout(hide, 2000);
+        })();
+    </script>
 
 <nav class="navbar navbar-expand-lg navbar-light">
         <div class="container">

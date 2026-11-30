@@ -145,6 +145,25 @@
                         <input type="text" name="fase" id="fase" class="form-control">
                     </div>
 
+                    <div class="col-md-4 mb-3">
+                        <label for="fecha_aprehension">Fecha de aprehensión (si corresponde)</label>
+                        <input type="date" name="fecha_aprehension" id="fecha_aprehension" class="form-control">
+                    </div>
+
+                    <div class="col-md-4 mb-3 d-flex align-items-end">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="detenido" name="detenido" value="1">
+                            <label class="form-check-label" for="detenido">Estuvo detenido</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3 d-flex align-items-end">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="continua_proceso_penal" name="continua_proceso_penal" value="1">
+                            <label class="form-check-label" for="continua_proceso_penal">Continúa el proceso penal</label>
+                        </div>
+                    </div>
+
                     <div class="col-md-6 mb-3">
                         <label for="id_problematica">Problemática</label>
                         <select name="id_problematica" id="id_problematica" class="form-control" required>

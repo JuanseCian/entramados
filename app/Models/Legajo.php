@@ -24,6 +24,9 @@ class Legajo extends Model
         'apellido',
         'dni',
         'fase',
+        'detenido',
+        'continua_proceso_penal',
+        'fecha_aprehension',
         'fecha_ingreso',
         'motivo_ingreso',
         'id_referente_familiar',
@@ -43,7 +46,18 @@ class Legajo extends Model
         'deleted_by', // Campo para registrar quién eliminó
     ];
 
-    protected $dates = ['deleted_at']; 
+    protected $dates = ['deleted_at'];
+
+    protected $casts = [
+        'detenido' => 'boolean',
+        'continua_proceso_penal' => 'boolean',
+        'fecha_aprehension' => 'date',
+    ];
+
+    public function derivados()
+    {
+        return $this->hasMany(Derivado::class, 'legajo_id');
+    }
 
     public function actas()
     {

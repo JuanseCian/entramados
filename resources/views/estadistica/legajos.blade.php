@@ -14,6 +14,129 @@
             <strong>Total de Causas Penales asociadas:</strong> {{ $totalCausasPenales }}
         </div>
 
+        {{-- NUEVO: INDICADORES DE SEGUIMIENTO --}}
+        <div class="row g-3 mb-3">
+            <div class="col-6 col-md-3">
+                <div class="indicador-card bg-info-subtle">
+                    <div class="indicador-valor">{{ $totalActividadGrupal }}</div>
+                    <div class="indicador-label">Asisten a actividad grupal</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="indicador-card bg-info-subtle">
+                    <div class="indicador-valor">{{ $totalAcompIndividual }}</div>
+                    <div class="indicador-label">Acompañamiento individual</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="indicador-card bg-info-subtle">
+                    <div class="indicador-valor">{{ $totalAmbasModalidades }}</div>
+                    <div class="indicador-label">Asisten a ambas modalidades</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="indicador-card bg-warning-subtle">
+                    <div class="indicador-valor">{{ $totalAprehendidosEnMes }}</div>
+                    <div class="indicador-label">Aprehendidos en el mes posterior al ingreso</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="indicador-card bg-warning-subtle">
+                    <div class="indicador-valor">{{ $totalContinuaProcesoPenal }}</div>
+                    <div class="indicador-label">Continúan el proceso penal</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="indicador-card bg-warning-subtle">
+                    <div class="indicador-valor">{{ $totalDetenidos }}</div>
+                    <div class="indicador-label">Estuvieron detenidos</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="indicador-card bg-success-subtle">
+                    <div class="indicador-valor">
+                        {{ $totalNuevosIngresosMesActual }}
+                        <small class="text-muted fs-6">
+                            ({{ $totalNuevosIngresosMesAnterior }} mes anterior)
+                        </small>
+                    </div>
+                    <div class="indicador-label">Nuevos ingresos este mes</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="indicador-card bg-danger-subtle">
+                    <div class="indicador-valor">{{ $totalDerivadosNoIncorporados }}</div>
+                    <div class="indicador-label">Derivados no incorporados al programa</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="indicador-card bg-danger-subtle">
+                    <div class="indicador-valor">{{ $totalBajas }}</div>
+                    <div class="indicador-label">Bajas en el programa</div>
+                </div>
+            </div>
+        </div>
+
+        {{-- NUEVO: GÉNERO Y FRANJAS ETARIAS --}}
+        <div class="row g-3 mb-3">
+            <div class="col-6 col-md-2">
+                <div class="indicador-card bg-primary-subtle">
+                    <div class="indicador-valor">{{ $totalVarones }}</div>
+                    <div class="indicador-label">Varones</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="indicador-card bg-primary-subtle">
+                    <div class="indicador-valor">{{ $totalMujeres }}</div>
+                    <div class="indicador-label">Mujeres</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="indicador-card bg-primary-subtle">
+                    <div class="indicador-valor">{{ $totalNoBinarios }}</div>
+                    <div class="indicador-label">No binarios</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="indicador-card bg-secondary-subtle">
+                    <div class="indicador-valor">{{ $totalNNyA }}</div>
+                    <div class="indicador-label">Niños, niñas y adolescentes (menores de 18)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-6 col-md-2">
+                <div class="indicador-card bg-light border">
+                    <div class="indicador-valor">{{ $totalHasta13 }}</div>
+                    <div class="indicador-label">Hasta 13 años</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="indicador-card bg-light border">
+                    <div class="indicador-valor">{{ $total14a15 }}</div>
+                    <div class="indicador-label">14 a 15 años</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="indicador-card bg-light border">
+                    <div class="indicador-valor">{{ $total16a17 }}</div>
+                    <div class="indicador-label">16 a 17 años</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="indicador-card bg-light border">
+                    <div class="indicador-valor">{{ $total18a21 }}</div>
+                    <div class="indicador-label">18 a 21 años</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="indicador-card bg-light border">
+                    <div class="indicador-valor">{{ $totalMas22 }}</div>
+                    <div class="indicador-label">Más de 22 años</div>
+                </div>
+            </div>
+        </div>
 
         {{-- BOTONES Y FILTROS --}}
         <div>
@@ -234,6 +357,25 @@
     .chart-container {
         width: 350px;
         height: 350px;
+    }
+
+    .indicador-card {
+        border-radius: 8px;
+        padding: 12px 14px;
+        height: 100%;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .indicador-valor {
+        font-size: 1.6rem;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .indicador-label {
+        font-size: 0.8rem;
+        color: #495057;
+        margin-top: 4px;
     }
 
     

@@ -13,6 +13,7 @@ use App\Models\Problematica;
 use App\Models\Derivacion;
 use App\Models\TipoIntervencion;
 use App\Models\SubProblematica;
+use App\Models\Derivado;
 use DB;
 use ZipArchive;
 use App\Exports\LegajosExport;
@@ -52,12 +53,16 @@ class EstadisticaController extends Controller
             $query->where('zona_barrio.id', $request->zona_id);
         }
 
+        // Clon sin el filtro de año, para comparar el mes actual contra el mes anterior
+        $queryParaIngresos = clone $query;
+
         if ($request->filled('anio')) {
             $query->whereYear('legajo.created_at', $request->anio);
         }
 
         if ($request->filled('genero_id')) {
             $query->where('genero.id', $request->genero_id);
+            $queryParaIngresos->where('genero.id', $request->genero_id);
         }
 
         // 3. Usamos (clone $query) para obtener cada estadística manteniendo los filtros
@@ -103,9 +108,11 @@ class EstadisticaController extends Controller
             ->select(
                 DB::raw("
                     CASE
+                        WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) <= 13 THEN 'Hasta 13'
                         WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) BETWEEN 14 AND 15 THEN '14-15'
                         WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) BETWEEN 16 AND 17 THEN '16-17'
-                        WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) >= 18 THEN '18+'
+                        WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) BETWEEN 18 AND 21 THEN '18-21'
+                        WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) >= 22 THEN '22 o más'
                         ELSE 'Sin dato'
                     END as rango_edad
                 "),
@@ -113,6 +120,53 @@ class EstadisticaController extends Controller
             )
             ->groupBy('rango_edad')
             ->get();
+
+        // 👫 Totales por género (varones / mujeres / no binarios)
+        $totalVarones = (clone $query)
+            ->whereRaw("LOWER(genero.descripcion) IN ('hombre', 'varon', 'varón', 'masculino')")
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        $totalMujeres = (clone $query)
+            ->whereRaw("LOWER(genero.descripcion) IN ('mujer', 'femenino', 'femenina')")
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        $totalNoBinarios = (clone $query)
+            ->whereRaw("LOWER(genero.descripcion) LIKE '%no binario%' OR LOWER(genero.descripcion) LIKE '%no-binario%'")
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        // 🧒 Niños, niñas y adolescentes (menores de 18) y desglose etario
+        $totalNNyA = (clone $query)
+            ->whereRaw('TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) < 18')
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        $totalHasta13 = (clone $query)
+            ->whereRaw('TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) <= 13')
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        $total14a15 = (clone $query)
+            ->whereRaw('TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) BETWEEN 14 AND 15')
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        $total16a17 = (clone $query)
+            ->whereRaw('TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) BETWEEN 16 AND 17')
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        $total18a21 = (clone $query)
+            ->whereRaw('TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) BETWEEN 18 AND 21')
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        $totalMas22 = (clone $query)
+            ->whereRaw('TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) >= 22')
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
 
         $totalLegajos = (clone $query)
             ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
@@ -127,6 +181,92 @@ class EstadisticaController extends Controller
             ->whereNotNull('legajo.id_sub')
             ->count();
 
+        // 🚔 Detenidos / continuidad del proceso penal / aprehendidos
+        $totalDetenidos = (clone $query)
+            ->where('legajo.detenido', true)
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        $totalContinuaProcesoPenal = (clone $query)
+            ->where('legajo.continua_proceso_penal', true)
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        $totalAprehendidosEnMes = (clone $query)
+            ->whereNotNull('legajo.fecha_aprehension')
+            ->whereRaw('legajo.fecha_aprehension BETWEEN legajo.fecha_ingreso AND DATE_ADD(legajo.fecha_ingreso, INTERVAL 1 MONTH)')
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        // 📅 Nuevos ingresos: mes actual vs. mes anterior (no se filtra por año, es siempre el mes calendario actual)
+        $inicioMesActual = now()->startOfMonth();
+        $inicioMesAnterior = now()->subMonthNoOverflow()->startOfMonth();
+        $finMesAnterior = now()->subMonthNoOverflow()->endOfMonth();
+
+        $totalNuevosIngresosMesActual = (clone $queryParaIngresos)
+            ->whereBetween('legajo.fecha_ingreso', [$inicioMesActual->toDateString(), now()->toDateString()])
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        $totalNuevosIngresosMesAnterior = (clone $queryParaIngresos)
+            ->whereBetween('legajo.fecha_ingreso', [$inicioMesAnterior->toDateString(), $finMesAnterior->toDateString()])
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        // 🚪 Bajas del programa (legajos eliminados / dados de baja)
+        $queryBajas = Legajo::onlyTrashed()
+            ->leftJoin('legajo_causa_penal', 'legajo.id', '=', 'legajo_causa_penal.legajo_id')
+            ->leftJoin('causa_penal', 'legajo_causa_penal.causa_penal_id', '=', 'causa_penal.id')
+            ->join('barrio', 'legajo.id_barrio', '=', 'barrio.id')
+            ->join('zona_barrio', 'barrio.zona_barrio_id', '=', 'zona_barrio.id')
+            ->leftJoin('genero', 'legajo.id_genero', '=', 'genero.id');
+
+        if ($request->filled('causa_penal_id')) {
+            $queryBajas->where('legajo_causa_penal.causa_penal_id', $request->causa_penal_id);
+        }
+        if ($request->filled('barrio_id')) {
+            $queryBajas->where('barrio.id', $request->barrio_id);
+        }
+        if ($request->filled('zona_id')) {
+            $queryBajas->where('zona_barrio.id', $request->zona_id);
+        }
+        if ($request->filled('anio')) {
+            $queryBajas->whereYear('legajo.deleted_at', $request->anio);
+        }
+        if ($request->filled('genero_id')) {
+            $queryBajas->where('genero.id', $request->genero_id);
+        }
+
+        $totalBajas = $queryBajas
+            ->select(DB::raw('COUNT(DISTINCT legajo.id) as total'))
+            ->value('total');
+
+        // 🧩 Participación en actividades grupales / acompañamiento individual
+        $queryParticipacion = (clone $query)
+            ->join('intervenciones', 'intervenciones.legajo_id', '=', 'legajo.id')
+            ->join('tipo_intervencion', 'intervenciones.tipo_intervencion_id', '=', 'tipo_intervencion.id');
+
+        $legajosActividadGrupal = (clone $queryParticipacion)
+            ->whereRaw('LOWER(tipo_intervencion.nombre) = ?', ['actividad grupal'])
+            ->pluck('legajo.id')
+            ->unique();
+
+        $legajosAcompIndividual = (clone $queryParticipacion)
+            ->whereRaw('LOWER(tipo_intervencion.nombre) = ?', ['acompañamiento individual'])
+            ->pluck('legajo.id')
+            ->unique();
+
+        $totalActividadGrupal = $legajosActividadGrupal->count();
+        $totalAcompIndividual = $legajosAcompIndividual->count();
+        $totalAmbasModalidades = $legajosActividadGrupal->intersect($legajosAcompIndividual)->count();
+
+        // 📨 Derivados que no se incorporaron al programa
+        $derivadosQuery = Derivado::where('incorporado', false);
+        if ($request->filled('anio')) {
+            $derivadosQuery->whereYear('fecha_derivacion', $request->anio);
+        }
+        $totalDerivadosNoIncorporados = $derivadosQuery->count();
+
         return view('estadistica.legajos', compact(
             'stats',
             'legajosCompletos',
@@ -140,7 +280,26 @@ class EstadisticaController extends Controller
             'subProblematicas',
             'barrios',
             'causasPenales',
-            'generos'
+            'generos',
+            'totalDetenidos',
+            'totalContinuaProcesoPenal',
+            'totalAprehendidosEnMes',
+            'totalNuevosIngresosMesActual',
+            'totalNuevosIngresosMesAnterior',
+            'totalBajas',
+            'totalActividadGrupal',
+            'totalAcompIndividual',
+            'totalAmbasModalidades',
+            'totalDerivadosNoIncorporados',
+            'totalVarones',
+            'totalMujeres',
+            'totalNoBinarios',
+            'totalNNyA',
+            'totalHasta13',
+            'total14a15',
+            'total16a17',
+            'total18a21',
+            'totalMas22'
         ));
     }
 

@@ -163,6 +163,9 @@ require __DIR__.'/tipointervencion.php';
 //rutas de Derivacion
 require __DIR__.'/Derivacion.php';
 
+//rutas de Derivado (derivaciones recibidas)
+require __DIR__.'/Derivado.php';
+
 //rutas de Estadistica 
 require __DIR__.'/estadistica.php';
 

@@ -406,6 +406,29 @@
                         value="{{ old('fase', $legajo->fase) }}"
                         placeholder="Ingrese la fase">
                 </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label for="fecha_aprehension">Fecha de aprehensión (si corresponde)</label>
+                        <input type="date" name="fecha_aprehension" id="fecha_aprehension" class="form-control"
+                               value="{{ old('fecha_aprehension', $legajo->fecha_aprehension ? \Carbon\Carbon::parse($legajo->fecha_aprehension)->format('Y-m-d') : '') }}">
+                    </div>
+
+                    <div class="col-md-4 mb-3 d-flex align-items-end">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="detenido" name="detenido" value="1"
+                                   {{ old('detenido', $legajo->detenido) ? 'checked' : '' }}>
+                            <label class="form-check-label" for="detenido">Estuvo detenido</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3 d-flex align-items-end">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="continua_proceso_penal" name="continua_proceso_penal" value="1"
+                                   {{ old('continua_proceso_penal', $legajo->continua_proceso_penal) ? 'checked' : '' }}>
+                            <label class="form-check-label" for="continua_proceso_penal">Continúa el proceso penal</label>
+                        </div>
+                    </div>
+
                     <div class="col-md-6 mb-3">
                         <label>Problemática</label>
                         <select name="id_problematica" class="form-control" required>

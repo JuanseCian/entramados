@@ -181,6 +181,9 @@ class LegajoController extends Controller
             'id_localidad' => 'required|integer',
             'organismo_id' => 'required|integer',
             'fase' => 'nullable|string',
+            'detenido' => 'nullable|boolean',
+            'continua_proceso_penal' => 'nullable|boolean',
+            'fecha_aprehension' => 'nullable|date',
             'fecha_nacimiento' => 'required|date',
             'telefono' => 'nullable|string|max:20',
             'direccion' => 'nullable|string|max:70',
@@ -188,6 +191,9 @@ class LegajoController extends Controller
             'id_problematica' => 'nullable|integer',
             'id_sub' => 'nullable|integer',
         ]);
+
+        $data['detenido'] = $request->boolean('detenido');
+        $data['continua_proceso_penal'] = $request->boolean('continua_proceso_penal');
 
         $errores = [];
 
@@ -309,6 +315,9 @@ class LegajoController extends Controller
             'fecha_ingreso' => 'required|date',
             'motivo_ingreso' => 'required|string',
             'fase' => 'nullable|string|max:50',
+            'detenido' => 'nullable|boolean',
+            'continua_proceso_penal' => 'nullable|boolean',
+            'fecha_aprehension' => 'nullable|date',
             'id_referente_familiar' => 'nullable|integer',
             'id_encargado' => 'required|integer',
             'id_localidad' => 'required|integer',
@@ -334,7 +343,13 @@ class LegajoController extends Controller
                 ->withInput();
         }
         
-        $legajo->update($request->except('_token', 'page'));
+        $legajo->update(array_merge(
+            $request->except('_token', 'page'),
+            [
+                'detenido' => $request->boolean('detenido'),
+                'continua_proceso_penal' => $request->boolean('continua_proceso_penal'),
+            ]
+        ));
 
         return redirect()
             ->route('legajo.index', ['page' => $request->input('page')])

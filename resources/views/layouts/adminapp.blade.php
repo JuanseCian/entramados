@@ -80,6 +80,12 @@
                     </a>
                 </li>
                 <li class="sidebar-item">
+                    <a href="{{ route('derivado.index') }}" class="sidebar-link">
+                    <i class="fa-solid fa-people-arrows"></i>
+                        <span>Derivaciones Recibidas</span>
+                    </a>
+                </li>
+                <li class="sidebar-item">
                     <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse"
                         data-bs-target="#problematicasMenu" aria-expanded="false" aria-controls="problematicasMenu">
                         <i class="fas fa-th-list"></i>

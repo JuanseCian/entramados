@@ -14,6 +14,41 @@
             <strong>Total de Causas Penales asociadas:</strong> {{ $totalCausasPenales }}
         </div>
 
+        {{-- RESUMEN POR GENERO Y NNyA --}}
+        <div class="row g-2 mb-3">
+            <div class="col-6 col-md-3">
+                <div class="card text-center h-100">
+                    <div class="card-body py-2">
+                        <div class="text-muted small">♂️ Varones</div>
+                        <div class="fw-bold fs-5">{{ $totalVarones }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center h-100">
+                    <div class="card-body py-2">
+                        <div class="text-muted small">♀️ Mujeres</div>
+                        <div class="fw-bold fs-5">{{ $totalMujeres }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center h-100">
+                    <div class="card-body py-2">
+                        <div class="text-muted small">⚧️ No binarios</div>
+                        <div class="fw-bold fs-5">{{ $totalNoBinarios }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center h-100">
+                    <div class="card-body py-2">
+                        <div class="text-muted small">🧒 NNyA (menores de 18)</div>
+                        <div class="fw-bold fs-5">{{ $totalNNyA }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         {{-- BOTONES Y FILTROS --}}
         <div>
@@ -27,7 +62,7 @@
                 </a>
             </div>
 
-            <div class="collapse mt-3 {{ request()->anyFilled(['causa_penal_id', 'barrio_id', 'genero_id', 'edad', 'anio']) ? 'show' : '' }}" id="collapseFiltros">
+            <div class="collapse mt-3 {{ request()->anyFilled(['causa_penal_id', 'barrio_id', 'genero_id', 'rango_edad', 'anio']) ? 'show' : '' }}" id="collapseFiltros">
                 <div class="card card-body">
                     <form method="GET" action="{{ route('estadistica.legajos') }}" class="row g-3">
                         <div class="col-md-4">
@@ -64,8 +99,14 @@
                             </select>
                         </div>
                         <div class="col-md-2">
-                            <label>Edad</label>
-                            <input type="number" name="edad" class="form-control" value="{{ request('edad') }}">
+                            <label>Rango de edad</label>
+                            <select name="rango_edad" class="form-control">
+                                <option value="">Todas</option>
+                                <option value="hasta_13" {{ request('rango_edad') == 'hasta_13' ? 'selected' : '' }}>Hasta 13</option>
+                                <option value="14_15" {{ request('rango_edad') == '14_15' ? 'selected' : '' }}>De 14 a 15</option>
+                                <option value="16_17" {{ request('rango_edad') == '16_17' ? 'selected' : '' }}>De 16 a 17</option>
+                                <option value="18_21" {{ request('rango_edad') == '18_21' ? 'selected' : '' }}>De 18 a 21</option>
+                            </select>
                         </div>
                         <div class="col-md-2">
                             <label>Año</label>

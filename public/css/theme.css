@@ -235,12 +235,19 @@ a {
     border-top-right-radius: var(--radius-lg) !important;
     font-weight: 600;
     border-bottom: none;
+    background: linear-gradient(90deg, var(--brand-700), var(--brand-500));
+    color: #fff;
+    padding: 1rem 1.5rem;
 }
 
 .card-footer {
     border-bottom-left-radius: var(--radius-lg) !important;
     border-bottom-right-radius: var(--radius-lg) !important;
     background-color: transparent;
+}
+
+.card-body.custom-table {
+    padding: 1.5rem;
 }
 
 /* ------------------------------ Formularios ------------------------------ */
@@ -525,33 +532,25 @@ footer {
     background-attachment: fixed !important;
 }
 
-.navbar-light {
-    background: linear-gradient(90deg, var(--brand-800), var(--brand-600)) !important;
-    box-shadow: var(--shadow-sm);
-}
-
-.navbar-light .tituloadmin {
-    color: #fff;
-}
-
-.navbar-light .sidebar-link {
-    color: rgba(255, 255, 255, .9);
-    font-weight: 500;
-    border-radius: var(--radius-sm);
-    transition: background-color .15s var(--ease);
-}
-
-.navbar-light .sidebar-link:hover {
-    background-color: rgba(255, 255, 255, .12);
-    color: #fff;
-}
-
 #sidebar {
     background: linear-gradient(180deg, var(--brand-900), #0a1f29) !important;
     box-shadow: 4px 0 20px rgba(0, 0, 0, .12);
+    z-index: 1030;
 }
 
-#sidebar a.sidebar-link {
+#sidebar .d-flex {
+    align-items: center;
+    gap: .5rem;
+    padding: 1.1rem .75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    margin-bottom: .5rem;
+}
+
+#sidebar a.sidebar-link,
+#sidebar button.sidebar-link {
+    color: rgba(255, 255, 255, .85);
+    font-weight: 500;
+    border-left: 3px solid transparent;
     border-radius: 0 999px 999px 0;
     margin: 2px 10px 2px 0;
     transition: background-color .15s var(--ease), color .15s var(--ease), padding-left .15s var(--ease);
@@ -559,8 +558,16 @@ footer {
 
 #sidebar a.sidebar-link:hover {
     background-color: rgba(255, 255, 255, .08);
+    color: #fff;
     border-left-color: var(--accent-500);
     padding-left: 1.9rem;
+}
+
+#sidebar a.sidebar-link.active {
+    background-color: rgba(255, 255, 255, .1);
+    color: #fff;
+    border-left-color: var(--accent-500);
+    font-weight: 600;
 }
 
 #sidebar .sidebar-dropdown a.sidebar-link {
@@ -577,7 +584,9 @@ footer {
     background-color: transparent !important;
     width: 100%;
     text-align: left;
+    border: none;
     border-radius: 0 999px 999px 0;
+    cursor: pointer;
 }
 
 #sidebar .sidebar-footer #cerrar:hover {
@@ -588,9 +597,94 @@ footer {
     border-radius: var(--radius-sm);
 }
 
-.container.flex-grow-1.my-3,
-.container.flex-grow-1.my-4 {
-    background-color: transparent;
+/* ------------------------------ Admin: main area (topbar + content) ------------------------------ */
+
+.admin-main {
+    width: calc(100% - 70px);
+    margin-left: 70px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    transition: margin-left .25s var(--ease), width .25s var(--ease);
+}
+
+#sidebar.expand ~ .admin-main {
+    width: calc(100% - 260px);
+    margin-left: 260px;
+}
+
+.admin-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.75rem;
+    background-color: var(--surface-card);
+    box-shadow: var(--shadow-xs);
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    min-width: 0;
+}
+
+.admin-topbar__left {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.admin-topbar .tituloadmin {
+    margin: 0;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    color: var(--ink-900);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-topbar .tituloadmin i {
+    color: var(--brand-600);
+}
+
+.admin-topbar__right {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-shrink: 0;
+}
+
+.admin-topbar__exit {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem 1rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: .85rem;
+    color: var(--brand-700);
+    background-color: var(--brand-100);
+    transition: background-color .15s var(--ease), color .15s var(--ease);
+}
+
+.admin-topbar__exit:hover {
+    background-color: var(--brand-700);
+    color: #fff;
+}
+
+.admin-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 1.75rem;
+    animation: admin-content-in .25s var(--ease);
+}
+
+@keyframes admin-content-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* ------------------------------ Clases legacy de Entramados (coherencia visual) ------------------------------ */
@@ -603,7 +697,8 @@ footer {
 .custom-header,
 .headerlegajo {
     background: linear-gradient(90deg, var(--brand-700), var(--brand-500)) !important;
-    border-radius: var(--radius-md) var(--radius-md) 0 0 !important;
+    color: #fff;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important;
     box-shadow: var(--shadow-xs);
 }
 
@@ -808,12 +903,6 @@ img {
 }
 
 @media (max-width: 767.98px) {
-    .table {
-        display: block;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
-
     .custom-header,
     .headerlegajo {
         width: 100% !important;
@@ -862,6 +951,38 @@ img {
     #sidebar.expand {
         width: 260px !important;
         min-width: 260px !important;
+    }
+
+    .admin-main {
+        width: calc(100% - 64px);
+        margin-left: 64px;
+    }
+
+    #sidebar.expand ~ .admin-main {
+        width: calc(100% - 260px);
+        margin-left: 260px;
+    }
+
+    .admin-topbar {
+        padding: .85rem 1rem;
+    }
+
+    .admin-topbar .tituloadmin {
+        font-size: 1rem;
+    }
+
+    .admin-topbar__exit span {
+        display: none;
+    }
+
+    .admin-topbar__exit {
+        background-color: var(--brand-700);
+        color: #fff;
+        padding: .5rem .65rem;
+    }
+
+    .admin-content {
+        padding: 1rem;
     }
 
     .pageload-skeleton__body {

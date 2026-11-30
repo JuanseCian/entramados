@@ -90,8 +90,7 @@ body {
 /*} */
 
 #sidebar:not(.expand) .sidebar-logo,
-#sidebar:not(.expand) a.sidebar-link span
-  {
+#sidebar:not(.expand) .sidebar-link span {
     display: none;
 }
 
@@ -112,14 +111,6 @@ a.sidebar-link {
     outline: none; 
 }
 
-.tituloadmin {
-    font-size: 1.5rem; /* Ajusta el tamaño del título */
-    margin-right: 20px; /* Ajusta el margen derecho si es necesario */
-    bottom: 15px;
-    padding: 0;
-    font-weight: bold; /* Asegúrate de que el texto sea más prominente */
-    font-family: Arial, Helvetica, sans-serif;
-}
 /* button.sidebar-link {
     padding: .625rem 1.625rem;
     color: #FFF;
@@ -216,36 +207,13 @@ a.sidebar-link:hover {
     color: white;
 }
 
-.container h2{
-    position: absolute;
-    left: 345px;
-    color: #FFF;
-    font-family:  'Helvetica', sans-serif;
-}
-
-
-
-/* Estilos personalizados */
-.custom-header {
-    background-color: #67A2F9 !important;
-    color: white !important;
-}
-
-.custom-table {
-    background-color: #f8f9fa; /* Color gris claro */
- 
-}
-
 .custom-card {
     margin-left: 0;
     width: 100%; /* Ajusta según sea necesario */
 }
 
-/* Ajuste del contenido principal para que no se superponga con la barra lateral */
 .content {
-    margin-left: 90px; /* Margen izquierdo para dar espacio a la barra lateral / / esto mueve el cuadro entero */
-    padding: 20px; /* Espacio de relleno */
-    
+    padding: 1.5rem;
 }
 
 #itemstabla{
@@ -263,35 +231,18 @@ a.sidebar-link:hover {
     align-items: center; /* Alineación vertical de los elementos del navbar */
 }
 
-
-.content2{
-    margin-left: 300px; /* Margen izquierdo para dar espacio a la barra lateral / / esto mueve el cuadro entero */
-    padding: 20px; /* Espacio de relleno */
-    width: 70%;
-}
-
-.card-header {
-    background-color: #2C6175 !important;
-    color: white !important;
-}
-
 /* logo */
 
 .logo-icon {
-    width: 52px;
-    height: 52px;
-    position: absolute; /* Asegúrate de que el icono esté posicionado absolutamente dentro de su contenedor */
-    left: 11px; /* Ajusta este valor para mover el icono más hacia la izquierda */
-  
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 8px;
 }
 
 .logo-logotipo {
-    width: 180px;
-    height: 100px;
-    position: absolute; /* Asegúrate de que el icono esté posicionado absolutamente dentro de su contenedor */
-    left: 72px; /* Ajusta este valor para mover el icono más hacia la izquierda */
-    top: -5px;
-  
+    max-width: 170px;
+    height: auto;
 }
 
 
@@ -360,20 +311,6 @@ i.fa-trash {
         height: 38px;
         font-size: 13px;
     }
-    #sidebar {
-  width: 10%;
-  height: 100%;
-    }
-    .container h2 {
-        font-size: 16px;
-        left: 95px;
-       /*  display:none; */
-    }
-   
- 
- 
- 
-    
 }
 
 /* Estilos para pantallas pequeñas */
@@ -401,22 +338,6 @@ i.fa-trash {
         margin: 0 10px; /* Aumenta el margen horizontal en pantallas extra pequeñas */
     }
 
-    .tituloadmin{
-    
-            display: block; /* Asegúrate de que el texto esté visible */
-            font-size: 1rem; /* Ajusta el tamaño del texto según sea necesario */
-            position: relative; /* Cambia el position a relative para evitar superposición no deseada */
-            left: 5px; /* Ajusta la posición según sea necesario */
-           margin-top: 30px;
-            margin-left: 15px; /* Asegúrate de que no haya un margen izquierdo innecesario */
-            margin-bottom: 15px;
-            white-space: nowrap; /* Evita que el texto se divida en múltiples líneas */
-            overflow: visible; /* Asegúrate de que el texto no se recorte */
-            text-overflow: ellipsis; /* Opcional: muestra puntos suspensivos si el texto es demasiado largo */
-      
-            
-    }
-
     .navbar-nav {
     
         flex-wrap: nowrap; /* Evita que los elementos del navbar se envuelvan en otra línea */
@@ -425,41 +346,14 @@ i.fa-trash {
     }
 }
 
-/* Estilos para pantallas de 412 x 914 píxeles */
-@media (max-width: 412px) {
-    .tituloadmin{
-    
-        display: block; /* Asegúrate de que el texto esté visible */
-        font-size: 20px; /* Ajusta el tamaño del texto según sea necesario */
-        position: relative; /* Cambia el position a relative para evitar superposición no deseada */
-        left: 5px; /* Ajusta la posición según sea necesario */
-       margin-top: 30px;
-        margin-left: -223px; /* Asegúrate de que no haya un margen izquierdo innecesario */
-        margin-bottom: 15px;
-        white-space: nowrap; /* Evita que el texto se divida en múltiples líneas */
-        overflow: visible; /* Asegúrate de que el texto no se recorte */
-        text-overflow: ellipsis; /* Opcional: muestra puntos suspensivos si el texto es demasiado largo */
-  
-        
-}
-}
-
-
 /* tabla registros eliminados */
 
 .headerlegajo {
-   
-    background-color: #67A2F9 !important;
-    color: white !important;
     height: 30px;
     font-family: Arial, Helvetica, sans-serif;
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
     padding-left: 23px;
     padding-bottom: 33px;
     padding-top: 10px;
     font-size: 17px;
     width: 100%;
-
-
 }

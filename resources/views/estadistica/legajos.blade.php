@@ -25,7 +25,7 @@
     </div>
 
     {{-- FILTROS --}}
-    <div class="collapse mb-4 {{ request()->anyFilled(['causa_penal_id', 'barrio_id', 'genero_id', 'edad', 'anio']) ? 'show' : '' }}" id="collapseFiltros">
+    <div class="collapse mb-4 {{ request()->anyFilled(['causa_penal_id', 'barrio_id', 'genero_id', 'rango_edad', 'anio']) ? 'show' : '' }}" id="collapseFiltros">
         <div class="card card-body filtros-panel">
             <form method="GET" action="{{ route('estadistica.legajos') }}" class="row g-3">
                 <div class="col-md-4">
@@ -62,8 +62,14 @@
                     </select>
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label">Edad</label>
-                    <input type="number" name="edad" class="form-control" value="{{ request('edad') }}">
+                    <label class="form-label">Rango de edad</label>
+                    <select name="rango_edad" class="form-control">
+                        <option value="">Todas</option>
+                        <option value="hasta_13" {{ request('rango_edad') == 'hasta_13' ? 'selected' : '' }}>Hasta 13</option>
+                        <option value="14_15" {{ request('rango_edad') == '14_15' ? 'selected' : '' }}>De 14 a 15</option>
+                        <option value="16_17" {{ request('rango_edad') == '16_17' ? 'selected' : '' }}>De 16 a 17</option>
+                        <option value="18_21" {{ request('rango_edad') == '18_21' ? 'selected' : '' }}>De 18 a 21</option>
+                    </select>
                 </div>
                 <div class="col-md-2">
                     <label class="form-label">Año</label>

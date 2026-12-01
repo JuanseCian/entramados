@@ -66,6 +66,10 @@ class EstadisticaController extends Controller
             $queryParaIngresos->where('genero.id', $request->genero_id);
         }
 
+        if ($request->filled('rango_edad')) {
+            $this->aplicarFiltroRangoEdad($query, $request->rango_edad);
+        }
+
         // 3. Usamos (clone $query) para obtener cada estadística manteniendo los filtros
         
         // 📊 Estadística principal
@@ -105,22 +109,32 @@ class EstadisticaController extends Controller
             ->get();
         
         //Por rango de edad (calculado desde fecha_nacimiento)
-        $statsPorEdad = (clone $query)
+        $rangoEdadCase = "
+            CASE
+                WHEN legajo.fecha_nacimiento IS NULL THEN 'Sin dato'
+                WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) <= 13 THEN 'Hasta 13'
+                WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) BETWEEN 14 AND 15 THEN '14 a 15'
+                WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) BETWEEN 16 AND 17 THEN '16 a 17'
+                WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) BETWEEN 18 AND 21 THEN '18 a 21'
+                ELSE '22 o más'
+            END
+        ";
+
+        $statsPorEdadRaw = (clone $query)
             ->select(
-                DB::raw("
-                    CASE
-                        WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) <= 13 THEN 'Hasta 13'
-                        WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) BETWEEN 14 AND 15 THEN '14-15'
-                        WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) BETWEEN 16 AND 17 THEN '16-17'
-                        WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) BETWEEN 18 AND 21 THEN '18-21'
-                        WHEN TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) >= 22 THEN '22 o más'
-                        ELSE 'Sin dato'
-                    END as rango_edad
-                "),
+                DB::raw("$rangoEdadCase as rango_edad"),
                 DB::raw('COUNT(DISTINCT legajo.id) as total')
             )
             ->groupBy('rango_edad')
-            ->get();
+            ->pluck('total', 'rango_edad');
+
+        $ordenEdades = ['Hasta 13', '14 a 15', '16 a 17', '18 a 21', '22 o más', 'Sin dato'];
+        $statsPorEdad = collect($ordenEdades)->map(function ($rango) use ($statsPorEdadRaw) {
+            return (object) [
+                'rango_edad' => $rango,
+                'total' => $statsPorEdadRaw[$rango] ?? 0,
+            ];
+        });
 
         // 👫 Totales por género (varones / mujeres / no binarios)
         $totalVarones = (clone $query)
@@ -313,6 +327,10 @@ class EstadisticaController extends Controller
             'totalCausasPenales',
             'statsPorGenero',
             'statsPorEdad',
+            'totalVarones',
+            'totalMujeres',
+            'totalNoBinarios',
+            'totalNNyA',
             'problematicas',
             'subProblematicas',
             'barrios',
@@ -335,16 +353,30 @@ class EstadisticaController extends Controller
             'totalAcompIndividual',
             'totalAmbasModalidades',
             'totalDerivadosNoIncorporados',
-            'totalVarones',
-            'totalMujeres',
-            'totalNoBinarios',
-            'totalNNyA',
             'totalHasta13',
             'total14a15',
             'total16a17',
             'total18a21',
             'totalMas22'
         ));
+    }
+
+    private function aplicarFiltroRangoEdad($query, string $rango): void
+    {
+        switch ($rango) {
+            case 'hasta_13':
+                $query->whereRaw('TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) <= 13');
+                break;
+            case '14_15':
+                $query->whereRaw('TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) BETWEEN 14 AND 15');
+                break;
+            case '16_17':
+                $query->whereRaw('TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) BETWEEN 16 AND 17');
+                break;
+            case '18_21':
+                $query->whereRaw('TIMESTAMPDIFF(YEAR, legajo.fecha_nacimiento, CURDATE()) BETWEEN 18 AND 21');
+                break;
+        }
     }
 
     
@@ -378,6 +410,10 @@ class EstadisticaController extends Controller
 
         if ($request->filled('genero_id')) {
             $query->where('genero.id', $request->genero_id);
+        }
+
+        if ($request->filled('rango_edad')) {
+            $this->aplicarFiltroRangoEdad($query, $request->rango_edad);
         }
 
         $data = $query->select(

@@ -11,7 +11,7 @@
     <link rel="icon" href="{{ asset('assets/img/entramados_logo.png') }}" type="image/x-icon">
 
     <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
-    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v={{ filemtime(public_path('css/theme.css')) }}">
     @yield('head')
 </head>
 

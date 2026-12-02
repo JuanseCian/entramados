@@ -15,7 +15,7 @@
 <body>
     <!-- Login 5 - Bootstrap Brain Component -->
 <!--      caja izquierda
- --><section class="p-3 p-md-4 p-xl-5">
+ --><section id="login-section" class="p-3 p-md-4 p-xl-5">
   <div class="container">
     <div class="card border-light-subtle shadow-sm" id="login">
       <div class="row g-0">

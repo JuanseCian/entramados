@@ -383,10 +383,9 @@ if (inputDni) {
 
         if (!dni || dni.length < 7) return;
 
+        // El autocompletado de Género no requiere clave: nunca escribir API_KEY en el HTML.
         fetch(`{{ env('DIRECCION_GENERO_API_URL') }}/persona/${dni}`, {
-            headers: {
-                'API-KEY': '{{ env('API_KEY') }}'
-            }
+            headers: { Accept: 'application/json' }
         })
         .then(res => res.json())
         .then(data => {

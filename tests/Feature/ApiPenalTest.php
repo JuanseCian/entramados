@@ -131,6 +131,22 @@ class ApiPenalTest extends TestCase
             ->assertNotFound();
     }
 
+    public function test_the_dni_batch_requires_the_key_but_autocomplete_does_not(): void
+    {
+        $this->crearLegajo();
+
+        $this->postJson('/api/legajos/batch', ['dnis' => ['45032239']])->assertUnauthorized();
+
+        $this->withHeaders(['API-KEY' => 'clave-de-prueba'])
+            ->postJson('/api/legajos/batch', ['dnis' => ['45032239']])
+            ->assertOk()
+            ->assertJsonPath('data.0.dni', '45032239');
+
+        $this->getJson('/api/legajo/45032239')
+            ->assertOk()
+            ->assertJsonPath('existe', true);
+    }
+
     public function test_it_reports_archived_legajos_and_unknown_people(): void
     {
         $this->crearLegajo(['deleted_at' => now()]);

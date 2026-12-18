@@ -91,10 +91,12 @@ class LegajoController extends Controller
 
         if (!empty($dnis)) {
             try {
-                $response = Http::post(
-                    env('DIRECCION_GENERO_API_URL') . '/personas/buscar-varios',
-                    ['dnis' => $dnis]
-                );
+                $response = Http::withHeaders(['API-KEY' => (string) config('services.api.key')])
+                    ->timeout(3)
+                    ->post(
+                        env('DIRECCION_GENERO_API_URL') . '/personas/buscar-varios',
+                        ['dnis' => $dnis]
+                    );
 
                 if ($response->ok()) {
 

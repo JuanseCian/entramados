@@ -14,6 +14,13 @@ return [
     |
     */
 
+    /*
+    | Clave que deben enviar los sistemas vinculados (Género, Prodenya) en el encabezado API-KEY.
+    */
+    'api' => [
+        'key' => env('API_KEY'),
+    ],
+
     'mailgun' => [
         'domain' => env('MAILGUN_DOMAIN'),
         'secret' => env('MAILGUN_SECRET'),

@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\LegajoPenalController;
 use App\Http\Controllers\LegajoController;
 
 /*
@@ -22,3 +23,6 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::get('/legajo/{dni}', [LegajoController::class, 'buscarPorDni']);
 
 Route::post('/legajos/batch', [LegajoController::class, 'buscarVariosDni']);
+
+// Resumen penal juvenil para sistemas vinculados (Prodenya). Exige la clave en el encabezado API-KEY.
+Route::middleware(['api.key', 'throttle:120,1'])->get('/penal', [LegajoPenalController::class, 'show']);

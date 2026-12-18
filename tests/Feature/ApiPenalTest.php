@@ -1,0 +1,103 @@
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
+
+/**
+ * Endpoint /api/penal para Prodenya.
+ *
+ * Corre solo sobre SQLite en memoria, para no borrar la base MySQL local:
+ *   DB_CONNECTION=sqlite DB_DATABASE=:memory: DB_FOREIGN_KEYS=false php artisan test --filter=ApiPenalTest
+ */
+class ApiPenalTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        if (getenv('DB_CONNECTION') !== 'sqlite' || getenv('DB_DATABASE') !== ':memory:') {
+            $this->markTestSkipped('Correr con DB_CONNECTION=sqlite DB_DATABASE=:memory: para no tocar la base local.');
+        }
+
+        parent::setUp();
+
+        config(['services.api.key' => 'clave-de-prueba']);
+    }
+
+    private function crearLegajo(array $atributos = []): int
+    {
+        $organismo = DB::table('organismos')->insertGetId(['descripcion' => 'FISCALÍA DE RESP. PENAL JUVENIL']);
+
+        return DB::table('legajo')->insertGetId([
+            'numero' => 'RPJ-1',
+            'nombre' => 'Juan',
+            'apellido' => 'Prueba',
+            'dni' => '45032239',
+            'fecha_ingreso' => '2026-03-01',
+            'motivo_ingreso' => 'Prueba',
+            'id_encargado' => 1,
+            'id_localidad' => 1,
+            'fecha_nacimiento' => '2009-01-01',
+            'direccion' => 'Calle de prueba 123',
+            'id_problematica' => 11,
+            'organismo_id' => $organismo,
+            'detenido' => false,
+            'continua_proceso_penal' => true,
+            ...$atributos,
+        ]);
+    }
+
+    private function consultar(array $parametros, ?string $clave = 'clave-de-prueba')
+    {
+        return $this->withHeaders($clave === null ? [] : ['API-KEY' => $clave])
+            ->getJson('/api/penal?'.http_build_query($parametros));
+    }
+
+    public function test_it_requires_the_api_key(): void
+    {
+        $this->crearLegajo();
+
+        $this->consultar(['dni' => '45032239'], null)->assertUnauthorized();
+        $this->consultar(['dni' => '45032239'], 'otra')->assertUnauthorized();
+    }
+
+    public function test_it_fails_closed_when_the_key_is_not_configured(): void
+    {
+        config(['services.api.key' => null]);
+
+        $this->consultar(['dni' => '45032239'])->assertStatus(503);
+    }
+
+    public function test_it_returns_the_penal_summary_by_dni_id_or_number(): void
+    {
+        $id = $this->crearLegajo();
+        $causa = DB::table('causa_penal')->insertGetId(['nombre' => 'Robo', 'articulo' => '164']);
+        DB::table('legajo_causa_penal')->insert(['legajo_id' => $id, 'causa_penal_id' => $causa, 'IPP' => 'IPP-123', 'fecha' => '2026-02-10', 'descripcion' => 'Detalle']);
+        $tipo = DB::table('tipo_intervencion')->insertGetId(['nombre' => 'ENTREVISTA->EN SEDE']);
+        DB::table('intervenciones')->insert(['legajo_id' => $id, 'fecha' => '2026-03-05', 'tipo_intervencion_id' => $tipo, 'descripcion' => 'Primera entrevista']);
+
+        foreach ([['dni' => '45.032.239'], ['id' => $id], ['numero' => 'rpj-1']] as $parametros) {
+            $this->consultar($parametros)
+                ->assertOk()
+                ->assertJsonPath('existe', true)
+                ->assertJsonPath('legajo.id', $id)
+                ->assertJsonPath('legajo.organismo', 'FISCALÍA DE RESP. PENAL JUVENIL')
+                ->assertJsonPath('legajo.archivado', false)
+                ->assertJsonPath('causas.0.ipp', 'IPP-123')
+                ->assertJsonPath('causas.0.fecha', '2026-02-10')
+                ->assertJsonPath('intervenciones.0.tipo', 'ENTREVISTA->EN SEDE');
+        }
+    }
+
+    public function test_it_reports_archived_legajos_and_unknown_people(): void
+    {
+        $this->crearLegajo(['deleted_at' => now()]);
+
+        $this->consultar(['dni' => '45032239'])->assertJsonPath('legajo.archivado', true);
+        $this->consultar(['dni' => '11111111'])->assertExactJson(['existe' => false]);
+        $this->consultar([])->assertUnprocessable();
+    }
+}

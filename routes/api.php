@@ -25,4 +25,7 @@ Route::get('/legajo/{dni}', [LegajoController::class, 'buscarPorDni']);
 Route::post('/legajos/batch', [LegajoController::class, 'buscarVariosDni']);
 
 // Resumen penal juvenil para sistemas vinculados (Prodenya). Exige la clave en el encabezado API-KEY.
-Route::middleware(['api.key', 'throttle:120,1'])->get('/penal', [LegajoPenalController::class, 'show']);
+Route::middleware(['api.key', 'throttle:120,1'])->group(function () {
+    Route::get('/penal', [LegajoPenalController::class, 'show']);
+    Route::post('/penal/{id}/prodenya', [LegajoPenalController::class, 'vincularProdenya'])->whereNumber('id');
+});

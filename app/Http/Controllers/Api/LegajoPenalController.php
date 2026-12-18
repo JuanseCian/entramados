@@ -27,6 +27,8 @@ class LegajoPenalController extends Controller
 
         $consulta = Legajo::withTrashed()->with([
             'organismo',
+            'problematica',
+            'sub_problematica',
             'causasPenales',
             'intervenciones' => fn ($query) => $query->with(['tipoIntervencion', 'derivacion'])->orderByDesc('fecha'),
         ]);
@@ -58,7 +60,22 @@ class LegajoPenalController extends Controller
             'legajo' => [
                 'id' => $legajo->id,
                 'numero' => $legajo->numero,
+                'url' => route('legajo.edit', $legajo->id),
                 'dni' => $legajo->dni,
+                'nombre' => $legajo->nombre,
+                'apellido' => $legajo->apellido,
+                'fecha_nacimiento' => $this->fecha($legajo->fecha_nacimiento),
+                'telefono' => $legajo->telefono,
+                'direccion' => $legajo->direccion,
+                'problematica' => $legajo->problematica
+                    ? ['id' => $legajo->problematica->id, 'nombre' => $legajo->problematica->nombre]
+                    : null,
+                'sub_problematica' => $legajo->sub_problematica
+                    ? ['id' => $legajo->sub_problematica->id, 'nombre' => $legajo->sub_problematica->nombre]
+                    : null,
+                'prodenya' => $legajo->prodenya_legajo_numero
+                    ? ['numero' => $legajo->prodenya_legajo_numero, 'url' => $legajo->prodenya_url]
+                    : null,
                 'fecha_ingreso' => $this->fecha($legajo->fecha_ingreso),
                 'organismo' => $legajo->organismo?->descripcion,
                 'detenido' => $legajo->detenido,
@@ -80,6 +97,27 @@ class LegajoPenalController extends Controller
                 'descripcion' => $intervencion->descripcion,
             ])->values(),
         ]);
+    }
+
+    /**
+     * Prodenya informa a qué legajo suyo quedó vinculado este legajo.
+     */
+    public function vincularProdenya(Request $request, int $id): JsonResponse
+    {
+        $datos = $request->validate([
+            'numero' => ['required', 'string', 'max:50'],
+            'url' => ['required', 'string', 'max:255', 'url:https,http'],
+        ]);
+
+        $legajo = Legajo::withTrashed()->findOrFail($id);
+
+        $legajo->forceFill([
+            'prodenya_legajo_numero' => $datos['numero'],
+            'prodenya_url' => $datos['url'],
+            'prodenya_vinculado_en' => now(),
+        ])->saveQuietly();
+
+        return response()->json(['vinculado' => true]);
     }
 
     private function fecha(mixed $valor): ?string

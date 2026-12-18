@@ -9,6 +9,14 @@
             <div>
                 <h2 id="titulolegajo" class="m-0">Editar legajo</h2>
                 <p class="legajo-edit-subtitle mb-0">Legajo Nº {{ $legajo->numero }} — {{ $legajo->nombre }} {{ $legajo->apellido }}</p>
+                @if($legajo->prodenya_legajo_numero)
+                    <p class="legajo-edit-subtitle mb-0">
+                        Vinculado con Prodenya:
+                        <a href="{{ $legajo->prodenya_url }}" target="_blank" rel="noopener" class="text-white fw-semibold">
+                            legajo {{ $legajo->prodenya_legajo_numero }}
+                        </a>
+                    </p>
+                @endif
             </div>
         </div>
         <a href="{{ route('legajo.index', ['page' => request('page')]) }}" class="btn btn-outline-light btn-sm">

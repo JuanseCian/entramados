@@ -213,6 +213,15 @@
                             </td>
 
                             <td class="text-center">
+                                @if($legajo->prodenya_legajo_numero)
+                                    <a href="{{ $legajo->prodenya_url }}"
+                                       target="_blank" rel="noopener"
+                                       class="badge text-white px-3 py-2 text-decoration-none shadow-sm mb-1 d-inline-block no-wrap"
+                                       style="background: linear-gradient(45deg, #2c4a5e, #397461); border-radius: 50px;"
+                                       title="Legajo vinculado en Prodenya">
+                                        Prodenya · {{ $legajo->prodenya_legajo_numero }}
+                                    </a>
+                                @endif
                                 @if(isset($personasDG[$legajo->dni]))
                                     <a href="{{ env('DIRECCION_GENERO_URL') }}/personas/{{ $personasDG[$legajo->dni] }}/edit"
                                        target="_blank"
@@ -246,7 +255,7 @@
                                             @endif
                                         @endforeach
                                     </div>
-                                @else
+                                @elseif(! $legajo->prodenya_legajo_numero)
                                     <span class="text-muted">—</span>
                                 @endif
                             </td>

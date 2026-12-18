@@ -92,6 +92,45 @@ class ApiPenalTest extends TestCase
         }
     }
 
+    public function test_it_includes_personal_data_problematica_and_the_prodenya_link(): void
+    {
+        DB::table('problematica')->insert(['id' => 11, 'nombre' => 'Responsabilidad penal juvenil']);
+        DB::table('sub_problematica')->insert(['id' => 70, 'nombre' => 'Delito contra la propiedad', 'id_problematica' => 11]);
+        $id = $this->crearLegajo(['id_sub' => 70, 'telefono' => '3364 000000']);
+
+        $this->consultar(['id' => $id])
+            ->assertJsonPath('legajo.nombre', 'Juan')
+            ->assertJsonPath('legajo.fecha_nacimiento', '2009-01-01')
+            ->assertJsonPath('legajo.telefono', '3364 000000')
+            ->assertJsonPath('legajo.problematica', ['id' => 11, 'nombre' => 'Responsabilidad penal juvenil'])
+            ->assertJsonPath('legajo.sub_problematica.id', 70)
+            ->assertJsonPath('legajo.prodenya', null);
+
+        $this->withHeaders(['API-KEY' => 'clave-de-prueba'])
+            ->postJson("/api/penal/{$id}/prodenya", ['numero' => 'PRU-JUA-239', 'url' => 'https://prodenya.test/legajos/5'])
+            ->assertOk()
+            ->assertJsonPath('vinculado', true);
+
+        $this->consultar(['id' => $id])
+            ->assertJsonPath('legajo.prodenya', ['numero' => 'PRU-JUA-239', 'url' => 'https://prodenya.test/legajos/5']);
+    }
+
+    public function test_linking_from_prodenya_requires_the_key_and_a_valid_web_address(): void
+    {
+        $id = $this->crearLegajo();
+
+        $this->postJson("/api/penal/{$id}/prodenya", ['numero' => 'X', 'url' => 'https://prodenya.test/legajos/5'])
+            ->assertUnauthorized();
+
+        $this->withHeaders(['API-KEY' => 'clave-de-prueba'])
+            ->postJson("/api/penal/{$id}/prodenya", ['numero' => 'X', 'url' => 'javascript:alert(1)'])
+            ->assertUnprocessable();
+
+        $this->withHeaders(['API-KEY' => 'clave-de-prueba'])
+            ->postJson('/api/penal/999999/prodenya', ['numero' => 'X', 'url' => 'https://prodenya.test/legajos/5'])
+            ->assertNotFound();
+    }
+
     public function test_it_reports_archived_legajos_and_unknown_people(): void
     {
         $this->crearLegajo(['deleted_at' => now()]);

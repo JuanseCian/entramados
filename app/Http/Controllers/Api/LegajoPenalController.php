@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Intervencion;
 use App\Models\Legajo;
+use App\Models\Provincia;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -27,6 +28,8 @@ class LegajoPenalController extends Controller
 
         $consulta = Legajo::withTrashed()->with([
             'organismo',
+            'localidad',
+            'barrio',
             'problematica',
             'sub_problematica',
             'causasPenales',
@@ -67,6 +70,11 @@ class LegajoPenalController extends Controller
                 'fecha_nacimiento' => $this->fecha($legajo->fecha_nacimiento),
                 'telefono' => $legajo->telefono,
                 'direccion' => $legajo->direccion,
+                'provincia' => $legajo->localidad?->id_provincia
+                    ? Provincia::query()->whereKey($legajo->localidad->id_provincia)->value('nombre')
+                    : null,
+                'localidad' => $legajo->localidad?->nombre,
+                'barrio' => $legajo->barrio?->nombre,
                 'problematica' => $legajo->problematica
                     ? ['id' => $legajo->problematica->id, 'nombre' => $legajo->problematica->nombre]
                     : null,

@@ -115,6 +115,20 @@ class ApiPenalTest extends TestCase
             ->assertJsonPath('legajo.prodenya', ['numero' => 'PRU-JUA-239', 'url' => 'https://prodenya.test/legajos/5']);
     }
 
+    public function test_it_includes_the_province_city_and_neighbourhood_names(): void
+    {
+        $provincia = DB::table('provincia')->insertGetId(['nombre' => 'Buenos Aires']);
+        $localidad = DB::table('localidad')->insertGetId(['nombre' => 'San Nicolás de los Arroyos', 'codigo_postal' => 2900, 'id_provincia' => $provincia]);
+        $barrio = DB::table('barrio')->insertGetId(['nombre' => 'Centro', 'id_localidad' => $localidad]);
+        $this->crearLegajo(['id_localidad' => $localidad, 'id_barrio' => $barrio]);
+
+        $this->consultar(['dni' => '45032239'])
+            ->assertOk()
+            ->assertJsonPath('legajo.provincia', 'Buenos Aires')
+            ->assertJsonPath('legajo.localidad', 'San Nicolás de los Arroyos')
+            ->assertJsonPath('legajo.barrio', 'Centro');
+    }
+
     public function test_linking_from_prodenya_requires_the_key_and_a_valid_web_address(): void
     {
         $id = $this->crearLegajo();

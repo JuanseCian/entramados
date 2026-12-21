@@ -33,7 +33,7 @@ class LegajoPenalController extends Controller
             'problematica',
             'sub_problematica',
             'causasPenales',
-            'intervenciones' => fn ($query) => $query->with(['tipoIntervencion', 'derivacion'])->orderByDesc('fecha'),
+            'intervenciones' => fn ($query) => $query->with(['tipoIntervencion', 'derivacion', 'problematica', 'subProblematica'])->orderByDesc('fecha'),
         ]);
 
         if (! empty($filtros['id'])) {
@@ -75,12 +75,7 @@ class LegajoPenalController extends Controller
                     : null,
                 'localidad' => $legajo->localidad?->nombre,
                 'barrio' => $legajo->barrio?->nombre,
-                'problematica' => $legajo->problematica
-                    ? ['id' => $legajo->problematica->id, 'nombre' => $legajo->problematica->nombre]
-                    : null,
-                'sub_problematica' => $legajo->sub_problematica
-                    ? ['id' => $legajo->sub_problematica->id, 'nombre' => $legajo->sub_problematica->nombre]
-                    : null,
+                ...$this->problematicaVigente($legajo),
                 'prodenya' => $legajo->prodenya_legajo_numero
                     ? ['numero' => $legajo->prodenya_legajo_numero, 'url' => $legajo->prodenya_url]
                     : null,
@@ -126,6 +121,37 @@ class LegajoPenalController extends Controller
         ])->saveQuietly();
 
         return response()->json(['vinculado' => true]);
+    }
+
+    /**
+     * Problemática y sub-problemática del legajo. Si el legajo no las tiene cargadas, se toman
+     * de la intervención más reciente que sí las tenga (en Entramados se pueden cargar ahí).
+     *
+     * @return array{problematica: ?array{id: int, nombre: string}, sub_problematica: ?array{id: int, nombre: string}}
+     */
+    private function problematicaVigente(Legajo $legajo): array
+    {
+        $problematica = $legajo->problematica;
+        $sub = $legajo->sub_problematica;
+
+        if ($problematica === null) {
+            $intervencion = $legajo->intervenciones->first(fn (Intervencion $intervencion) => $intervencion->problematica !== null);
+            $problematica = $intervencion?->problematica;
+            $sub = $intervencion?->subProblematica;
+        } elseif ($sub === null) {
+            $sub = $legajo->intervenciones
+                ->first(fn (Intervencion $intervencion) => (int) $intervencion->problematica_id === (int) $problematica->id && $intervencion->subProblematica !== null)
+                ?->subProblematica;
+        }
+
+        if ($sub !== null && $problematica !== null && (int) $sub->id_problematica !== (int) $problematica->id) {
+            $sub = null;
+        }
+
+        return [
+            'problematica' => $problematica ? ['id' => $problematica->id, 'nombre' => $problematica->nombre] : null,
+            'sub_problematica' => $sub ? ['id' => $sub->id, 'nombre' => $sub->nombre] : null,
+        ];
     }
 
     private function fecha(mixed $valor): ?string

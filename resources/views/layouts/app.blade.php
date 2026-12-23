@@ -50,32 +50,9 @@
             background-color: #295f74f7 !important;
         }
 
-        .info-float-btn {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: #295f74f7;
-            color: #fff;
-            border: none;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.35);
-            font-size: 22px;
-            z-index: 1055;
-            transition: all 0.2s ease-in-out;
-        }
 
 
-        .info-float-btn:hover {
-            transform: scale(1.1);
-        }
 
-        .info-float-btn.hide-btn {
-            opacity: 0;
-            pointer-events: none;
-            transform: scale(1.5);
-        }
         
 
         /* --- ESTILOS DEL MODAL --- */
@@ -181,6 +158,42 @@
         
     </style>
     <style>
+        .info-float-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #295f74f7;
+            color: #fff;
+            border: none;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+            font-size: 22px;
+            z-index: 1055;
+            transition: all 0.2s ease-in-out;
+        }
+        .info-float-btn:hover {
+            transform: scale(1.1);
+        }
+        .info-float-btn.hide-btn {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.5);
+        }
+        /* el botón queda en la esquina del footer, no flotando sobre la página */
+        footer { position: relative; }
+        footer > .container { padding-right: 70px; }
+        footer .info-float-btn { position: absolute; top: auto; left: auto; right: 12px; bottom: 12px; margin: 0; }
+
+        .es-nombre { font-size: 1.25rem; font-weight: 800; letter-spacing: .06em; vertical-align: middle; margin-left: 10px; color: #fff; }
+        @media (max-width: 480px) { .es-nombre { display: none; } }
+
+        /* filas intercaladas */
+        .table > tbody > tr:nth-of-type(odd) > * { background-color: #fff; }
+        .table > tbody > tr:nth-of-type(even) > * { background-color: #f1f5f8; }
+        .table > tbody > tr:hover > * { background-color: #e8f0fe; }
+
         .es-search { width: 100%; margin: .25rem 0; }
         @media (min-width: 768px) { .es-search { width: 320px; margin: 0; } }
 
@@ -221,6 +234,7 @@
     <nav class="navbar navbar-dark navbar-custom py-1">
         <a class="navbar-brand mr-auto" href="{{ route('home') }}">
             <img class="logonav" src="{{ asset('./assets/img/entramados_logo.png') }}" alt="ENTRAMADOS">
+            <span class="es-nombre">ENTRAMADOS</span>
         </a>
 
         <form class="es-search order-3 order-md-2" action="{{ route('search') }}" method="GET" id="buscador">
@@ -263,13 +277,13 @@
                     <p class="mb-0">
                         <i class="fas fa-map-marker-alt"></i> Colon N°000<br>
                         <i class="fas fa-envelope"></i> entramados.sannicolas@gmail.com
-                        <button class="info-float-btn" data-bs-toggle="modal" data-bs-target="#modalSistema">
-                            <i class="fa-solid fa-circle-info"></i>
-                        </button>
                     </p>
                 </div>
             </div>
         </div>
+        <button type="button" class="info-float-btn" data-bs-toggle="modal" data-bs-target="#modalSistema" aria-label="Información del sistema" title="Información del sistema">
+            <i class="fa-solid fa-circle-info"></i>
+        </button>
     </footer>
 
     <div class="modal fade" id="modalSistema" tabindex="-1" aria-hidden="true">
@@ -395,15 +409,46 @@
             paintIcon();
 
             // Marca las cajas con fondo claro que las hojas de estilo no cubren
+            const colores = txt => (txt.match(/rgba?\([^)]+\)/g) || []).map(t => t.match(/[\d.]+/g).map(Number));
+            const opaco = c => c.length < 4 || c[3] > 0.4;
+            const claro = c => opaco(c) && Math.min(c[0], c[1], c[2]) > 200;
+            const brillo = c => 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];
+            const fondoOscuro = el => {
+                for (; el && el !== document.body; el = el.parentElement) {
+                    const s = getComputedStyle(el);
+                    const c = colores(s.backgroundColor + s.backgroundImage).find(opaco);
+                    if (c) return brillo(c) < 110;
+                }
+                return true;
+            };
+            const contenido = () => Array.from(document.querySelectorAll('body *:not(input):not(select):not(textarea):not(option):not(canvas):not(img):not(script):not(style)'))
+                .filter(el => !el.closest('#esSidebar, .navbar, .pageload-skeleton, .swal2-container'));
+
             const marcarClaros = () => {
-                if (root.getAttribute('data-theme') !== 'dark') return;
-                document.querySelectorAll('body *:not(.btn):not(input):not(select):not(textarea):not(option):not(canvas):not(img)').forEach(el => {
-                    if (el.closest('#esSidebar, .navbar, .pageload-skeleton, .swal2-container')) return;
-                    const c = (getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || []).map(Number);
-                    const opaco = c.length < 4 || c[3] > 0.4;
+                if (root.getAttribute('data-theme') !== 'dark') {
+                    document.querySelectorAll('[data-es-color]').forEach(el => {
+                        el.style.color = el.dataset.esColor;
+                        el.removeAttribute('data-es-color');
+                    });
+                    return;
+                }
+                // 1. fondos claros, lisos o con degradado
+                contenido().forEach(el => {
                     // los cuadritos de color de las leyendas se dejan como están
-                    if (opaco && Math.min(c[0], c[1], c[2]) > 200 && el.offsetWidth !== 0 && el.offsetWidth < 24) return;
-                    if (opaco && Math.min(c[0], c[1], c[2]) > 200) el.classList.add('es-claro');
+                    if (el.offsetWidth !== 0 && el.offsetWidth < 24) return;
+                    const s = getComputedStyle(el);
+                    const degradado = colores(s.backgroundImage).some(claro);
+                    const liso = !el.matches('.btn') && colores(s.backgroundColor).some(claro);
+                    if (degradado || liso) el.classList.add('es-claro');
+                });
+                // 2. textos oscuros que quedaron sobre fondo oscuro
+                contenido().forEach(el => {
+                    const conTexto = el.tagName === 'I' || Array.from(el.childNodes).some(n => n.nodeType === 3 && n.textContent.trim());
+                    if (!conTexto) return;
+                    const c = colores(getComputedStyle(el).color)[0];
+                    if (!c || brillo(c) > 110 || !fondoOscuro(el)) return;
+                    el.dataset.esColor = el.style.color;
+                    el.style.setProperty('color', '#e4e9ee', 'important');
                 });
             };
             let pendiente;
@@ -420,6 +465,7 @@
                 try { localStorage.setItem('es-theme', dark ? 'dark' : 'light'); } catch (e) {}
                 paintIcon();
                 marcarClaros();
+                setTimeout(marcarClaros, 400); // al terminar las transiciones de color
             });
 
             const modal = document.getElementById('modalSistema');

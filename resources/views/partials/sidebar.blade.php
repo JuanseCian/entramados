@@ -5,7 +5,6 @@
         <button type="button" class="es-btn" id="esToggle" aria-label="Expandir o contraer el menú" aria-controls="esSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
         </button>
-        <img src="{{ asset('assets/img/entramados_horizontal1.png') }}" alt="Entramados">
     </div>
 
     <nav class="es-sidebar__nav">
@@ -18,10 +17,10 @@
 
         <div class="es-group">Estadísticas</div>
         <a href="{{ route('estadistica.legajos') }}" class="es-link {{ request()->routeIs('estadistica.legajos') ? 'active' : '' }}" title="De Legajos">
-            <i class="fa-solid fa-chart-column"></i> <span>Legajos</span>
+            <i class="fa-solid fa-chart-column"></i> <span>De Legajos</span>
         </a>
         <a href="{{ route('estadistica.intervenciones') }}" class="es-link {{ request()->routeIs('estadistica.intervenciones') ? 'active' : '' }}" title="De Intervenciones">
-            <i class="fa-solid fa-chart-line"></i> <span>Intervenciones</span>
+            <i class="fa-solid fa-chart-line"></i> <span>De Intervenciones</span>
         </a>
 
         <div class="es-group">Manuales</div>
@@ -61,8 +60,6 @@
         display: flex; align-items: center; flex-shrink: 0; height: 60px;
         border-bottom: 1px solid rgba(255,255,255,.15);
     }
-    .es-sidebar__header img { max-width: 160px; max-height: 36px; margin-left: 8px; visibility: hidden; }
-    body.es-open .es-sidebar__header img { visibility: visible; }
     .es-btn {
         width: var(--es-rail); flex-shrink: 0; height: 44px;
         background: none; border: 0; color: #fff; font-size: 1.3rem; cursor: pointer;

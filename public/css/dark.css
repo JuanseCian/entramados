@@ -37,7 +37,8 @@ html[data-theme="dark"] .navbar .form-control { background-color: rgba(0,0,0,.25
 html[data-theme="dark"] .table { color: #e4e9ee; }
 html[data-theme="dark"] .table > * > tr > * { background-color: #1d262e; color: #e4e9ee; border-color: #36434f; }
 html[data-theme="dark"] .table thead th { background-color: #27353f; color: #e4e9ee; }
-html[data-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) > * { background-color: #212b34; }
+html[data-theme="dark"] .table > tbody > tr:nth-of-type(odd) > * { background-color: #1d262e; }
+html[data-theme="dark"] .table > tbody > tr:nth-of-type(even) > * { background-color: #232e37; }
 html[data-theme="dark"] .table > tbody > tr:hover > * { background-color: #2a3947; }
 
 /* botones y textos azules */

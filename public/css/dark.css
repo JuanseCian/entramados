@@ -59,3 +59,9 @@ html[data-theme="dark"] .es-claro {
 html[data-theme="dark"] .es-claro :is(h1, h2, h3, h4, h5, h6, p, span, div, label, small, strong, i, a) {
     color: #e4e9ee !important;
 }
+
+/* panel de administrador */
+html[data-theme="dark"] body, html[data-theme="dark"] .admin-main { background-color: #12181d; color: #e4e9ee; }
+html[data-theme="dark"] .admin-topbar { background-color: #1d262e; border-bottom: 1px solid #36434f; }
+html[data-theme="dark"] .admin-topbar__exit { background-color: #27353f; color: #e4e9ee; }
+html[data-theme="dark"] .admin-topbar__exit:hover { background-color: #3f4c59; color: #fff; }

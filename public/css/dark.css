@@ -1,0 +1,60 @@
+/* ENTRAMADOS - modo oscuro. Se carga después de theme.css */
+
+/* 1. Variables de theme.css: cambian la mayoría de las pantallas de una vez */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --surface: #12181d;
+    --surface-card: #1d262e;
+    --border-soft: #36434f;
+    --ink-900: #e4e9ee;
+    --ink-700: #c5ced6;
+    --ink-500: #9aa8b6;
+    --brand-100: #27353f;
+    --accent-100: #2a3947;
+}
+
+/* 2. Colores que theme.css y app.css tienen escritos a mano */
+html[data-theme="dark"] #fondo-body {
+    background-color: #12181d !important;
+    background-image: none !important;
+}
+html[data-theme="dark"] :is(.card, .modal-content, .modal-body, .info-card, .dropdown-menu, .list-group-item, .page-link, .bg-white, .bg-light, .borde, .bordecud, .glass-box) {
+    background-color: #1d262e !important;
+    color: #e4e9ee;
+    border-color: #36434f !important;
+}
+html[data-theme="dark"] :is(.form-control, .form-select, .custom-select, .input-group-text, .form-control:focus, .form-select:focus) {
+    background-color: #27323c;
+    color: #e4e9ee;
+    border-color: #475663;
+}
+html[data-theme="dark"] :is(label, .text-dark, .text-muted, .text-value, .text-label, .project-text, .section-title, .dropdown-item) {
+    color: #c5ced6 !important;
+}
+html[data-theme="dark"] .navbar .form-control { background-color: rgba(0,0,0,.25); }
+
+/* tablas */
+html[data-theme="dark"] .table { color: #e4e9ee; }
+html[data-theme="dark"] .table > * > tr > * { background-color: #1d262e; color: #e4e9ee; border-color: #36434f; }
+html[data-theme="dark"] .table thead th { background-color: #27353f; color: #e4e9ee; }
+html[data-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) > * { background-color: #212b34; }
+html[data-theme="dark"] .table > tbody > tr:hover > * { background-color: #2a3947; }
+
+/* botones y textos azules */
+html[data-theme="dark"] :is(.btn-outline-primary, .btn-outline-dark, .btn-outline-secondary) { color: #c5ced6; border-color: #64788a; }
+html[data-theme="dark"] :is(.btn-outline-primary, .btn-outline-dark, .btn-outline-secondary):is(:hover, .active) { background-color: #3f4c59; color: #fff; }
+html[data-theme="dark"] :is(.text-primary, .text-large, .pagination .page-link) { color: #8cc4dc !important; }
+
+/* pantalla de carga */
+html[data-theme="dark"] .skeleton { background-image: linear-gradient(90deg, #1d262e 25%, #27323c 37%, #1d262e 63%); }
+
+/* 3. Cajas claras propias de cada vista (las marca el script de app.blade.php) */
+html[data-theme="dark"] .es-claro {
+    background-color: #232e37 !important;
+    background-image: none !important;
+    border-color: #36434f;
+    color: #e4e9ee !important;
+}
+html[data-theme="dark"] .es-claro :is(h1, h2, h3, h4, h5, h6, p, span, div, label, small, strong, i, a) {
+    color: #e4e9ee !important;
+}

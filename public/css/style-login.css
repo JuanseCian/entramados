@@ -22,6 +22,9 @@ body {
     align-items: center;
     justify-content: center;
 }
+.bloque-form{
+    color:yellow;
+}
 
 .form-container .col-10 {
     margin-bottom: -1rem; /* Ajusta el margen inferior negativo */

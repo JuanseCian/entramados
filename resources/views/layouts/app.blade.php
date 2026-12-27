@@ -25,7 +25,7 @@
         }
 
         .logonav {
-            height: 90px; 
+            height: 42px; 
             width: auto; 
             object-fit: contain; 
             margin: 0 10px 0 5px;
@@ -50,32 +50,9 @@
             background-color: #295f74f7 !important;
         }
 
-        .info-float-btn {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: #295f74f7;
-            color: #fff;
-            border: none;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.35);
-            font-size: 22px;
-            z-index: 1055;
-            transition: all 0.2s ease-in-out;
-        }
 
 
-        .info-float-btn:hover {
-            transform: scale(1.1);
-        }
 
-        .info-float-btn.hide-btn {
-            opacity: 0;
-            pointer-events: none;
-            transform: scale(1.5);
-        }
         
 
         /* --- ESTILOS DEL MODAL --- */
@@ -180,6 +157,52 @@
 
         
     </style>
+    <style>
+        .info-float-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #295f74f7;
+            color: #fff;
+            border: none;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+            font-size: 22px;
+            z-index: 1055;
+            transition: all 0.2s ease-in-out;
+        }
+        .info-float-btn:hover {
+            transform: scale(1.1);
+        }
+        .info-float-btn.hide-btn {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.5);
+        }
+        /* el botón queda en la esquina del footer, no flotando sobre la página */
+        footer { position: relative; }
+        footer > .container { padding-right: 70px; }
+        footer .info-float-btn { position: absolute; top: auto; left: auto; right: 12px; bottom: 12px; margin: 0; }
+
+        .es-nombre { font-size: 1.25rem; font-weight: 800; letter-spacing: .06em; vertical-align: middle; margin-left: 10px; color: #fff; }
+        @media (max-width: 480px) { .es-nombre { display: none; } }
+
+        /* filas intercaladas */
+        .table > tbody > tr:nth-of-type(odd) > * { background-color: #fff; }
+        .table > tbody > tr:nth-of-type(even) > * { background-color: #f1f5f8; }
+        .table > tbody > tr:hover > * { background-color: #e8f0fe; }
+
+        .es-search { width: 100%; margin: .25rem 0; }
+        @media (min-width: 768px) { .es-search { width: 320px; margin: 0; } }
+
+    </style>
+    <link rel="stylesheet" href="{{ asset('css/dark.css') }}?v={{ filemtime(public_path('css/dark.css')) }}">
+    <script>
+        // se aplica antes de dibujar la página para que no parpadee en claro
+        try { if (localStorage.getItem('es-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+    </script>
 </head>
 
 <body class="d-flex flex-column min-vh-100" id="fondo-body">
@@ -208,72 +231,35 @@
         })();
     </script>
 
-    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
-        <a class="navbar-brand" href="{{ route('home') }}">
+    <nav class="navbar navbar-dark navbar-custom py-1">
+        <a class="navbar-brand mr-auto" href="{{ route('home') }}">
             <img class="logonav" src="{{ asset('./assets/img/entramados_logo.png') }}" alt="ENTRAMADOS">
+            <span class="es-nombre">ENTRAMADOS</span>
         </a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
-            <span class="navbar-toggler-icon"></span>
-        </button>
 
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav mr-auto">
-                <li class="nav-item">
-                    <a class="nav-link btn btn-light text-dark" href="{{ route('legajo.create') }}" id="legajoboton">
-                        <i class="fa-solid fa-paperclip"></i> Crear Legajo
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('legajos.index') }}"><i class="fa-solid fa-folder"></i> Legajos</a>
-                </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownEstadisticas" data-toggle="dropdown">
-                        <i class="fa-solid fa-chart-column"></i> Estadísticas
-                    </a>
-                    <div class="dropdown-menu">
-                        <a class="dropdown-item" href="{{ route('estadistica.legajos') }}">📊 Estadísticas de Legajos</a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" href="{{ route('estadistica.intervenciones') }}">📈 Estadísticas de Intervenciones</a>
-                    </div>
-                </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownManuales" data-toggle="dropdown">
-                        <i class="fa-solid fa-book"></i> Manuales
-                    </a>
-                    <div class="dropdown-menu">
-                        <a class="dropdown-item" href="{{ asset('manuales/manual-usuario.pdf') }}" download>Manual de Usuario <i class="fa-solid fa-download text-primary"></i></a>
-                        @if(Auth::check() && Auth::user()->nivel_id == 4)
-                            <div class="dropdown-divider"></div>
-                            <a class="dropdown-item" href="{{ asset('manuales/manual-desarrollador.pdf') }}" download>Manual de Programador <i class="fa-solid fa-download text-primary"></i></a>
-                        @endif
-                    </div>
-                </li>
-                @if(Auth::user()->nivel_id == 4 || Auth::user()->nivel_id == 2)
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('usuarios.pendientes') }}"><i class="fa-solid fa-gauge"></i> Panel Administrador</a>
-                    </li>
-                @endif
-            </ul>
-
-            <form class="form-inline ml-auto d-flex d-lg-flex" action="/search" method="GET" id="buscador">
-                <div class="input-group">
-                    <input class="form-control" type="search" placeholder="Buscar legajo" name="q">
-                    <div class="input-group-append">
-                        <button class="btn btn-outline-light" type="submit">Buscar</button>
-                    </div>
+        <form class="es-search order-3 order-md-2" action="{{ route('search') }}" method="GET" id="buscador">
+            <div class="input-group">
+                <input class="form-control" type="search" placeholder="Buscar legajo" name="q">
+                <div class="input-group-append">
+                    <button class="btn btn-outline-light" type="submit">Buscar</button>
                 </div>
-            </form>
+            </div>
+        </form>
 
-            <ul class="navbar-nav">
-                <li class="nav-item ml-lg-3">
-                    <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <button class="btn btn-outline-light" type="submit"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</button>
-                    </form>
-                </li>
-            </ul>
+        <div class="d-flex align-items-center order-2 order-md-3 ml-2">
+            <button type="button" class="btn btn-sm btn-outline-light mr-2" id="esTheme" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <form action="{{ route('logout') }}" method="POST" class="m-0">
+                @csrf
+                <button class="btn btn-sm btn-outline-light" type="submit" title="Cerrar sesión">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> <span class="d-none d-sm-inline">Cerrar sesión</span>
+                </button>
+            </form>
         </div>
     </nav>
+
+    @include('partials.sidebar')
 
     <div class="container flex-grow-1 my-4">
         @yield('content')
@@ -291,13 +277,13 @@
                     <p class="mb-0">
                         <i class="fas fa-map-marker-alt"></i> Colon N°000<br>
                         <i class="fas fa-envelope"></i> entramados.sannicolas@gmail.com
-                        <button class="info-float-btn" data-bs-toggle="modal" data-bs-target="#modalSistema">
-                            <i class="fa-solid fa-circle-info"></i>
-                        </button>
                     </p>
                 </div>
             </div>
         </div>
+        <button type="button" class="info-float-btn" data-bs-toggle="modal" data-bs-target="#modalSistema" aria-label="Información del sistema" title="Información del sistema">
+            <i class="fa-solid fa-circle-info"></i>
+        </button>
     </footer>
 
     <div class="modal fade" id="modalSistema" tabindex="-1" aria-hidden="true">
@@ -430,5 +416,6 @@
         });
     </script>
 
+    <script src="{{ asset('js/tema.js') }}?v={{ filemtime(public_path('js/tema.js')) }}"></script>
 </body>
 </html>

@@ -12,6 +12,18 @@
 
     <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v={{ filemtime(public_path('css/theme.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/dark.css') }}?v={{ filemtime(public_path('css/dark.css')) }}">
+    <style>
+        #sidebar .toggle-btn { flex-shrink: 0; width: 46px; height: 44px; padding: 0; color: #fff; font-size: 1.2rem; }
+        #sidebar .sidebar-logo { margin: 0; color: #fff; font-size: 1.2rem; font-weight: 800; letter-spacing: .06em; white-space: nowrap; }
+        #sidebar:not(.expand) .d-flex { justify-content: center; padding-left: 0 !important; padding-right: 0 !important; }
+        .table > tbody > tr:nth-of-type(odd) > * { background-color: #fff; }
+        .table > tbody > tr:nth-of-type(even) > * { background-color: #f1f5f8; }
+        .table > tbody > tr:hover > * { background-color: #e8f0fe; }
+    </style>
+    <script>
+        try { if (localStorage.getItem('es-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+    </script>
     @yield('head')
 </head>
 
@@ -44,12 +56,10 @@
     <div class="wrapper">
         <aside id="sidebar">
             <div class="d-flex">
-                <button class="toggle-btn" type="button" aria-label="Contraer / expandir menú">
-                    <img src="{{ asset('assets/img/entramados_logo.png') }}" alt="" class="logo-icon">
+                <button class="toggle-btn" type="button" aria-label="Abrir menú" aria-expanded="false">
+                    <i class="fa-solid fa-chevron-right"></i>
                 </button>
-                <div class="sidebar-logo">
-                    <img src="{{ asset('assets/img/entramados_horizontal1.png') }}" alt="Entramados" class="logo-logotipo">
-                </div>
+                <div class="sidebar-logo">ENTRAMADOS</div>
             </div>
             <ul class="sidebar-nav">
                 @if(Auth::user()->nivel_id == 4 || Auth::user()->nivel_id == 2)
@@ -159,6 +169,9 @@
                     <h1 class="tituloadmin"><i class="fa-solid fa-gauge"></i> @yield('title', 'Panel de Administrador')</h1>
                 </div>
                 <div class="admin-topbar__right">
+                    <button type="button" class="admin-topbar__exit border-0" id="esTheme" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
                     <a href="{{ route('home') }}" class="admin-topbar__exit">
                         <i class="fa-solid fa-arrow-right-from-bracket"></i>
                         <span>Salir del Panel</span>
@@ -180,7 +193,10 @@
     <script>
         const hamBurger = document.querySelector(".toggle-btn");
         hamBurger.addEventListener("click", function () {
-            document.querySelector("#sidebar").classList.toggle("expand");
+            const abierto = document.querySelector("#sidebar").classList.toggle("expand");
+            hamBurger.querySelector("i").className = abierto ? "fa-solid fa-chevron-left" : "fa-solid fa-chevron-right";
+            hamBurger.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+            hamBurger.setAttribute("aria-expanded", abierto);
         });
     </script>
 
@@ -188,6 +204,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     @stack('scripts')
+    <script src="{{ asset('js/tema.js') }}?v={{ filemtime(public_path('js/tema.js')) }}"></script>
 </body>
 
 </html>

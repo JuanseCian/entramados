@@ -10,7 +10,7 @@ use Tests\TestCase;
  * Endpoint /api/penal para Prodenya.
  *
  * Corre solo sobre SQLite en memoria, para no borrar la base MySQL local:
- *   DB_CONNECTION=sqlite DB_DATABASE=:memory: DB_FOREIGN_KEYS=false php artisan test --filter=ApiPenalTest
+ *   DB_CONNECTION=sqlite DB_DATABASE=:memory: php artisan test --filter=ApiPenalTest
  */
 class ApiPenalTest extends TestCase
 {
@@ -27,9 +27,25 @@ class ApiPenalTest extends TestCase
         config(['services.api.key' => 'clave-de-prueba']);
     }
 
+    /**
+     * Crea un legajo junto con los registros que exigen sus claves foráneas
+     * (localidad, encargado, problemática y organismo).
+     *
+     * @param  array<string, mixed>  $atributos
+     */
     private function crearLegajo(array $atributos = []): int
     {
         $organismo = DB::table('organismos')->insertGetId(['descripcion' => 'FISCALÍA DE RESP. PENAL JUVENIL']);
+        $localidad = DB::table('localidad')->insertGetId(['nombre' => 'Localidad de prueba', 'codigo_postal' => 2900]);
+        $encargado = DB::table('encargado')->insertGetId([
+            'nombre' => 'Ana',
+            'apellido' => 'Encargada',
+            'dni' => '30000000',
+            'telefono' => '3364 111111',
+            'direccion' => 'Calle del encargado 1',
+            'id_localidad' => $localidad,
+        ]);
+        DB::table('problematica')->insertOrIgnore(['id' => 11, 'nombre' => 'Responsabilidad penal juvenil']);
 
         return DB::table('legajo')->insertGetId([
             'numero' => 'RPJ-1',
@@ -38,8 +54,8 @@ class ApiPenalTest extends TestCase
             'dni' => '45032239',
             'fecha_ingreso' => '2026-03-01',
             'motivo_ingreso' => 'Prueba',
-            'id_encargado' => 1,
-            'id_localidad' => 1,
+            'id_encargado' => $encargado,
+            'id_localidad' => $localidad,
             'fecha_nacimiento' => '2009-01-01',
             'direccion' => 'Calle de prueba 123',
             'id_problematica' => 11,

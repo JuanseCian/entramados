@@ -173,7 +173,7 @@ class LegajoController extends Controller
             'numero' => 'required|string|max:50',
             'nombre' => 'required|string|max:30',
             'apellido' => 'required|string|max:30',
-            'dni' => 'required|integer',
+            'dni' => 'nullable|integer',
             'id_genero' => 'required|exists:genero,id',
             'fecha_ingreso' => 'required|date',
             'motivo_ingreso' => 'required|string',
@@ -186,7 +186,7 @@ class LegajoController extends Controller
             'detenido' => 'nullable|boolean',
             'continua_proceso_penal' => 'nullable|boolean',
             'fecha_aprehension' => 'nullable|date',
-            'fecha_nacimiento' => 'required|date',
+            'fecha_nacimiento' => 'nullable|date',
             'telefono' => 'nullable|string|max:20',
             'direccion' => 'nullable|string|max:70',
             'id_barrio' => 'nullable|integer',
@@ -203,7 +203,7 @@ class LegajoController extends Controller
             $errores['numero'] = ['El número de legajo ya está registrado.'];
         }
 
-        if (Legajo::where('dni', $data['dni'])->exists()) {
+        if ($data['dni'] && Legajo::where('dni', $data['dni'])->exists()) {
             $errores['dni'] = ['El DNI ya está registrado.'];
         }
 
@@ -313,7 +313,7 @@ class LegajoController extends Controller
             'nombre' => 'required|string|max:30',
             'apellido' => 'required|string|max:30',
             'id_genero' => 'required|exists:genero,id',
-            'dni' => 'required|integer',
+            'dni' => 'nullable|integer',
             'fecha_ingreso' => 'required|date',
             'motivo_ingreso' => 'required|string',
             'fase' => 'nullable|string|max:50',
@@ -323,7 +323,7 @@ class LegajoController extends Controller
             'id_referente_familiar' => 'nullable|integer',
             'id_encargado' => 'required|integer',
             'id_localidad' => 'required|integer',
-            'fecha_nacimiento' => 'required|date',
+            'fecha_nacimiento' => 'nullable|date',
             'telefono' => 'nullable|string|max:20',
             'direccion' => 'required|string|max:70',
             'id_barrio' => 'nullable|integer',

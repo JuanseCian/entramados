@@ -79,7 +79,7 @@
 
                 <div class="col-md-3 mb-3">
                     <label for="fecha_nacimiento">Fecha de nacimiento</label>
-                    <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento" required>
+                    <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento">
                 </div>
 
                 <div class="col-md-3 mb-3">
@@ -313,8 +313,6 @@ if (formLegajo) {
             'apellido',
             'id_genero',
             'id_localidad',
-            'fecha_nacimiento',
-            'dni',
             'fecha',
             'id_encargado',
             'organismo_id',

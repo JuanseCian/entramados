@@ -333,8 +333,11 @@ class LegajoController extends Controller
         ]);
 
         $existe = Legajo::where(function ($q) use ($request) {
-                $q->where('numero', $request->numero)
-                ->orWhere('dni', $request->dni);
+                $q->where('numero', $request->numero);
+
+                if ($request->filled('dni')) {
+                    $q->orWhere('dni', $request->dni);
+                }
             })
             ->where('id', '!=', $legajo->id)
             ->exists();

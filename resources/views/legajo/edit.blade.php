@@ -115,13 +115,13 @@
                         <label for="fecha_nacimiento" class="form-label">Fecha de nacimiento</label>
                         <input type="date" class="form-control" id="fecha_nacimiento"
                                name="fecha_nacimiento"
-                               value="{{ old('fecha_nacimiento', $legajo->fecha_nacimiento) }}" required>
+                               value="{{ old('fecha_nacimiento', $legajo->fecha_nacimiento) }}">
                     </div>
 
                     <div class="col-md-3 mb-3">
                         <label for="dni" class="form-label">DNI</label>
                         <input type="number" name="dni" id="dni" class="form-control"
-                               value="{{ old('dni', $legajo->dni) }}" required>
+                               value="{{ old('dni', $legajo->dni) }}">
                     </div>
 
                     <div class="col-md-3 mb-3">

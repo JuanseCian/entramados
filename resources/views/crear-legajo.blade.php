@@ -24,7 +24,7 @@
 
                 <div class="col-md-6 mb-3">
                     <label for="fecha_nacimiento" class="form-label">Fecha de nacimiento</label>
-                    <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento" required>
+                    <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento">
                 </div>
 
                 <div class="col-md-6 mb-3">

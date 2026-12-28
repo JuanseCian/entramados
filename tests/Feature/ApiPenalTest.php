@@ -115,6 +115,31 @@ class ApiPenalTest extends TestCase
             ->assertJsonPath('legajo.prodenya', ['numero' => 'PRU-JUA-239', 'url' => 'https://prodenya.test/legajos/5']);
     }
 
+    public function test_without_sub_problematica_on_the_legajo_it_takes_the_one_of_the_latest_matching_intervention(): void
+    {
+        DB::table('problematica')->insert([['id' => 11, 'nombre' => 'Responsabilidad penal juvenil'], ['id' => 4, 'nombre' => 'Negligencia']]);
+        DB::table('sub_problematica')->insert([
+            ['id' => 70, 'nombre' => 'Delito contra la propiedad', 'id_problematica' => 11],
+            ['id' => 71, 'nombre' => 'Delito contra las personas', 'id_problematica' => 11],
+            ['id' => 20, 'nombre' => 'Negligencia de cuidados', 'id_problematica' => 4],
+        ]);
+        $id = $this->crearLegajo(['id_problematica' => 11, 'id_sub' => null]);
+        DB::table('intervenciones')->insert([
+            ['legajo_id' => $id, 'fecha' => '2026-01-10', 'problematica_id' => 11, 'sub_problematica_id' => 71, 'descripcion' => 'Anterior'],
+            ['legajo_id' => $id, 'fecha' => '2026-03-05', 'problematica_id' => 11, 'sub_problematica_id' => 70, 'descripcion' => 'Más reciente'],
+            ['legajo_id' => $id, 'fecha' => '2026-04-01', 'problematica_id' => 4, 'sub_problematica_id' => 20, 'descripcion' => 'Otra problemática'],
+        ]);
+
+        $this->consultar(['dni' => '45032239'])
+            ->assertOk()
+            ->assertJsonPath('legajo.problematica', ['id' => 11, 'nombre' => 'Responsabilidad penal juvenil'])
+            ->assertJsonPath('legajo.sub_problematica', ['id' => 70, 'nombre' => 'Delito contra la propiedad']);
+
+        DB::table('legajo')->where('id', $id)->update(['id_sub' => 71]);
+
+        $this->consultar(['dni' => '45032239'])->assertJsonPath('legajo.sub_problematica.id', 71);
+    }
+
     public function test_it_includes_the_province_city_and_neighbourhood_names(): void
     {
         $provincia = DB::table('provincia')->insertGetId(['nombre' => 'Buenos Aires']);
